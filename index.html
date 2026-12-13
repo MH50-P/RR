@@ -177,10 +177,10 @@ footer .t{font:700 17px var(--fh)}footer .c{margin-top:4px;color:#c3ccd5;font-si
  <div class="sh"><b>00</b><h2>معرفة التسلسل ويوم الرسم الهندسي</h2><span>المرحلة الأولى صباحي (ج)</span></div>
  <div class="plate lookup-box">
   <form class="lookup-form" id="studentForm">
-   <input id="studentNameInput" type="search" placeholder="اكتب اسمك الثلاثي (مثال: احمد ماجد عزيز)" aria-label="الاسم الثلاثي للطالب" autocomplete="off">
+   <input id="studentNameInput" type="search" placeholder="اكتب اسمك الثنائي أو الثلاثي (مثال: محمد ماجد أو محمد ماجد كريم)" aria-label="الاسم الثنائي أو الثلاثي للطالب" autocomplete="off">
    <button class="lookup-btn" type="submit">بحث</button>
   </form>
-  <p class="lookup-hint">التسلسلات (1 – 60): الرسم الهندسي يوم الاثنين · التسلسلات (61 – 121): الرسم الهندسي يوم الثلاثاء.</p>
+  <p class="lookup-hint">يمكن البحث بالاسم الثنائي أو الثلاثي · التسلسلات (1 – 60): الرسم الهندسي يوم الاثنين · التسلسلات (61 – 121): الرسم الهندسي يوم الثلاثاء.</p>
   <div class="lookup-res" id="studentResult" aria-live="polite"></div>
  </div>
 </div></section>
@@ -304,24 +304,24 @@ const STUDENTS = [
   { seq: 57, name: "عباس غسان عدنان" },
   { seq: 58, name: "عباس محمد عبد السيد حميد" },
   { seq: 59, name: "عباس همام عباس فرج" },
-  { seq: 60, name: "عبد الرحمن منتظر عبد الصادق" },
-  { seq: 61, name: "عبد الله بلال عبد العظيم" },
-  { seq: 62, name: "عبد الله حسام عبد السادة" },
-  { seq: 63, name: "عبد الله رياض عبد الكريم" },
-  { seq: 64, name: "عبد الله عباس فاضل" },
-  { seq: 65, name: "عبد الله قصي علي" },
-  { seq: 66, name: "عبد الله مشرق طالب" },
+  { seq: 60, name: "عبدالرحمن منتظر عبدالصادق" },
+  { seq: 61, name: "عبدالله بلال عبدالعظيم" },
+  { seq: 62, name: "عبدالله حسام عبدالسادة" },
+  { seq: 63, name: "عبدالله رياض عبدالكريم" },
+  { seq: 64, name: "عبدالله عباس فاضل" },
+  { seq: 65, name: "عبدالله قصي علي" },
+  { seq: 66, name: "عبدالله مشرق طالب" },
   { seq: 67, name: "عزالدين واثق صينخ" },
   { seq: 68, name: "علاوي جواد كاظم علي" },
   { seq: 69, name: "علي احمد زكي" },
   { seq: 70, name: "علي تحسين كاظم" },
   { seq: 71, name: "علي حمد إبراهيم هاشم" },
-  { seq: 72, name: "علي خلدون عبد المهدي عبد الله" },
+  { seq: 72, name: "علي خلدون عبدالمهدي عبدالله" },
   { seq: 73, name: "علي خليل اسد" },
   { seq: 74, name: "علي سعد محي" },
   { seq: 75, name: "علي صاحب ثجيل جبر" },
   { seq: 76, name: "علي طاهر داود سلمان" },
-  { seq: 77, name: "علي عبد الجليل مناتي مهدي" },
+  { seq: 77, name: "علي عبدالجليل مناتي مهدي" },
   { seq: 78, name: "علي فلاح معروف" },
   { seq: 79, name: "علي كريم راضي مزعل" },
   { seq: 80, name: "علي محمد عبد لعيبي" },
@@ -329,23 +329,23 @@ const STUDENTS = [
   { seq: 82, name: "علي يوسف محمد" },
   { seq: 83, name: "غدير حسن عبود طارش" },
   { seq: 84, name: "فاطمة بشير صبيح" },
-  { seq: 85, name: "فاطمة عبد الصاحب مجيد" },
+  { seq: 85, name: "فاطمة عبدالصاحب مجيد" },
   { seq: 86, name: "فؤاد عماد سعيد" },
-  { seq: 87, name: "الكاظم جودت عبد الكاظم" },
+  { seq: 87, name: "الكاظم جودت عبدالكاظم" },
   { seq: 88, name: "كاظم مصطفى ضياء الدين" },
-  { seq: 89, name: "كرار حيدر عبد الكريم" },
-  { seq: 90, name: "كرار حيدر علي عبد السادة" },
+  { seq: 89, name: "كرار حيدر عبدالكريم" },
+  { seq: 90, name: "كرار حيدر علي عبدالسادة" },
   { seq: 91, name: "كرار رافد عاشور" },
   { seq: 92, name: "كرار عادل رؤوف فالح" },
   { seq: 93, name: "كرار ناظم خلف فجر" },
   { seq: 94, name: "كريم قاسم احمد محمد" },
   { seq: 95, name: "مجتبى محمد عزيز كريم" },
-  { seq: 96, name: "محمد الباقر عقيل عبد الله ساري" },
+  { seq: 96, name: "محمد الباقر عقيل عبدالله ساري" },
   { seq: 97, name: "محمد باقر صفاء حامد حسين" },
   { seq: 98, name: "محمد سمير خريبط" },
-  { seq: 99, name: "محمد سمير عبد الله علي" },
+  { seq: 99, name: "محمد سمير عبدالله علي" },
   { seq: 100, name: "محمد صدام حسين" },
-  { seq: 101, name: "محمد عبد الله حميد عزيز" },
+  { seq: 101, name: "محمد عبدالله حميد عزيز" },
   { seq: 102, name: "محمد عدي ناصر عبود" },
   { seq: 103, name: "محمد عقيل يحيى نعمة" },
   { seq: 104, name: "محمد علاء طه" },
@@ -358,12 +358,12 @@ const STUDENTS = [
   { seq: 111, name: "مرتضى حسان مجيد حسين" },
   { seq: 112, name: "مصطفى جواد كاظم" },
   { seq: 113, name: "منار جلال حمدي" },
-  { seq: 114, name: "منتظر عبد الرحمن خطار" },
-  { seq: 115, name: "منتظر محمد عبد الحسين عباس" },
+  { seq: 114, name: "منتظر عبدالرحمن خطار" },
+  { seq: 115, name: "منتظر محمد عبدالحسين عباس" },
   { seq: 116, name: "مهيمن عامر حسين عذير" },
   { seq: 117, name: "مؤمل احمد ناصر" },
-  { seq: 118, name: "نصر الله عدنان عبد الحسين" },
-  { seq: 119, name: "نور الزهراء حسين علي حسون" },
+  { seq: 118, name: "نصرالله عدنان عبدالحسين" },
+  { seq: 119, name: "نورالزهراء حسين علي حسون" },
   { seq: 120, name: "يوسف مسلم خليل لومي" },
   { seq: 121, name: "يوسف واثق توفيق" }
 ];
@@ -413,7 +413,7 @@ const fmtTime = d => d.toLocaleTimeString(LOC,{hour:"2-digit",minute:"2-digit"})
 const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"];
 let query = "", subj = "", day = 0;
 
-/* توحيد النصوص العربية لمطابقة الاسم الثلاثي */
+/* توحيد النصوص العربية لمطابقة الاسم الثنائي والثلاثي والكامل */
 function normName(str){
   return String(str || "")
     .trim()
@@ -427,8 +427,8 @@ function normName(str){
     .replace(/\s+/g, " ");
 }
 
-function firstThreeWords(fullName){
-  return normName(fullName).split(" ").slice(0, 3).join(" ");
+function prefixName(fullName, wordCount){
+  return normName(fullName).split(" ").slice(0, wordCount).join(" ");
 }
 
 function getDrawingDay(seq){
@@ -439,18 +439,27 @@ function renderStudentLookup(rawInput){
   const box = $("#studentResult");
   const clean = normName(rawInput);
   if (!clean){
-    box.innerHTML = `<div class="lookup-err">يرجى كتابة الاسم الثلاثي أولاً.</div>`;
+    box.innerHTML = `<div class="lookup-err">يرجى كتابة الاسم الثنائي أو الثلاثي أولاً.</div>`;
     return;
   }
+  const wordCount = clean.split(" ").length;
+  if (wordCount < 2){
+    box.innerHTML = `<div class="lookup-err">يرجى كتابة اسمين على الأقل (الاسم الثنائي أو الثلاثي) لتحديد الطالب بدقة.</div>`;
+    return;
+  }
+
   const matches = STUDENTS.filter(st => {
     const fullNorm = normName(st.name);
-    const threeNorm = firstThreeWords(st.name);
-    return fullNorm === clean || threeNorm === clean;
+    const twoNorm = prefixName(st.name, 2);
+    const threeNorm = prefixName(st.name, 3);
+    return fullNorm === clean || threeNorm === clean || twoNorm === clean;
   });
+
   if (!matches.length){
-    box.innerHTML = `<div class="lookup-err">لم يتم العثور على اسم ثلاثي مطابق لـ "${esc(rawInput.trim())}". تأكد من كتابة الاسم الثلاثي بشكل صحيح.</div>`;
+    box.innerHTML = `<div class="lookup-err">لم يتم العثور على اسم مطابق لـ "${esc(rawInput.trim())}". تأكد من كتابة الاسم الثنائي أو الثلاثي بشكل صحيح.</div>`;
     return;
   }
+
   box.innerHTML = matches.map(st => {
     const isMon = st.seq <= 60;
     const dayClass = isMon ? "badge-mon" : "badge-tue";
@@ -470,7 +479,7 @@ $("#studentForm").addEventListener("submit", e => {
 $("#studentNameInput").addEventListener("input", e => {
   const val = e.target.value;
   if (!val.trim()){ $("#studentResult").innerHTML = ""; return; }
-  if (normName(val).split(" ").length >= 3){
+  if (normName(val).split(" ").length >= 2){
     renderStudentLookup(val);
   }
 });
