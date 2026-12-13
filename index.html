@@ -61,6 +61,21 @@ section.s{padding:44px 0}
 .plate{background:var(--panel);border:1px solid var(--line);border-radius:6px;position:relative;box-shadow:0 2px 0 var(--line)}
 .plate::before,.plate::after{content:"";position:absolute;top:8px;width:7px;height:7px;border-radius:50%;background:var(--line);box-shadow:inset 0 0 0 1px var(--mute)}
 .plate::before{right:8px}.plate::after{left:8px}
+/* student lookup */
+.lookup-box{padding:20px 22px}
+.lookup-form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lookup-form input{flex:1 1 260px;padding:10px 14px;font-size:16px}
+.lookup-btn{font:700 15.5px var(--fb);cursor:pointer;padding:10px 20px;border-radius:4px;border:2px solid var(--cu);background:var(--cu);color:#fff}
+.lookup-btn:hover{filter:brightness(1.08)}
+.lookup-res{margin-top:16px;display:grid;gap:10px}
+.student-card{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;padding:16px;background:var(--bg);border:1px solid var(--line);border-inline-start:5px solid var(--cu);border-radius:4px}
+.student-stat small{display:block;color:var(--mute);font-size:13.5px}
+.student-stat strong{font:800 19px var(--fh);color:var(--ink)}
+.badge-mon{color:var(--ok) !important}
+.badge-tue{color:var(--cu) !important}
+.lookup-err{padding:12px 14px;border-radius:4px;background:rgba(192,57,43,.1);border:1px solid var(--bad);color:var(--bad);font-weight:700;font-size:15px}
+.lookup-hint{color:var(--mute);font-size:14.5px;margin:8px 0 0}
+/* schedule & others */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .tab{font:700 15.5px var(--fb);cursor:pointer;padding:6px 18px;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:4px}
 .tab[aria-pressed="true"]{background:var(--head);color:#fff;border-color:var(--cu)}
@@ -97,12 +112,6 @@ input::placeholder{color:var(--mute)}
 .fields i{font:800 38px/1 var(--fh);color:var(--cu);font-style:normal;opacity:.85}
 .fields h3{font-size:20px;margin:8px 0 4px}
 .fields p{margin:0;color:var(--mute);font-size:15.5px}
-/* قسم الرسم الهندسي */
-.draw-box{display:grid;grid-template-columns:1fr 1.35fr;gap:24px;padding:24px;align-items:center}
-.draw-img{width:100%;border-radius:4px;border:2px solid var(--line);object-fit:cover;max-height:380px;background:var(--head)}
-.draw-list{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.draw-list li{padding:10px 14px;background:var(--bg);border-inline-start:4px solid var(--cu);border-radius:4px;font-size:15.5px}
-.draw-list b{color:var(--cu);display:block;font-family:var(--fh);font-size:17px}
 .tools{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
 .tool{padding:18px}
 .tool h3{font-size:20px;margin-bottom:12px}
@@ -119,7 +128,6 @@ footer .t{font:700 17px var(--fh)}footer .c{margin-top:4px;color:#c3ccd5;font-si
 @media (max-width:780px){
 .hg{grid-template-columns:1fr}.eng{max-width:270px;order:-1}.brand small{display:none}
 .as{grid-template-columns:60px 1fr;padding-inline-start:36px}.st{grid-column:1/-1;text-align:start}
-.draw-box{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -128,7 +136,7 @@ footer .t{font:700 17px var(--fh)}footer .c{margin-top:4px;color:#c3ccd5;font-si
  <div class="wrap">
   <a class="brand" href="#top"><i>⚙</i> ورشة الميكانيك <small>– أولى C</small></a>
   <nav aria-label="أقسام الموقع">
-   <a href="#schedule">الجدول</a><a href="#assignments">الواجبات</a><a href="#alerts">اللوحة</a><a href="#dept">القسم</a><a href="#drawing">الرسم</a><a href="#tools">الأدوات</a><a href="#resources">المصادر</a>
+   <a href="#student-lookup">الاستعلام</a><a href="#schedule">الجدول</a><a href="#assignments">الواجبات</a><a href="#alerts">اللوحة</a><a href="#dept">القسم</a><a href="#tools">الأدوات</a><a href="#resources">المصادر</a>
   </nav>
   <button class="tg" id="themeBtn" type="button" aria-label="تبديل الوضع">◐</button>
  </div>
@@ -146,8 +154,468 @@ footer .t{font:700 17px var(--fh)}footer .c{margin-top:4px;color:#c3ccd5;font-si
     <div class="lbl" id="nxLbl"></div>
     <div class="cells"><div><b id="cdD">0</b><small>يوم</small></div><div><b id="cdH">0</b><small>ساعة</small></div><div><b id="cdM">0</b><small>دقيقة</small></div><div><b id="cdS">0</b><small>ثانية</small></div></div>
    </div>
-   <div class="btns"><a class="btn m" href="#schedule">جدول اليوم</a><a class="btn" id="tgBtn" href="#" target="_blank" rel="noopener">قناة تلغرام</a></div>
+   <div class="btns"><a class="btn m" href="#student-lookup">تسلسلي والرسم</a><a class="btn" id="tgBtn" href="#" target="_blank" rel="noopener">قنوات الشعبة</a></div>
   </div>
   <svg class="eng" viewBox="0 0 400 400" role="img" aria-label="رسم محرك: مكبس وعمود مرفقي يدوران">
    <g fill="none" stroke="#9fb0c0" stroke-width="3">
-    <path d="M146
+    <path d="M146 80V262M254 80V262"/>
+    <rect x="140" y="62" width="120" height="20" fill="#222c38"/>
+    <circle cx="200" cy="320" r="66" stroke="#394655" stroke-width="10"/>
+    <g id="fly"><circle cx="200" cy="320" r="46" stroke="#ff8a3d" stroke-dasharray="6 8"/><circle cx="200" cy="262" r="5" fill="#ff8a3d" stroke="none"/><circle cx="200" cy="378" r="5" fill="#9fb0c0" stroke="none"/></g>
+    <rect id="pis" x="150" y="114" width="100" height="52" rx="4" fill="#2d3a49" stroke="#ff8a3d"/>
+    <line id="rod" x1="200" y1="150" x2="200" y2="270" stroke="#e6eaee" stroke-width="9" stroke-linecap="round"/>
+    <line id="crk" x1="200" y1="320" x2="200" y2="274" stroke="#ff8a3d" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="200" cy="320" r="10" fill="#141a21" stroke="#e6eaee"/>
+    <circle id="pin" cx="200" cy="274" r="7" fill="#ff8a3d" stroke="none"/>
+   </g>
+  </svg>
+ </div>
+</section>
+<div class="haz" aria-hidden="true"></div>
+
+<section class="s" id="student-lookup"><div class="wrap">
+ <div class="sh"><b>00</b><h2>معرفة التسلسل ويوم الرسم الهندسي</h2><span>المرحلة الأولى صباحي (ج)</span></div>
+ <div class="plate lookup-box">
+  <form class="lookup-form" id="studentForm">
+   <input id="studentNameInput" type="search" placeholder="اكتب اسمك الثلاثي (مثال: احمد ماجد عزيز)" aria-label="الاسم الثلاثي للطالب" autocomplete="off">
+   <button class="lookup-btn" type="submit">بحث</button>
+  </form>
+  <p class="lookup-hint">التسلسلات (1 – 60): الرسم الهندسي يوم الاثنين · التسلسلات (61 – 121): الرسم الهندسي يوم الثلاثاء.</p>
+  <div class="lookup-res" id="studentResult" aria-live="polite"></div>
+ </div>
+</div></section>
+
+<section class="s" id="schedule"><div class="wrap">
+ <div class="sh"><b>01</b><h2>جدول المحاضرات</h2><span id="todayLbl"></span></div>
+ <div class="tabs" id="dayTabs"></div>
+ <div class="lec" id="lecList"></div>
+</div></section>
+
+<section class="s" id="assignments"><div class="wrap">
+ <div class="sh"><b>02</b><h2>الواجبات والامتحانات</h2><span id="aCount"></span></div>
+ <div class="filters"><input id="q" type="search" placeholder="ابحث عن واجب أو مادة" aria-label="بحث"><div class="filters" id="chips" style="margin:0"></div></div>
+ <div class="tl" id="aList"></div>
+</div></section>
+
+<section class="s" id="alerts"><div class="wrap">
+ <div class="sh"><b>03</b><h2>لوحة التنبيهات</h2></div>
+ <div class="board" id="board"></div>
+</div></section>
+
+<section class="s" id="dept"><div class="wrap">
+ <div class="sh"><b>04</b><h2>هوية القسم</h2><span>الهندسة الميكانيكية – جامعة البصرة</span></div>
+ <div class="fields">
+  <div class="plate"><i>01</i><h3>الثرموديناميك</h3><p>الطاقة والحرارة وكيف تتحول إلى شغل.</p></div>
+  <div class="plate"><i>02</i><h3>ميكانيك الموائع</h3><p>سلوك السوائل والغازات في الأنابيب والمضخات.</p></div>
+  <div class="plate"><i>03</i><h3>تصميم المكائن</h3><p>الأعمدة والتروس والمحامل وحسابات الإجهاد.</p></div>
+  <div class="plate"><i>04</i><h3>هندسة التصنيع</h3><p>من الرسم الهندسي إلى القطعة في الورشة.</p></div>
+ </div>
+</div></section>
+
+<section class="s" id="tools"><div class="wrap">
+ <div class="sh"><b>05</b><h2>صندوق العدة</h2></div>
+ <div class="tools">
+  <div class="plate tool"><h3>محوّل الوحدات</h3>
+   <div class="row"><select id="cCat" aria-label="النوع"></select></div>
+   <div class="row"><input id="cVal" type="number" value="1" step="any" aria-label="القيمة"><select id="cFrom" aria-label="من"></select><select id="cTo" aria-label="إلى"></select></div>
+   <div class="out" id="cOut"></div></div>
+  <div class="plate tool"><h3>الإجهاد العمودي (σ = F / A)</h3>
+   <div class="row"><div><label class="l" for="sF">القوة F (نيوتن)</label><input id="sF" type="number" step="any" value="10000"></div><div><label class="l" for="sA">المساحة A (مم²)</label><input id="sA" type="number" step="any" value="200"></div></div>
+   <div class="out" id="sOut"></div></div>
+  <div class="plate tool"><h3>القدرة من العزم (P = T·ω)</h3>
+   <div class="row"><div><label class="l" for="pT">العزم T (نيوتن.م)</label><input id="pT" type="number" step="any" value="120"></div><div><label class="l" for="pN">السرعة n (دورة/دقيقة)</label><input id="pN" type="number" step="any" value="1500"></div></div>
+   <div class="out" id="pOut"></div></div>
+ </div>
+</div></section>
+
+<section class="s" id="resources"><div class="wrap">
+ <div class="sh"><b>06</b><h2>المصادر والملازم</h2></div>
+ <div class="res" id="resList"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+ <div class="t">الهندسة الميكانيكية – المرحلة الأولى، شعبة C – كلية الهندسة – جامعة البصرة</div>
+ <div class="c">© <span id="yr">2026</span> محمد ماجد كريم الفريجي® – جميع الحقوق محفوظة</div>
+</div></footer>
+
+<script>
+/* ===== عدّل البيانات من هنا فقط ===== */
+const CONFIG = { telegram: "https://mh50-p.github.io/co/" };
+
+/* قائمة طلبة المرحلة الأولى صباحي (ج) 2026-2027 (التسلسل 1-60 الاثنين، 61-121 الثلاثاء) */
+const STUDENTS = [
+  { seq: 1, name: "احمد الامين صفاء سليم" },
+  { seq: 2, name: "احمد عادل معلا حمود" },
+  { seq: 3, name: "احمد عزت عبدالرسول كاظم" },
+  { seq: 4, name: "احمد ماجد عزيز" },
+  { seq: 5, name: "اديان جمال محمد ناجي داود" },
+  { seq: 6, name: "انور هادي تفاح" },
+  { seq: 7, name: "جاسم محمد عباس عكلو" },
+  { seq: 8, name: "جعفر كاظم كامل عبد" },
+  { seq: 9, name: "جلال رحيم علي محمد" },
+  { seq: 10, name: "حسام احمد خلف" },
+  { seq: 11, name: "حسن رياض كاظم حالوب" },
+  { seq: 12, name: "حسن شهيد عبد الكريم عبد الرضا" },
+  { seq: 13, name: "حسن عباس خيري شاوش" },
+  { seq: 14, name: "حسن علي حسان" },
+  { seq: 15, name: "حسن فراس جبار ديوان" },
+  { seq: 16, name: "حسنين حيدر حسين عبد الامير" },
+  { seq: 17, name: "حسين احمد شنشول سكر" },
+  { seq: 18, name: "حسين حسن غازي شناوه" },
+  { seq: 19, name: "حسين عبد الامير توفيق" },
+  { seq: 20, name: "حسين عدنان مجيد" },
+  { seq: 21, name: "حسين عدي حسين عبد الرؤوف" },
+  { seq: 22, name: "حسين عزام عبد الحسين" },
+  { seq: 23, name: "حسين عقيل حليم مير علي" },
+  { seq: 24, name: "حسين علي عبد الحسين غضبان" },
+  { seq: 25, name: "حسين علي مفتاح" },
+  { seq: 26, name: "حسين محمد هادي جابر" },
+  { seq: 27, name: "حيدر ابراهيم عبد الامام جاسم" },
+  { seq: 28, name: "حيدر حسن عبد الله" },
+  { seq: 29, name: "حيدر عباس عبد الجليل طاهر" },
+  { seq: 30, name: "رضا فهد ناظم عامر" },
+  { seq: 31, name: "رضا قاسم حبتر" },
+  { seq: 32, name: "رقية جعفر كنعان" },
+  { seq: 33, name: "رقية ناظم جواد كاظم" },
+  { seq: 34, name: "روان ماجد محمد" },
+  { seq: 35, name: "زهراء عدي عاشور" },
+  { seq: 36, name: "زيد اسامه ارحيمه" },
+  { seq: 37, name: "زين العابدين حيدر غازي" },
+  { seq: 38, name: "زين العابدين عدنان كاظم علي" },
+  { seq: 39, name: "زينب علي زيارة عداي" },
+  { seq: 40, name: "سجاد ابراهيم حسن" },
+  { seq: 41, name: "سجاد اسعد زاجي هاشم" },
+  { seq: 42, name: "سجاد رعد كريم عبد الرضا" },
+  { seq: 43, name: "سجاد طالب صابر ضيدان" },
+  { seq: 44, name: "سجاد عصام ثابت" },
+  { seq: 45, name: "سيف الدين نعيم عبد الرضا" },
+  { seq: 46, name: "شبر محمد عبد المهدي عبد الزهرة" },
+  { seq: 47, name: "شيماء فهد راضي" },
+  { seq: 48, name: "صادق جعفر عباس" },
+  { seq: 49, name: "صادق مازن جميل مسيم" },
+  { seq: 50, name: "صالح عبد العزيز فيصل عبد الهادي" },
+  { seq: 51, name: "طه علي طه" },
+  { seq: 52, name: "طه علي طه" },
+  { seq: 53, name: "عباس بسام حسين علي" },
+  { seq: 54, name: "عباس بشير حرمل" },
+  { seq: 55, name: "عباس سعدي برهان" },
+  { seq: 56, name: "عباس سلام جاسم محمد" },
+  { seq: 57, name: "عباس غسان عدنان" },
+  { seq: 58, name: "عباس محمد عبد السيد حميد" },
+  { seq: 59, name: "عباس همام عباس فرج" },
+  { seq: 60, name: "عبد الرحمن منتظر عبد الصادق" },
+  { seq: 61, name: "عبد الله بلال عبد العظيم" },
+  { seq: 62, name: "عبد الله حسام عبد السادة" },
+  { seq: 63, name: "عبد الله رياض عبد الكريم" },
+  { seq: 64, name: "عبد الله عباس فاضل" },
+  { seq: 65, name: "عبد الله قصي علي" },
+  { seq: 66, name: "عبد الله مشرق طالب" },
+  { seq: 67, name: "عزالدين واثق صينخ" },
+  { seq: 68, name: "علاوي جواد كاظم علي" },
+  { seq: 69, name: "علي احمد زكي" },
+  { seq: 70, name: "علي تحسين كاظم" },
+  { seq: 71, name: "علي حمد إبراهيم هاشم" },
+  { seq: 72, name: "علي خلدون عبد المهدي عبد الله" },
+  { seq: 73, name: "علي خليل اسد" },
+  { seq: 74, name: "علي سعد محي" },
+  { seq: 75, name: "علي صاحب ثجيل جبر" },
+  { seq: 76, name: "علي طاهر داود سلمان" },
+  { seq: 77, name: "علي عبد الجليل مناتي مهدي" },
+  { seq: 78, name: "علي فلاح معروف" },
+  { seq: 79, name: "علي كريم راضي مزعل" },
+  { seq: 80, name: "علي محمد عبد لعيبي" },
+  { seq: 81, name: "علي همام حياوي راغب" },
+  { seq: 82, name: "علي يوسف محمد" },
+  { seq: 83, name: "غدير حسن عبود طارش" },
+  { seq: 84, name: "فاطمة بشير صبيح" },
+  { seq: 85, name: "فاطمة عبد الصاحب مجيد" },
+  { seq: 86, name: "فؤاد عماد سعيد" },
+  { seq: 87, name: "الكاظم جودت عبد الكاظم" },
+  { seq: 88, name: "كاظم مصطفى ضياء الدين" },
+  { seq: 89, name: "كرار حيدر عبد الكريم" },
+  { seq: 90, name: "كرار حيدر علي عبد السادة" },
+  { seq: 91, name: "كرار رافد عاشور" },
+  { seq: 92, name: "كرار عادل رؤوف فالح" },
+  { seq: 93, name: "كرار ناظم خلف فجر" },
+  { seq: 94, name: "كريم قاسم احمد محمد" },
+  { seq: 95, name: "مجتبى محمد عزيز كريم" },
+  { seq: 96, name: "محمد الباقر عقيل عبد الله ساري" },
+  { seq: 97, name: "محمد باقر صفاء حامد حسين" },
+  { seq: 98, name: "محمد سمير خريبط" },
+  { seq: 99, name: "محمد سمير عبد الله علي" },
+  { seq: 100, name: "محمد صدام حسين" },
+  { seq: 101, name: "محمد عبد الله حميد عزيز" },
+  { seq: 102, name: "محمد عدي ناصر عبود" },
+  { seq: 103, name: "محمد عقيل يحيى نعمة" },
+  { seq: 104, name: "محمد علاء طه" },
+  { seq: 105, name: "محمد علاء عبد مسلم" },
+  { seq: 106, name: "محمد ماجد كريم جاسم" },
+  { seq: 107, name: "محمد محسن حمدان مزبان" },
+  { seq: 108, name: "محمد مشتاق جبار عبد" },
+  { seq: 109, name: "محمد مصطفى حمزة" },
+  { seq: 110, name: "مرتجى اسعد فرج حمزة" },
+  { seq: 111, name: "مرتضى حسان مجيد حسين" },
+  { seq: 112, name: "مصطفى جواد كاظم" },
+  { seq: 113, name: "منار جلال حمدي" },
+  { seq: 114, name: "منتظر عبد الرحمن خطار" },
+  { seq: 115, name: "منتظر محمد عبد الحسين عباس" },
+  { seq: 116, name: "مهيمن عامر حسين عذير" },
+  { seq: 117, name: "مؤمل احمد ناصر" },
+  { seq: 118, name: "نصر الله عدنان عبد الحسين" },
+  { seq: 119, name: "نور الزهراء حسين علي حسون" },
+  { seq: 120, name: "يوسف مسلم خليل لومي" },
+  { seq: 121, name: "يوسف واثق توفيق" }
+];
+
+const ASSIGNMENTS = [
+  {subject:"رياضيات", title:"امتحان", desc:"امتحان بالدوال استخراج الـ Domain و الـ Range", due:"2026-12-20T08:30"},
+  {subject:"ميكانيك سكوني", title:"امتحان مع حل الاسئلة السبعة", desc:"امتحان من بداية الملزمة لغاية صفحة 13 غير داخلة بالامتحان بالاضافة الى حل المسائل 2.1 إلى 2.7 من الكتاب المنهجي", due:"2026-12-14T11:30"},
+  {subject:"علوم تطبيقية – كيمياء", title:"امتحان", desc:"المحاضرة الاولى والثانية.", due:"2026-12-16T12:30"},
+  {subject:"ديمقراطية وحقوق الانسان", title:"تقرير", desc:"تقرير", due:"2026-12-24T10:30"},
+  {subject:"اللغة العربية", title:"تقرير", desc:"تقرير عملي (بخط اليد) المواضيع موجودة بكلاس روم او الصف الالكتروني اقل عدد لكتابة التقرير هو (6 صفحات) مدة الكتابة 14 يوم اسبوعين", due:"2026-12-20T10:30"}
+];
+const SCHEDULE = [
+  ["الأحد","08:30 – 10:30","رياضيات","م.م فاطمة حميد","قاعة 3"],
+  ["الأحد","10:30 – 12:30","اللغة العربية","م.م ماهر إسماعيل","قاعة 3"],
+  ["الاثنين","11:30 – 02:30","ميكانيك سكوني","د. رحيم خزعل","قاعة 3"],
+  ["الثلاثاء","08:30 – 12:30","الرسم الهندسي","—","مرسم الميكانيك"],
+  ["الثلاثاء","12:30 – 02:30","حاسوب I","د. حسنين ابراهيم","قاعة 3"],
+  ["الأربعاء","08:30 – 10:30","ميكانيك سكوني","د. رحيم خزعل","قاعة 5 كيمياوي"],
+  ["الأربعاء","10:30 – 12:30","رياضيات","م.م فاطمة حميد","قاعة 4 مكتبة"],
+  ["الأربعاء","12:30 – 02:30","علوم تطبيقية – كيمياء","د. تحسين علي","قاعة 4 مكتبة"],
+  ["الخميس","08:30 – 10:30","مختبر برمجة حاسبات","—","—"],
+  ["الخميس","10:30 – 12:30","ديمقراطية وحقوق الإنسان","د. بسيم عبدالكاظم","قاعة ح"],
+  ["الخميس","12:30 – 02:30","علوم تطبيقية – فيزياء","د. عقيل محسن","قاعة ح"]
+];
+const ALERTS = [
+  {date:"2026-12-08", text:"امتحان كوز ستاتك وامتحان كوز كيمياء."},
+  {date:"2026-12-06", text:"حضروا نفسكم واتفقوا على موعد لحفلة التعارف على الاغلب الثلاثاء."},
+  {date:"2026-12-13", text:"يضاف لجدول يوم الاثنين مادة الرسم الهندسي حسب الاسماء الموجودة بكروب التبليغات فقط..."},
+  {date:"2026-12-13", text:"التجميع للحفل على الاغلب 2000 دينار السعر غير مؤكد 100% ننتظر الاكيد من الممثل وننشر الخبر علما ان التجميع غدا الاثنين الموافق 2026/12/14"},
+  {date:"2026-12-13", text:"بالرسم الهندسي لاتنسون الملزمة ولاتنسون الادوات والالتزام بالزي الرسمي"},
+  {date:"2026-12-13", text:"ادوات الرسم المطلوبة (مسطرة T قياس 80 CM و مثلث قياس 45 ومثلث 30-60 و ممحاة و مبراة وقلم نوع H,2H,3H,HB وقلم ميكانيكي قياس 0.5 و قياس 0.7 ولاصق شفاف للتثبيت و شيت (ورق) قياس A3 يكون ذو وجهين الاول خشن (محبب) والثاني ناعم (املس))."},
+  {date:"2026-12-13", text:"تم نشر واجبات الأسبوع القادم. راجع قسم الواجبات."}
+];
+const RESOURCES = [
+  {t:"ملازم المحاضرات", d:"ملفات PDF لكل مادة", u:"#"},
+  {t:"الامتحانات السابقة", d:"نماذج أسئلة محلولة", u:"#"},
+  {t:"جداول الامتحانات", d:"المواعيد الرسمية للكلية", u:"#"},
+  {t:"الموقع الرسمي للجامعة", d:"جامعة البصرة", u:"https://www.uobasrah.edu.iq"}
+];
+/* ==================================== */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&","<":"<",">":">",'"':"""}[c]));
+const LOC = "ar-IQ-u-nu-latn";
+const fmtDate = d => d.toLocaleDateString(LOC,{weekday:"long",day:"numeric",month:"long"});
+const fmtTime = d => d.toLocaleTimeString(LOC,{hour:"2-digit",minute:"2-digit"});
+const DAYS = ["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس"];
+let query = "", subj = "", day = 0;
+
+/* توحيد النصوص العربية لمطابقة الاسم الثلاثي */
+function normName(str){
+  return String(str || "")
+    .trim()
+    .replace(/[\u064B-\u065F]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/\s+/g, " ");
+}
+
+function firstThreeWords(fullName){
+  return normName(fullName).split(" ").slice(0, 3).join(" ");
+}
+
+function getDrawingDay(seq){
+  return seq <= 60 ? "يوم الاثنين" : "يوم الثلاثاء";
+}
+
+function renderStudentLookup(rawInput){
+  const box = $("#studentResult");
+  const clean = normName(rawInput);
+  if (!clean){
+    box.innerHTML = `<div class="lookup-err">يرجى كتابة الاسم الثلاثي أولاً.</div>`;
+    return;
+  }
+  const matches = STUDENTS.filter(st => {
+    const fullNorm = normName(st.name);
+    const threeNorm = firstThreeWords(st.name);
+    return fullNorm === clean || threeNorm === clean;
+  });
+  if (!matches.length){
+    box.innerHTML = `<div class="lookup-err">لم يتم العثور على اسم ثلاثي مطابق لـ "${esc(rawInput.trim())}". تأكد من كتابة الاسم الثلاثي بشكل صحيح.</div>`;
+    return;
+  }
+  box.innerHTML = matches.map(st => {
+    const isMon = st.seq <= 60;
+    const dayClass = isMon ? "badge-mon" : "badge-tue";
+    const dayLabel = getDrawingDay(st.seq);
+    return `<div class="student-card">
+      <div class="student-stat"><small>الاسم في القائمة</small><strong>${esc(st.name)}</strong></div>
+      <div class="student-stat"><small>التسلسل في الشعبة</small><strong>#${esc(st.seq)}</strong></div>
+      <div class="student-stat"><small>مادة الرسم الهندسي</small><strong class="${dayClass}">${esc(dayLabel)}</strong></div>
+    </div>`;
+  }).join("");
+}
+
+$("#studentForm").addEventListener("submit", e => {
+  e.preventDefault();
+  renderStudentLookup($("#studentNameInput").value);
+});
+$("#studentNameInput").addEventListener("input", e => {
+  const val = e.target.value;
+  if (!val.trim()){ $("#studentResult").innerHTML = ""; return; }
+  if (normName(val).split(" ").length >= 3){
+    renderStudentLookup(val);
+  }
+});
+
+/* الوضع الفاتح/الداكن */
+try { const t = localStorage.getItem("th"); if (t) document.documentElement.dataset.theme = t; } catch(e) {}
+$("#themeBtn").addEventListener("click", () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const nx = cur === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = nx;
+  try { localStorage.setItem("th", nx); } catch(e) {}
+});
+
+function left(due){
+  const ms = new Date(due) - new Date();
+  if (ms <= 0) return {txt:"انتهى الموعد", cls:"", past:true};
+  const h = Math.floor(ms/36e5), d = Math.floor(h/24);
+  const txt = d >= 1 ? `باقي ${d} يوم و${h%24} ساعة` : (h >= 1 ? `باقي ${h} ساعة` : "باقي أقل من ساعة");
+  return {txt, cls: h < 48 ? "red" : (d < 7 ? "amber" : "green"), past:false};
+}
+const upcoming = () => ASSIGNMENTS.filter(a => !left(a.due).past).sort((a,b) => new Date(a.due) - new Date(b.due));
+
+/* العدّاد */
+function tick(){
+  const up = upcoming()[0];
+  if (!up){ $("#nxLbl").textContent = "لا توجد مواعيد تسليم قريبة"; ["D","H","M","S"].forEach(k => $("#cd"+k).textContent = "0"); return; }
+  $("#nxLbl").textContent = "أقرب موعد: " + up.subject + " – " + up.title;
+  let s = Math.max(0, Math.floor((new Date(up.due) - new Date())/1000));
+  $("#cdD").textContent = Math.floor(s/86400); s %= 86400;
+  $("#cdH").textContent = String(Math.floor(s/3600)).padStart(2,"0"); s %= 3600;
+  $("#cdM").textContent = String(Math.floor(s/60)).padStart(2,"0");
+  $("#cdS").textContent = String(s%60).padStart(2,"0");
+}
+
+/* الجدول */
+function renderTabs(){
+  const g = new Date().getDay();
+  $("#dayTabs").innerHTML = DAYS.map((d,i) => `<button type="button" class="tab" data-i="${i}" aria-pressed="${i===day}">${d}${i===g ? "<em>اليوم</em>" : ""}</button>`).join("");
+  $("#todayLbl").textContent = fmtDate(new Date());
+}
+function renderLectures(){
+  const rows = SCHEDULE.filter(r => r[0] === DAYS[day]);
+  $("#lecList").innerHTML = rows.length ? rows.map(r => `<div class="plate"><div class="t">${esc(r[1])}</div><h3>${esc(r[2])}</h3><p>${esc(r[3])} · ${esc(r[4])}</p></div>`).join("") : `<div class="empty">لا توجد محاضرات في هذا اليوم.</div>`;
+}
+$("#dayTabs").addEventListener("click", e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  day = Number(b.dataset.i); renderTabs(); renderLectures();
+});
+
+/* الواجبات */
+function gcal(a){
+  const d = new Date(a.due), s = new Date(d - 36e5);
+  const f = x => x.toISOString().replace(/[-:]|\.\d{3}/g,"");
+  return "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent("تسليم: " + a.title + " (" + a.subject + ")") + "&dates=" + f(s) + "/" + f(d) + "&details=" + encodeURIComponent(a.desc);
+}
+function renderChips(){
+  const subs = [...new Set(ASSIGNMENTS.map(a => a.subject))];
+  $("#chips").innerHTML = ["", ...subs].map(s => `<button type="button" class="chip" data-s="${esc(s)}" aria-pressed="${s===subj}">${s ? esc(s) : "الكل"}</button>`).join("");
+}
+$("#chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  subj = b.dataset.s; renderChips(); renderAssignments();
+});
+function renderAssignments(){
+  const list = ASSIGNMENTS
+    .filter(a => (a.subject + a.title + a.desc).includes(query) && (!subj || a.subject === subj))
+    .sort((a,b) => (left(a.due).past - left(b.due).past) || (new Date(a.due) - new Date(b.due)));
+  $("#aCount").textContent = upcoming().length + " موعد قادم";
+  $("#aList").innerHTML = list.length ? list.map(a => {
+    const c = left(a.due), d = new Date(a.due);
+    return `<article class="plate as ${c.past ? "past" : ""}">
+      <div class="dt"><b>${d.getDate()}</b><small>${d.toLocaleDateString(LOC,{month:"short"})}</small></div>
+      <div><div class="sub">${esc(a.subject)}</div><h3>${esc(a.title)}</h3><p>${esc(a.desc)}</p><p>${fmtDate(d)} · ${fmtTime(d)}</p></div>
+      <div class="st"><b class="${c.cls}">${c.txt}</b>${c.past ? "" : `<a href="${gcal(a)}" target="_blank" rel="noopener">أضف للتقويم</a>`}</div>
+    </article>`;
+  }).join("") : `<div class="empty">لا توجد نتائج مطابقة. امسح البحث وجرّب كلمة ثانية.</div>`;
+}
+$("#q").addEventListener("input", e => { query = e.target.value.trim(); renderAssignments(); });
+
+/* التنبيهات */
+function renderAlerts(){
+  const s = [...ALERTS].sort((a,b) => b.date.localeCompare(a.date));
+  $("#topNote").hidden = !s.length;
+  if (s.length) $("#noteTxt").textContent = "تنبيه: " + s[0].text;
+  $("#board").innerHTML = s.map(a => `<div class="plate note"><time>${fmtDate(new Date(a.date + "T12:00"))}</time><p>${esc(a.text)}</p></div>`).join("");
+}
+
+/* الأدوات */
+const UNITS = {
+  "الطول":{mm:.001,cm:.01,m:1,"in":.0254,ft:.3048},
+  "الضغط":{Pa:1,kPa:1e3,MPa:1e6,bar:1e5,psi:6894.757,atm:101325},
+  "القوة":{N:1,kN:1e3,kgf:9.80665,lbf:4.448222},
+  "الطاقة":{J:1,kJ:1e3,kWh:3.6e6,cal:4.184,BTU:1055.056},
+  "القدرة":{W:1,kW:1e3,hp:745.7},
+  "الحرارة":{"°C":0,"°F":0,K:0}
+};
+const toC = (v,u) => u === "°C" ? v : u === "°F" ? (v-32)*5/9 : v-273.15;
+const fromC = (v,u) => u === "°C" ? v : u === "°F" ? v*9/5+32 : v+273.15;
+const num = x => Number(x.toPrecision(6)).toLocaleString("en-US",{maximumFractionDigits:6});
+function fillUnits(){
+  const u = Object.keys(UNITS[$("#cCat").value]);
+  $("#cFrom").innerHTML = $("#cTo").innerHTML = u.map(x => `<option>${x}</option>`).join("");
+  $("#cTo").selectedIndex = Math.min(1, u.length-1);
+  convert();
+}
+function convert(){
+  const cat = $("#cCat").value, v = parseFloat($("#cVal").value), a = $("#cFrom").value, b = $("#cTo").value;
+  if (isNaN(v)){ $("#cOut").textContent = "أدخل رقماً"; return; }
+  const r = cat === "الحرارة" ? fromC(toC(v,a),b) : v*UNITS[cat][a]/UNITS[cat][b];
+  $("#cOut").textContent = `${num(v)} ${a} = ${num(r)} ${b}`;
+}
+function calcStress(){
+  const F = parseFloat($("#sF").value), A = parseFloat($("#sA").value);
+  $("#sOut").textContent = (A > 0 && !isNaN(F)) ? `σ = ${num(F/A)} MPa` : "أدخل قوة ومساحة أكبر من صفر";
+}
+function calcPower(){
+  const T = parseFloat($("#pT").value), n = parseFloat($("#pN").value);
+  $("#pOut").textContent = (!isNaN(T) && !isNaN(n)) ? `P = ${num(T*2*Math.PI*n/60/1000)} kW (${num(T*2*Math.PI*n/60/745.7)} hp)` : "أدخل العزم والسرعة";
+}
+
+/* المحرك المتحرك */
+function engine(t){
+  const a = t/500, r = 46, L = 120, cy = 320;
+  const px = 200 + r*Math.sin(a), py = cy - r*Math.cos(a);
+  const y = py - Math.sqrt(L*L - (r*Math.sin(a))**2);
+  $("#crk").setAttribute("x2", px); $("#crk").setAttribute("y2", py);
+  $("#pin").setAttribute("cx", px); $("#pin").setAttribute("cy", py);
+  $("#rod").setAttribute("x1", px); $("#rod").setAttribute("y1", py); $("#rod").setAttribute("y2", y);
+  $("#pis").setAttribute("y", y - 36);
+  $("#fly").setAttribute("transform", `rotate(${(a*180/Math.PI)%360} 200 ${cy})`);
+}
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) engine(1200);
+else { const loop = t => { engine(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+
+/* تشغيل */
+$("#cCat").innerHTML = Object.keys(UNITS).map(x => `<option>${x}</option>`).join("");
+$("#cCat").addEventListener("change", fillUnits);
+["cVal","cFrom","cTo"].forEach(id => $("#"+id).addEventListener("input", convert));
+["sF","sA"].forEach(id => $("#"+id).addEventListener("input", calcStress));
+["pT","pN"].forEach(id => $("#"+id).addEventListener("input", calcPower));
+$("#tgBtn").href = CONFIG.telegram;
+$("#resList").innerHTML = RESOURCES.map(r => `<a class="plate" href="${esc(r.u)}" target="_blank" rel="noopener"><b>${esc(r.t)}</b><span>${esc(r.d)}</span></a>`).join("");
+$("#yr").textContent = new Date().getFullYear();
+{ const g = new Date().getDay(); day = g <= 4 ? g : 0; }
+fillUnits(); calcStress(); calcPower();
+renderTabs(); renderLectures(); renderChips(); renderAssignments(); renderAlerts(); tick();
+setInterval(tick, 1000);
+setInterval(renderAssignments, 60000);
+</script>
+</body>
+</html>
