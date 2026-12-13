@@ -406,7 +406,7 @@ const RESOURCES = [
 /* ==================================== */
 
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&","<":"<",">":">",'"':"""}[c]));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const LOC = "ar-IQ-u-nu-latn";
 const fmtDate = d => d.toLocaleDateString(LOC,{weekday:"long",day:"numeric",month:"long"});
 const fmtTime = d => d.toLocaleTimeString(LOC,{hour:"2-digit",minute:"2-digit"});
@@ -419,6 +419,9 @@ function normName(str){
     .trim()
     .replace(/[\u064B-\u065F]/g, "")
     .replace(/[أإآ]/g, "ا")
+    .replace(/ؤ/g, "و")
+    .replace(/ئ/g, "ي")
+    .replace(/ء/g, "")
     .replace(/ى/g, "ي")
     .replace(/ة/g, "ه")
     .replace(/\s+/g, " ");
@@ -549,7 +552,7 @@ $("#q").addEventListener("input", e => { query = e.target.value.trim(); renderAs
 
 /* التنبيهات */
 function renderAlerts(){
-  const s = [...ALERTS].sort((a,b) => b.date.localeCompare(a.date));
+  const s = [...ALERTS].sort((a,b) => new Date(b.date) - new Date(a.date));
   $("#topNote").hidden = !s.length;
   if (s.length) $("#noteTxt").textContent = "تنبيه: " + s[0].text;
   $("#board").innerHTML = s.map(a => `<div class="plate note"><time>${fmtDate(new Date(a.date + "T12:00"))}</time><p>${esc(a.text)}</p></div>`).join("");
