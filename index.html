@@ -203,9 +203,27 @@
       animation: pinPulse 2.2s ease-in-out infinite;
     }
 
+    @keyframes textPulse {
+      0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      50% {
+        opacity: 0.5;
+        transform: scale(1.04);
+      }
+    }
+
+    .notice:not([hidden]) #noteTxt {
+      display: inline-block;
+      transform-origin: right center;
+      animation: textPulse 1.6s ease-in-out infinite;
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .notice:not([hidden]),
-      .notice:not([hidden]) .pin-icon {
+      .notice:not([hidden]) .pin-icon,
+      .notice:not([hidden]) #noteTxt {
         animation: none;
       }
     }
@@ -1005,7 +1023,11 @@
 
   <script>
     /* ===== عدّل البيانات من هنا فقط ===== */
-    const CONFIG = { telegram: "https://mh50-p.github.io/co/" };
+    const CONFIG = {
+      telegram: "https://mh50-p.github.io/co/",
+      // نص التنبيه النابض أعلى الصفحة: عدّله هنا فقط. اتركه فارغاً "" لإخفاء الشريط.
+      topNotice: "التجميع للحفل 3000 دينار، والتجميع الثلاثاء والأربعاء والخميس، والحفلة يوم الأحد المقبل."
+    };
 
     const STUDENTS = [
       { seq: 1, name: "احمد الامين صفاء سليم" },
@@ -1175,10 +1197,10 @@
 
     const $ = s => document.querySelector(s);
     const esc = s => String(s).replace(/[&<>"]/g, c => ({
-      "&": "&",
-      "<": "<",
-      ">": ">",
-      '"': """
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;"
     }[c]));
     const LOC = "ar-IQ-u-nu-latn";
     const fmtDate = d => d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" });
@@ -1363,8 +1385,9 @@
 
     function renderAlerts() {
       const s = [...ALERTS].sort((a, b) => new Date(b.date) - new Date(a.date));
-      $("#topNote").hidden = !s.length;
-      if (s.length) $("#noteTxt").textContent = "تنبيه: " + s[0].text;
+      const top = (CONFIG.topNotice || "").trim();
+      $("#topNote").hidden = !top;
+      if (top) $("#noteTxt").textContent = "تنبيه: " + top;
       $("#board").innerHTML = s.map(a => `<div class="plate note"><time>${fmtDate(new Date(a.date + "T12:00"))}</time><p>${esc(a.text)}</p></div>`).join("");
     }
 
