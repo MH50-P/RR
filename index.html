@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ورشة الميكانيك – أولى شعبة C – جامعة البصرة</title>
-  <meta name="claude:search" content="موقع لطلبة المرحلة الأولى شعبة C في قسم الهندسة الميكانيكية، جامعة البصرة. يعرض جدول المحاضرات اليومي والواجبات وعدّاداً تنازلياً لأقرب موعد تسليم وتنبيهات القسم وأدوات هندسية. بتصميم ورشة صناعية بلون النحاس والفولاذ مع رسم محرك متحرك.">
+  <meta name="claude:search" content="موقع لطلبة المرحلة الأولى شعبة C في قسم الهندسة الميكانيكية، جامعة البصرة. يعرض جدول المحاضرات اليومي والواجبات وعدّاداً تنازلياً لأقرب موعد تسليم وتنبيهات القسم وأدوات هندسية وقولاً علمياً جديداً كل يوم لعلماء وفلاسفة مثل أينشتاين وسقراط ونيوتن. بتصميم ورشة صناعية بلون النحاس والفولاذ مع رسم تفاعلي لمحرك رباعي الأشواط يُظهر السحب والضغط والاحتراق والعادم.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Changa:wght@500;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
@@ -409,6 +409,284 @@
 
     .plate::after {
       left: 8px;
+    }
+
+    /* Engine controls */
+    .engbox {
+      width: 100%;
+      max-width: 420px;
+      margin-inline: auto;
+    }
+
+    .eng {
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: pan-y;
+    }
+
+    .eng text {
+      font: 600 11.5px var(--fb);
+      fill: #9fb0c0;
+    }
+
+    .stk {
+      list-style: none;
+      margin: 10px 0 0;
+      padding: 0;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .stk li {
+      border: 1px solid #394655;
+      color: #9fb0c0;
+      border-radius: 999px;
+      padding: 0 14px;
+      font-size: 14.5px;
+      transition: background 0.25s, color 0.25s, border-color 0.25s;
+    }
+
+    .stk li.on {
+      background: #ff8a3d;
+      border-color: #ff8a3d;
+      color: #141a21;
+      font-weight: 700;
+    }
+
+    .hero .stkTxt {
+      margin: 8px auto 10px;
+      min-height: 3.4em;
+      max-width: 26em;
+      text-align: center;
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: #c3ccd5;
+    }
+
+    .ctrlrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrlrow label {
+      font-size: 14.5px;
+      color: #c3ccd5;
+    }
+
+    .ctrlrow input[type="range"] {
+      flex: 1;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+      accent-color: #ff8a3d;
+    }
+
+    .btn.sm {
+      padding: 2px 16px;
+      font-size: 14.5px;
+    }
+
+    .engtip {
+      display: block;
+      margin-top: 6px;
+      text-align: center;
+      color: #9fb0c0;
+      font-size: 13px;
+    }
+
+    /* Daily Quote */
+    .qcard {
+      margin: 0;
+      padding: 38px clamp(20px, 5vw, 52px) 22px;
+      overflow: hidden;
+      background-color: #141a21;
+      color: #eef1f4;
+      border: 1px solid #2c3743;
+      border-top: 4px solid var(--cu);
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        radial-gradient(circle at 10% 0%, rgba(255, 138, 61, 0.18), transparent 55%);
+      background-size: 26px 26px, 26px 26px, auto;
+    }
+
+    .qmark {
+      position: absolute;
+      top: -6px;
+      right: 26px;
+      font: 800 160px/1 var(--fh);
+      color: #ff8a3d;
+      opacity: 0.2;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .qcard blockquote {
+      position: relative;
+      margin: 0;
+      max-width: 32em;
+      font: 600 clamp(22px, 3.3vw, 34px)/1.8 var(--fh);
+      color: #fff;
+    }
+
+    .qmeta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .qav {
+      flex: none;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      border: 2px solid #ff8a3d;
+      background: #222c38;
+      color: #ff8a3d;
+      font: 800 26px var(--fh);
+    }
+
+    .qauth {
+      display: block;
+      font: 800 21px/1.3 var(--fh);
+      color: #fff;
+    }
+
+    .qrole {
+      color: #9fb0c0;
+      font-size: 14.5px;
+    }
+
+    .qbadge {
+      margin-inline-start: auto;
+      border: 1px solid #ff8a3d;
+      color: #ffb27d;
+      border-radius: 999px;
+      font-size: 13px;
+      padding: 0 12px;
+    }
+
+    .qbadge[hidden] {
+      display: none;
+    }
+
+    .qfoot {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px dashed #394655;
+    }
+
+    .qprog {
+      flex: 1 1 200px;
+      min-width: 150px;
+    }
+
+    .qbar {
+      height: 6px;
+      background: #222c38;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .qbar i {
+      display: block;
+      width: 0;
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #ff8a3d, #ffb27d);
+      transition: width 1s linear;
+    }
+
+    .qnext {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #9fb0c0;
+    }
+
+    .qnext b {
+      display: inline-block;
+      direction: ltr;
+      font-family: var(--fh);
+      color: #ffb27d;
+    }
+
+    .qctl {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .qcount {
+      color: #9fb0c0;
+      font: 700 14px var(--fh);
+      direction: ltr;
+    }
+
+    .qb {
+      font: 700 14.5px var(--fb);
+      cursor: pointer;
+      padding: 5px 14px;
+      border-radius: 4px;
+      border: 1px solid #ff8a3d;
+      background: none;
+      color: #fff;
+    }
+
+    .qb:hover {
+      background: rgba(255, 138, 61, 0.2);
+    }
+
+    .qb[hidden] {
+      display: none;
+    }
+
+    @keyframes qIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    .qcard.swap blockquote,
+    .qcard.swap .qmeta {
+      animation: qIn 0.6s ease both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .qcard.swap blockquote,
+      .qcard.swap .qmeta {
+        animation: none;
+      }
+
+      .qbar i {
+        transition: none;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .qmark {
+        font-size: 100px;
+        right: 16px;
+      }
     }
 
     /* Student Lookup */
@@ -829,8 +1107,8 @@
         grid-template-columns: 1fr;
       }
 
-      .eng {
-        max-width: 270px;
+      .engbox {
+        max-width: 340px;
         order: -1;
       }
 
@@ -855,6 +1133,7 @@
     <div class="wrap">
       <a class="brand" href="#top"><i>⚙</i> ورشة الميكانيك <small>– أولى C</small></a>
       <nav aria-label="أقسام الموقع">
+        <a href="#quote">قول اليوم</a>
         <a href="#student-lookup">الاستعلام</a>
         <a href="#schedule">الجدول</a>
         <a href="#assignments">الواجبات</a>
@@ -896,27 +1175,124 @@
           </div>
         </div>
 
-        <svg class="eng" viewBox="0 0 400 400" role="img" aria-label="رسم محرك: مكبس وعمود مرفقي يدوران">
-          <g fill="none" stroke="#9fb0c0" stroke-width="3">
-            <path d="M146 80V262M254 80V262" />
-            <rect x="140" y="62" width="120" height="20" fill="#222c38" />
-            <circle cx="200" cy="320" r="66" stroke="#394655" stroke-width="10" />
-            <g id="fly">
-              <circle cx="200" cy="320" r="46" stroke="#ff8a3d" stroke-dasharray="6 8" />
-              <circle cx="200" cy="262" r="5" fill="#ff8a3d" stroke="none" />
-              <circle cx="200" cy="378" r="5" fill="#9fb0c0" stroke="none" />
+        <div class="engbox">
+          <svg class="eng" id="engSvg" viewBox="0 0 400 400" role="img" aria-label="رسم متحرك لمحرك رباعي الأشواط: سحب وضغط واحتراق وعادم">
+            <defs>
+              <radialGradient id="fireG">
+                <stop offset="0" stop-color="#fffbe0" />
+                <stop offset=".35" stop-color="#ffd166" />
+                <stop offset=".7" stop-color="#ff6a1f" />
+                <stop offset="1" stop-color="#c2260f" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="bgG">
+                <stop offset="0" stop-color="#ff8a3d" stop-opacity=".9" />
+                <stop offset="1" stop-color="#ff8a3d" stop-opacity="0" />
+              </radialGradient>
+              <filter id="blur6" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6" /></filter>
+              <clipPath id="chClip"><rect id="chClipR" x="148" y="82" width="104" height="40" /></clipPath>
+            </defs>
+            <circle id="bgGlow" cx="200" cy="150" r="190" fill="url(#bgG)" opacity=".05" />
+            <g id="eg">
+              <g fill="none" stroke-linejoin="round">
+                <path d="M22 38H170V64" stroke="#394655" stroke-width="23" />
+                <path d="M22 38H170V64" stroke="#1a222c" stroke-width="19" />
+                <path d="M378 38H230V64" stroke="#394655" stroke-width="23" />
+                <path d="M378 38H230V64" stroke="#1a222c" stroke-width="19" />
+              </g>
+              <text x="84" y="20" text-anchor="middle">هواء + وقود</text>
+              <text x="316" y="20" text-anchor="middle">غازات العادم</text>
+
+              <g clip-path="url(#chClip)">
+                <rect id="gas" x="148" y="82" width="104" height="190" fill="#5ec8ff" opacity=".2" />
+                <circle id="fire" cx="204" cy="92" r="0" fill="url(#fireG)" opacity="0" />
+                <circle id="shock" cx="204" cy="92" r="0" fill="none" stroke="#fff6d0" stroke-width="3" opacity="0" />
+              </g>
+
+              <g fill="none" stroke="#9fb0c0" stroke-width="3">
+                <path d="M146 80V262M254 80V262" />
+                <rect x="140" y="62" width="120" height="20" fill="#222c38" />
+              </g>
+
+              <g id="vI" fill="none" stroke="#e6eaee" stroke-width="3" stroke-linecap="round">
+                <line x1="170" y1="30" x2="170" y2="80" />
+                <rect x="159" y="79" width="22" height="5" rx="2" fill="#ff8a3d" stroke="none" />
+              </g>
+              <g id="vE" fill="none" stroke="#e6eaee" stroke-width="3" stroke-linecap="round">
+                <line x1="230" y1="30" x2="230" y2="80" />
+                <rect x="219" y="79" width="22" height="5" rx="2" fill="#9fb0c0" stroke="none" />
+              </g>
+
+              <g>
+                <rect x="194" y="6" width="12" height="30" rx="2" fill="#e6eaee" opacity=".9" />
+                <rect x="190" y="36" width="20" height="16" rx="2" fill="#4a5a6b" stroke="#9fb0c0" stroke-width="2" />
+                <rect x="196" y="52" width="8" height="30" fill="#9fb0c0" />
+                <path d="M200 82V91H207" fill="none" stroke="#e6eaee" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+              <polyline id="spk" points="" fill="none" stroke="#d7f1ff" stroke-width="2" stroke-linejoin="round" opacity="0" />
+              <g id="parts"></g>
+              <circle id="flash" cx="204" cy="92" r="30" fill="#fff2b8" opacity="0" filter="url(#blur6)" />
+
+              <g fill="none" stroke="#9fb0c0" stroke-width="3">
+                <circle cx="200" cy="320" r="66" stroke="#394655" stroke-width="10" />
+                <g id="fly">
+                  <circle cx="200" cy="320" r="46" stroke="#ff8a3d" stroke-dasharray="6 8" />
+                  <circle cx="200" cy="262" r="5" fill="#ff8a3d" stroke="none" />
+                  <circle cx="200" cy="378" r="5" fill="#9fb0c0" stroke="none" />
+                </g>
+                <rect id="pis" x="150" y="114" width="100" height="52" rx="4" fill="#2d3a49" stroke="#ff8a3d" />
+                <line id="rod" x1="200" y1="150" x2="200" y2="270" stroke="#e6eaee" stroke-width="9" stroke-linecap="round" />
+                <line id="crk" x1="200" y1="320" x2="200" y2="274" stroke="#ff8a3d" stroke-width="9" stroke-linecap="round" />
+                <circle cx="200" cy="320" r="10" fill="#141a21" stroke="#e6eaee" />
+                <circle id="pin" cx="200" cy="274" r="7" fill="#ff8a3d" stroke="none" />
+              </g>
             </g>
-            <rect id="pis" x="150" y="114" width="100" height="52" rx="4" fill="#2d3a49" stroke="#ff8a3d" />
-            <line id="rod" x1="200" y1="150" x2="200" y2="270" stroke="#e6eaee" stroke-width="9" stroke-linecap="round" />
-            <line id="crk" x1="200" y1="320" x2="200" y2="274" stroke="#ff8a3d" stroke-width="9" stroke-linecap="round" />
-            <circle cx="200" cy="320" r="10" fill="#141a21" stroke="#e6eaee" />
-            <circle id="pin" cx="200" cy="274" r="7" fill="#ff8a3d" stroke="none" />
-          </g>
-        </svg>
+          </svg>
+          <ol class="stk" id="stk" aria-label="أشواط المحرك">
+            <li data-s="2">سحب</li>
+            <li data-s="3">ضغط</li>
+            <li data-s="0">احتراق</li>
+            <li data-s="1">عادم</li>
+          </ol>
+          <p class="stkTxt" id="stkTxt"></p>
+          <div class="ctrlrow">
+            <label for="spd">السرعة</label>
+            <input id="spd" type="range" min="0.25" max="3" step="0.05" value="1">
+            <button class="btn sm" id="engPause" type="button">إيقاف</button>
+          </div>
+          <small class="engtip">اضغط مع الاستمرار على المحرك لترفع الدورات</small>
+        </div>
       </div>
     </section>
 
     <div class="haz" aria-hidden="true"></div>
+
+    <section class="s" id="quote">
+      <div class="wrap">
+        <div class="sh"><b>★</b><h2>قول اليوم</h2><span id="qDate"></span></div>
+        <figure class="plate qcard" id="qCard">
+          <div class="qmark" aria-hidden="true">“</div>
+          <blockquote id="qText"></blockquote>
+          <figcaption class="qmeta">
+            <div class="qav" id="qAv" aria-hidden="true"></div>
+            <div><span class="qauth" id="qAuth"></span><span class="qrole" id="qRole"></span></div>
+            <span class="qbadge" id="qBadge" hidden>نقل بالمعنى</span>
+          </figcaption>
+          <div class="qfoot">
+            <div class="qprog">
+              <div class="qbar" aria-hidden="true"><i id="qProg"></i></div>
+              <div class="qnext">يتغير القول بعد <b id="qLeft">00:00:00</b></div>
+            </div>
+            <div class="qctl">
+              <span class="qcount" id="qCount"></span>
+              <button class="qb" id="qPrev" type="button">السابق</button>
+              <button class="qb" id="qNextBtn" type="button">التالي</button>
+              <button class="qb" id="qToday" type="button" hidden>قول اليوم</button>
+              <button class="qb" id="qCopy" type="button">نسخ</button>
+            </div>
+          </div>
+        </figure>
+      </div>
+    </section>
 
     <section class="s" id="student-lookup">
       <div class="wrap">
@@ -1302,6 +1678,7 @@
     const upcoming = () => ASSIGNMENTS.filter(a => !left(a.due).past).sort((a, b) => new Date(a.due) - new Date(b.due));
 
     function tick() {
+      qTick();
       const up = upcoming()[0];
       if (!up) {
         $("#nxLbl").textContent = "لا توجد مواعيد تسليم قريبة";
@@ -1391,6 +1768,83 @@
       $("#board").innerHTML = s.map(a => `<div class="plate note"><time>${fmtDate(new Date(a.date + "T12:00"))}</time><p>${esc(a.text)}</p></div>`).join("");
     }
 
+    /* ===== أقوال العلماء: أضف أو احذف كما تشاء (p: true = نقل بالمعنى) ===== */
+    const QUOTES = [
+      { q: "الخيال أهم من المعرفة، فالمعرفة محدودة، أما الخيال فيحتضن العالم كله.", a: "ألبرت أينشتاين", r: "فيزيائي · 1879 – 1955" },
+      { q: "الحياة التي لا تُمتحن لا تستحق أن تُعاش.", a: "سقراط", r: "فيلسوف يوناني · 470 – 399 ق.م" },
+      { q: "إن كنتُ قد رأيتُ أبعد من غيري، فلأنني وقفتُ على أكتاف عمالقة.", a: "إسحاق نيوتن", r: "فيزيائي ورياضي · 1643 – 1727" },
+      { q: "طالب الحق ليس من ينظر في كتب المتقدمين فيحسن الظن بها، بل من يتّهم ظنّه فيها ويتوقف فيما يفهمه عنها.", a: "ابن الهيثم", r: "عالم بصريات من البصرة · 965 – 1040 تقريباً", p: true },
+      { q: "لا شيء في الحياة يُخشى، بل يُفهم. والآن حان وقت أن نفهم أكثر لكي نخاف أقل.", a: "ماري كوري", r: "فيزيائية وكيميائية · 1867 – 1934", p: true },
+      { q: "المبدأ الأول ألا تخدع نفسك، وأنت أسهل شخص يمكن خداعه.", a: "ريتشارد فاينمان", r: "فيزيائي · 1918 – 1988" },
+      { q: "الرياضيات هي اللغة التي كُتب بها كتاب الكون.", a: "غاليليو غاليلي", r: "فلكي وفيزيائي · 1564 – 1642", p: true },
+      { q: "لا أملك موهبة خاصة، أنا فقط فضولي بشغف.", a: "ألبرت أينشتاين", r: "فيزيائي · 1879 – 1955" },
+      { q: "جذور التعليم مُرّة، لكن ثماره حلوة.", a: "أرسطو", r: "فيلسوف يوناني · 384 – 322 ق.م", p: true },
+      { q: "العبقرية واحد بالمئة إلهام وتسعة وتسعون بالمئة جهد وعرق.", a: "توماس إديسون", r: "مخترع · 1847 – 1931" },
+      { q: "لا شيء بالغ العجب بحيث يستحيل أن يكون حقاً، ما دام متفقاً مع قوانين الطبيعة.", a: "مايكل فاراداي", r: "فيزيائي وكيميائي · 1791 – 1867" },
+      { q: "بداية الفلسفة هي الدهشة.", a: "سقراط", r: "فيلسوف يوناني · 470 – 399 ق.م", p: true },
+      { q: "أرى نفسي كطفل يلهو على شاطئ البحر، بينما محيط الحقيقة العظيم يمتد أمامي لم يُكتشف.", a: "إسحاق نيوتن", r: "فيزيائي ورياضي · 1643 – 1727" },
+      { q: "حين تستطيع أن تقيس ما تتحدث عنه وتعبّر عنه بالأرقام، فأنت تعرف شيئاً عنه.", a: "اللورد كلفن", r: "فيزيائي · 1824 – 1907" },
+      { q: "الحظ يبتسم للعقل المستعد.", a: "لويس باستور", r: "كيميائي وعالم أحياء · 1822 – 1895" },
+      { q: "الحياة مثل ركوب الدراجة، فلكي تحافظ على توازنك عليك أن تواصل الحركة.", a: "ألبرت أينشتاين", r: "فيزيائي · 1879 – 1955" },
+      { q: "أعطني نقطة ارتكاز وسأحرّك الأرض.", a: "أرخميدس", r: "رياضي ومهندس · 287 – 212 ق.م تقريباً", p: true },
+      { q: "تذكّر أن تنظر إلى النجوم لا إلى قدميك.", a: "ستيفن هوكينغ", r: "فيزيائي · 1942 – 2018" },
+      { q: "المعرفة قوة.", a: "فرانسيس بيكون", r: "فيلسوف وعالم · 1561 – 1626" },
+      { q: "لا أعلم إلا أنني لا أعلم شيئاً.", a: "سقراط", r: "فيلسوف يوناني · 470 – 399 ق.م", p: true },
+      { q: "ما لا أستطيع أن أبنيه، لا أفهمه.", a: "ريتشارد فاينمان", r: "فيزيائي · 1918 – 1988" },
+      { q: "أنا أفكر، إذن أنا موجود.", a: "رينيه ديكارت", r: "فيلسوف ورياضي · 1596 – 1650" },
+      { q: "الشيء المهم ألا تتوقف عن التساؤل.", a: "ألبرت أينشتاين", r: "فيزيائي · 1879 – 1955" }
+    ];
+
+    const dayNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5);
+    let qDay = dayNo(), qOff = 0;
+    const qIdx = () => (((qDay + qOff) % QUOTES.length) + QUOTES.length) % QUOTES.length;
+
+    function renderQuote(animate) {
+      const q = QUOTES[qIdx()];
+      $("#qText").textContent = q.q;
+      $("#qAuth").textContent = q.a;
+      $("#qRole").textContent = q.r;
+      $("#qAv").textContent = q.a.replace(/^ال/, "").charAt(0);
+      $("#qBadge").hidden = !q.p;
+      $("#qDate").textContent = qOff ? "تصفّح الأقوال" : fmtDate(new Date());
+      $("#qToday").hidden = !qOff;
+      $("#qCount").textContent = (qIdx() + 1) + " / " + QUOTES.length;
+      if (animate) {
+        const c = $("#qCard");
+        c.classList.remove("swap");
+        void c.offsetWidth;
+        c.classList.add("swap");
+      }
+    }
+
+    function qTick() {
+      if (dayNo() !== qDay) {
+        qDay = dayNo();
+        qOff = 0;
+        renderQuote(true);
+      }
+      const n = new Date();
+      const s = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+      const e = new Date(n.getFullYear(), n.getMonth(), n.getDate() + 1);
+      const t = Math.floor((e - n) / 1000), z = x => String(x).padStart(2, "0");
+      $("#qLeft").textContent = z(Math.floor(t / 3600)) + ":" + z(Math.floor(t % 3600 / 60)) + ":" + z(t % 60);
+      $("#qProg").style.width = ((n - s) / (e - s) * 100).toFixed(2) + "%";
+    }
+
+    $("#qPrev").addEventListener("click", () => { qOff--; renderQuote(true); });
+    $("#qNextBtn").addEventListener("click", () => { qOff++; renderQuote(true); });
+    $("#qToday").addEventListener("click", () => { qOff = 0; renderQuote(true); });
+    $("#qCopy").addEventListener("click", async () => {
+      const q = QUOTES[qIdx()], b = $("#qCopy");
+      try {
+        await navigator.clipboard.writeText("“" + q.q + "” — " + q.a);
+        b.textContent = "تم النسخ ✓";
+      } catch (e) {
+        b.textContent = "تعذّر النسخ";
+      }
+      setTimeout(() => { b.textContent = "نسخ"; }, 1500);
+    });
+
     const UNITS = {
       "الطول": { mm: 0.001, cm: 0.01, m: 1, "in": 0.0254, ft: 0.3048 },
       "الضغط": { Pa: 1, kPa: 1e3, MPa: 1e6, bar: 1e5, psi: 6894.757, atm: 101325 },
@@ -1433,29 +1887,202 @@
         : "أدخل العزم والسرعة";
     }
 
-    function engine(t) {
-      const a = t / 500, r = 46, L = 120, cy = 320;
-      const px = 200 + r * Math.sin(a), py = cy - r * Math.cos(a);
-      const y = py - Math.sqrt(L * L - (r * Math.sin(a)) ** 2);
-      $("#crk").setAttribute("x2", px);
-      $("#crk").setAttribute("y2", py);
-      $("#pin").setAttribute("cx", px);
-      $("#pin").setAttribute("cy", py);
-      $("#rod").setAttribute("x1", px);
-      $("#rod").setAttribute("y1", py);
-      $("#rod").setAttribute("y2", y);
-      $("#pis").setAttribute("y", y - 36);
-      $("#fly").setAttribute("transform", `rotate(${(a * 180 / Math.PI) % 360} 200 ${cy})`);
+    /* ===== محرك رباعي الأشواط: سحب · ضغط · احتراق · عادم ===== */
+    const PI = Math.PI, CX = 200, CY = 320, CR = 46, CL = 120, HEAD = 82;
+    const NS = "http://www.w3.org/2000/svg";
+    const E = { th: 0, prevPh: 0, speed: 1, rev: 1, hold: false, paused: false, last: 0, shake: 0, accI: 0, accE: 0, stage: -1, iOpen: 0, eOpen: 0 };
+    const PARTS = [];
+    const EL = {};
+    ["crk", "pin", "rod", "pis", "fly", "chClipR", "gas", "fire", "shock", "flash", "spk", "vI", "vE", "bgGlow", "eg", "parts"].forEach(id => { EL[id] = document.getElementById(id); });
+    const PILLS = [...document.querySelectorAll("#stk li")];
+    const STAGE_TXT = {
+      2: "شوط السحب: ينزل المكبس فيدخل خليط الهواء والبنزين من صمام السحب.",
+      3: "شوط الضغط: يصعد المكبس ويضغط الخليط فترتفع حرارته وضغطه.",
+      0: "شوط الاحتراق: الشرارة تشعل الخليط فينفجر ويدفع المكبس للأسفل بقوة.",
+      1: "شوط العادم: يصعد المكبس ويطرد غازات الاحتراق من صمام العادم."
+    };
+    const SPARK_COLS = ["#fff3b0", "#ffd166", "#ff9a3d", "#ff6a1f"];
+    const rnd = (a, b) => a + Math.random() * (b - a);
+
+    function mixC(a, b, t) {
+      const pa = parseInt(a.slice(1), 16), pb = parseInt(b.slice(1), 16);
+      const c = i => Math.round(((pa >> i) & 255) * (1 - t) + ((pb >> i) & 255) * t);
+      return `rgb(${c(16)},${c(8)},${c(0)})`;
     }
 
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      engine(1200);
-    } else {
-      const loop = t => {
-        engine(t);
-        requestAnimationFrame(loop);
-      };
-      requestAnimationFrame(loop);
+    function addPart(o) {
+      if (PARTS.length > 140) return;
+      o.el = document.createElementNS(NS, "circle");
+      o.el.setAttribute("fill", o.c);
+      EL.parts.appendChild(o.el);
+      o.age = 0;
+      PARTS.push(o);
+    }
+
+    function ignite() {
+      E.shake = 1;
+      for (let i = 0; i < 28; i++) {
+        const ang = rnd(0.1, PI - 0.1), sp = rnd(90, 300);
+        addPart({ k: "sp", x: 204, y: 92, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, r: rnd(1.2, 2.5), life: rnd(0.45, 0.95), c: SPARK_COLS[i % 4] });
+      }
+    }
+
+    function spawn(dth, stage) {
+      if (stage === 2) {
+        E.accI += dth * 10;
+        while (E.accI >= 1) {
+          E.accI -= 1;
+          addPart({ k: "in", x: rnd(26, 70), y: 38 + rnd(-5, 5), v: rnd(150, 230), jx: rnd(0, 8), dep: rnd(10, 70), r: rnd(1.8, 3.2), c: "#7fd4ff" });
+        }
+      } else E.accI = 0;
+      if (stage === 1 && E.eOpen > 0.2) {
+        E.accE += dth * 9;
+        while (E.accE >= 1) {
+          E.accE -= 1;
+          addPart({ k: "ex", x: 230 + rnd(-4, 4), y: 92 + rnd(0, 8), v: rnd(120, 170), r: rnd(2.4, 4), c: "#aab4bf" });
+        }
+      } else E.accE = 0;
+    }
+
+    function stepParts(dt, pTop) {
+      for (let i = PARTS.length - 1; i >= 0; i--) {
+        const p = PARTS[i];
+        p.age += dt;
+        let dead = false, op = 1;
+        if (p.k === "in") {
+          if (p.x < 170) {
+            p.x += p.v * dt;
+            if (p.x >= 170) p.x = 170 + p.jx;
+          } else {
+            if (E.iOpen < 0.2) dead = true;
+            p.y += 130 * dt;
+            op = 1 - Math.max(0, p.y - 90) / (p.dep + 6);
+            if (p.y > pTop - 4 || op <= 0.02) dead = true;
+          }
+        } else if (p.k === "ex") {
+          if (p.y > 38) p.y -= p.v * dt;
+          else {
+            p.x += p.v * 0.9 * dt;
+            p.r += 3 * dt;
+            op = Math.max(0, 0.8 - (p.x - 230) / 170);
+            if (p.x > 372 || op <= 0.02) dead = true;
+          }
+        } else {
+          p.vy += 380 * dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          if (p.x < 152) { p.x = 152; p.vx *= -0.6; } else if (p.x > 248) { p.x = 248; p.vx *= -0.6; }
+          if (p.y < HEAD + 2) { p.y = HEAD + 2; p.vy *= -0.5; }
+          op = 1 - p.age / p.life;
+          if (p.y > pTop - 3 || op <= 0) dead = true;
+        }
+        if (dead) {
+          p.el.remove();
+          PARTS.splice(i, 1);
+        } else {
+          p.el.setAttribute("cx", p.x.toFixed(1));
+          p.el.setAttribute("cy", p.y.toFixed(1));
+          p.el.setAttribute("r", p.r.toFixed(1));
+          p.el.setAttribute("opacity", op.toFixed(2));
+        }
+      }
+    }
+
+    function draw(dt) {
+      const ph = ((E.th % (4 * PI)) + 4 * PI) % (4 * PI);
+      const stage = Math.min(3, Math.floor(ph / PI)), u = (ph - stage * PI) / PI;
+      const a = E.th, sn = Math.sin(a), px = CX + CR * sn, py = CY - CR * Math.cos(a);
+      const y = py - Math.sqrt(CL * CL - (CR * sn) ** 2), pTop = y - 36;
+      EL.crk.setAttribute("x2", px); EL.crk.setAttribute("y2", py);
+      EL.pin.setAttribute("cx", px); EL.pin.setAttribute("cy", py);
+      EL.rod.setAttribute("x1", px); EL.rod.setAttribute("y1", py); EL.rod.setAttribute("y2", y);
+      EL.pis.setAttribute("y", pTop);
+      EL.fly.setAttribute("transform", `rotate(${(a * 180 / PI) % 360} 200 ${CY})`);
+
+      const sin = Math.min(1, Math.sin(PI * u) * 1.5);
+      E.iOpen = stage === 2 ? sin : 0;
+      E.eOpen = stage === 1 ? sin : 0;
+      EL.vI.setAttribute("transform", `translate(0 ${(E.iOpen * 10).toFixed(2)})`);
+      EL.vE.setAttribute("transform", `translate(0 ${(E.eOpen * 10).toFixed(2)})`);
+
+      EL.chClipR.setAttribute("height", Math.max(1, pTop - HEAD));
+      let col, op;
+      if (stage === 0) { col = "#ff7a2b"; op = 0.55 * (1 - u) + 0.15; }
+      else if (stage === 1) { col = mixC("#ff7a2b", "#8a97a4", Math.min(1, u * 2.5)); op = 0.15 * (1 - 0.6 * u); }
+      else if (stage === 2) { col = "#5ec8ff"; op = 0.1 + 0.3 * u; }
+      else { col = mixC("#5ec8ff", "#ffd166", u); op = 0.4 + 0.4 * u; }
+      EL.gas.setAttribute("fill", col);
+      EL.gas.setAttribute("opacity", op.toFixed(2));
+
+      const inSpark = ph > 4 * PI - 0.25 || ph < 0.14;
+      const fl = ph < 0.55 ? Math.pow(1 - ph / 0.55, 1.5) : 0;
+      const glow = Math.max(fl, inSpark ? 0.3 : 0);
+      EL.flash.setAttribute("r", (26 + 34 * fl).toFixed(1));
+      EL.flash.setAttribute("opacity", (0.95 * glow).toFixed(2));
+
+      const burning = stage === 0;
+      EL.fire.setAttribute("r", burning ? (14 + 150 * Math.pow(Math.min(1, u * 3.2), 0.65)).toFixed(1) : 0);
+      EL.fire.setAttribute("opacity", burning ? Math.max(0, 1 - u * 1.15).toFixed(2) : 0);
+      const sw = ph < 0.75 ? ph / 0.75 : 1;
+      EL.shock.setAttribute("r", (8 + 190 * sw).toFixed(1));
+      EL.shock.setAttribute("opacity", ph < 0.75 ? (0.9 * (1 - sw)).toFixed(2) : 0);
+      EL.shock.setAttribute("stroke-width", (3 - 2 * sw).toFixed(1));
+      EL.bgGlow.setAttribute("opacity", (0.05 + 0.35 * fl + (burning ? 0.12 * (1 - u) : 0)).toFixed(2));
+      EL.pis.setAttribute("stroke", mixC("#ff8a3d", "#fff2b8", fl));
+
+      if (inSpark) {
+        EL.spk.setAttribute("points", `200,88 ${201.5 + rnd(-1, 1)},${87 + rnd(-1, 2)} ${204 + rnd(-1, 1)},${92 + rnd(-2, 0)} 206,${90 + rnd(-1, 1)} 207,91`);
+        EL.spk.setAttribute("opacity", 1);
+      } else EL.spk.setAttribute("opacity", 0);
+
+      E.shake = Math.max(0, E.shake - dt * 5);
+      if (E.shake > 0) EL.eg.setAttribute("transform", `translate(${(rnd(-1, 1) * 4 * E.shake).toFixed(2)} ${(rnd(-1, 1) * 4 * E.shake).toFixed(2)})`);
+      else EL.eg.removeAttribute("transform");
+
+      if (stage !== E.stage) {
+        E.stage = stage;
+        PILLS.forEach(li => li.classList.toggle("on", +li.dataset.s === stage));
+        $("#stkTxt").textContent = STAGE_TXT[stage];
+      }
+      return { ph, stage, pTop };
+    }
+
+    function frame(now) {
+      requestAnimationFrame(frame);
+      const dt = Math.min(0.05, (now - E.last) / 1000 || 0);
+      E.last = now;
+      if (E.paused) return;
+      E.rev += ((E.hold ? 2.4 : 1) - E.rev) * Math.min(1, dt * 4);
+      const dth = 2.6 * E.speed * E.rev * dt;
+      E.th += dth;
+      const s = draw(dt);
+      if (E.prevPh > 3 * PI && s.ph < PI) ignite();
+      E.prevPh = s.ph;
+      spawn(dth, s.stage);
+      stepParts(dt, s.pTop);
+    }
+
+    {
+      const sv = $("#engSvg"), pb = $("#engPause");
+      $("#spd").addEventListener("input", e => { E.speed = parseFloat(e.target.value); });
+      pb.addEventListener("click", () => {
+        E.paused = !E.paused;
+        pb.textContent = E.paused ? "تشغيل" : "إيقاف";
+        if (E.paused) { E.shake = 0; EL.eg.removeAttribute("transform"); }
+      });
+      sv.addEventListener("pointerdown", e => {
+        E.hold = true;
+        try { sv.setPointerCapture(e.pointerId); } catch (err) {}
+      });
+      ["pointerup", "pointercancel", "pointerleave"].forEach(t => sv.addEventListener(t, () => { E.hold = false; }));
+
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      E.th = reduce ? 0.45 : 4 * PI - 0.9;
+      E.prevPh = ((E.th % (4 * PI)) + 4 * PI) % (4 * PI);
+      draw(0);
+      if (reduce) { E.paused = true; pb.textContent = "تشغيل"; }
+      E.last = performance.now();
+      requestAnimationFrame(frame);
     }
 
     $("#cCat").innerHTML = Object.keys(UNITS).map(x => `<option>${x}</option>`).join("");
@@ -1479,6 +2106,7 @@
     renderChips();
     renderAssignments();
     renderAlerts();
+    renderQuote(false);
     tick();
     setInterval(tick, 1000);
     setInterval(renderAssignments, 60000);
