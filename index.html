@@ -1129,7 +1129,7 @@
   </style>
 </head>
 <body>
-<!-- ===== مقدمة الموقع: الصق هذا الملف كاملاً بعد وسم <body> مباشرةً ===== -->
+<!-- ===== مقدمة الموقع ===== -->
 <style>
   #intro{position:fixed;inset:0;z-index:100;overflow:hidden;touch-action:none}
   #intro .door{position:absolute;left:0;right:0;height:50.5%;background:#0b0f14 repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 2px,transparent 2px 7px);transition:transform 1s cubic-bezier(.8,0,.2,1)}
@@ -1162,7 +1162,6 @@
   const COL = ["#fff3b0", "#ffd166", "#ff8a3d", "#ff5a1f"];
   let start = 0, parts = null, done = false;
 
-  // ===== الصوت: مولَّد بالكود، بدون ملفات =====
   let ac, run, out;
   function tone(dest, type, f1, f2, at, dur, vol, rise) {
     const t = ac.currentTime + at, o = ac.createOscillator(), v = ac.createGain();
@@ -1188,9 +1187,9 @@
       ac.resume();
       out = ac.createDynamicsCompressor(); out.connect(ac.destination);
       run = ac.createGain(); run.connect(out);
-      tone(run, "sawtooth", 38, 210, 0, 2.35, 0.3, 2.1);   // تسارع المحرك
+      tone(run, "sawtooth", 38, 210, 0, 2.35, 0.3, 2.1);
       tone(run, "square", 19, 105, 0, 2.35, 0.14, 2.1);
-      tone(run, "sine", 140, 28, 2.3, 1.2, 0.9);           // الانفجار
+      tone(run, "sine", 140, 28, 2.3, 1.2, 0.9);
       noise(run, 5000, 80, 2.3, 1.4, 0.8);
       [523, 659, 784, 1047, 1319].forEach((f, i) => tone(run, "triangle", f, f, 3 + i * 0.18, 1.4, 0.16));
     } catch (e) { ac = null; }
@@ -1214,7 +1213,6 @@
   }
   box.querySelector("button").onclick = end;
 
-  // نقاط اسم الموقع: نرسمه خفياً ثم نأخذ مواقع البكسلات
   function textPoints() {
     const c = document.createElement("canvas");
     c.width = W; c.height = H;
@@ -1251,7 +1249,6 @@
     g.restore();
   }
 
-  // المرحلة الأولى: تروس وعداد دورات
   function revUp(t) {
     const p = t / 2.3, spin = p * p * p * 22;
     g.clearRect(0, 0, W, H);
@@ -1269,7 +1266,6 @@
     g.globalAlpha = 1;
   }
 
-  // المرحلة الثانية: انفجار ثم تتجمع الشرارات لتكتب الاسم
   function ignite() {
     const pts = textPoints();
     parts = pts.map(([tx, ty]) => {
@@ -1339,7 +1335,6 @@
     requestAnimationFrame(frame);
   }
   goBtn.onclick = () => go(true);
-  // إذا ما انضغط الزر خلال 5 ثواني يشتغل الانترو بدون صوت
   setTimeout(() => ready.then(() => go(false)), 5000);
 })();
 </script>
@@ -1617,7 +1612,6 @@
     /* ===== عدّل البيانات من هنا فقط ===== */
     const CONFIG = {
       telegram: "https://mh50-p.github.io/co/",
-      // نص التنبيه النابض أعلى الصفحة: عدّله هنا فقط. اتركه فارغاً "" لإخفاء الشريط.
       topNotice: "نود إعلامكم بألغاء محاضرة العربي ليوم الاحد المقبل...وأن يوم غدٍ الخميس هو الموعد النهائي لتسليم مبلغ المساهمة لحفلة التعارف (3,000 دينار)، والتي ستُقام يوم الأحد القادم."
     };
 
@@ -1787,10 +1781,10 @@
 
     const $ = s => document.querySelector(s);
     const esc = s => String(s).replace(/[&<>"]/g, c => ({
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;"
+      "&": "&",
+      "<": "<",
+      ">": ">",
+      '"': """
     }[c]));
     const LOC = "ar-IQ-u-nu-latn";
     const fmtDate = d => d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" });
@@ -1808,7 +1802,9 @@
         .replace(/ء/g, "")
         .replace(/ى/g, "ي")
         .replace(/ة/g, "ه")
-        .replace(/\s+/g, " ");
+        .replace(/\s+/g, " ")
+        .replace(/(^| )عبد /g, "$1عبد")
+        .replace(/(^| )(ابو|زين|سيف|عز|نور|نصر|ضيا) (?=ال)/g, "$1$2");
     }
 
     function prefixName(fullName, wordCount) {
@@ -1982,7 +1978,6 @@
       $("#board").innerHTML = s.map(a => `<div class="plate note"><time>${fmtDate(new Date(a.date + "T12:00"))}</time><p>${esc(a.text)}</p></div>`).join("");
     }
 
-    /* ===== أقوال العلماء: أضف أو احذف كما تشاء (p: true = نقل بالمعنى) ===== */
     const QUOTES = [
       { q: "الخيال أهم من المعرفة، فالمعرفة محدودة، أما الخيال فيحتضن العالم كله.", a: "ألبرت أينشتاين", r: "فيزيائي · 1879 – 1955" },
       { q: "الحياة التي لا تُمتحن لا تستحق أن تُعاش.", a: "سقراط", r: "فيلسوف يوناني · 470 – 399 ق.م" },
@@ -2324,6 +2319,182 @@
     tick();
     setInterval(tick, 1000);
     setInterval(renderAssignments, 60000);
+  </script>
+
+  <!-- الإضافات: هسه · الحاسبة · مختبر السكوني · المحرك 3D -->
+  <style>
+  .x svg{width:100%;display:block;touch-action:none}
+  .x .row{align-items:center}
+  .x button.chip{flex:0}
+  #now{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  #now .plate{padding:16px 20px;border-inline-start:6px solid var(--cu)}
+  #stat text{fill:var(--ink);font:700 12px var(--fb)}
+  #e3{height:380px;touch-action:none;background:#141a21;border-radius:6px;overflow:hidden}
+  </style>
+  <script>
+  (() => {
+  /* ===== انتهاء التنبيهات ===== */
+  const TOP_END = "2026-12-20T23:59";
+  ALERTS.forEach(a => { if (a.text.startsWith("ادوات الرسم")) a.end = "2027-06-01"; });
+  const alive = a => {
+    const e = new Date((a.end || a.date) + "T23:59");
+    if (!a.end) e.setDate(e.getDate() + 7);
+    return e > new Date();
+  };
+  function alerts() {
+    const top = (CONFIG.topNotice || "").trim();
+    $("#topNote").hidden = !top || new Date() > new Date(TOP_END);
+    const list = ALERTS.filter(alive).sort((a, b) => b.date.localeCompare(a.date));
+    $("#board").innerHTML = list.map(a => `<div class="plate note"><time>${fmtDate(new Date(a.date + "T12:00"))}</time><p>${esc(a.text)}</p></div>`).join("") || '<div class="empty">لا توجد تنبيهات حالياً.</div>';
+  }
+
+  /* ===== أقسام جديدة ===== */
+  const sec = (id, title, body) => $("#resources").insertAdjacentHTML("beforebegin",
+    `<section class="s x" id="${id}"><div class="wrap"><div class="sh"><h2>${title}</h2></div>${body}</div></section>`);
+  const inp = (id, label, v) => `<div><label class="l" for="${id}">${label}</label><input id="${id}" type="number" min="0" value="${v}" style="width:100%"></div>`;
+
+  sec("nowS", "هسه", '<div id="now"></div>');
+  $("#quote").before($("#nowS"));
+  sec("calc", "حاسبة الغيابات والمعدل", `<div class="tools">
+   <div class="plate tool"><h3>الغيابات</h3>
+    <div class="row">${inp("aH","ساعات المادة أسبوعياً",2)}${inp("aW","أسابيع الفصل",15)}</div>
+    <div class="row">${inp("aM","ساعات غيابك",0)}${inp("aL","الحد المسموح %",10)}</div>
+    <div class="out" id="aO" dir="rtl"></div></div>
+   <div class="plate tool"><h3>المعدل</h3><div id="gR"></div>
+    <button class="chip" id="gAdd" type="button">أضف مادة</button><div class="out" id="gO" dir="rtl"></div></div></div>`);
+  sec("lab", "مختبر السكوني", `<div class="plate tool"><p>اسحب رأس السهم لتغيير مقدار القوة واتجاهها، واسحب النقطة على العتبة لتغيير موقعها.</p>
+   <svg id="stat" viewBox="0 0 400 270" role="img" aria-label="عتبة بسيطة عليها قوتان"></svg><div class="out" id="sR" dir="rtl"></div></div>`);
+  sec("e3S", "المحرك ثلاثي الأبعاد", `<div class="plate tool"><div id="e3"></div>
+   <div class="row" style="margin-top:10px"><label for="ex">تفكيك</label><input id="ex" type="range" min="0" max="1" step="0.01" value="0"><button class="chip" id="run3" type="button">إيقاف / تشغيل</button></div>
+   <div class="out" id="pinfo" dir="rtl">اسحب للتدوير، واضغط على أي قطعة.</div></div>`);
+  document.querySelector("nav").insertAdjacentHTML("afterbegin", '<a href="#nowS">هسه</a><a href="#calc">الحاسبة</a><a href="#lab">المختبر</a><a href="#e3S">3D</a>');
+
+  /* ===== لوحة هسه ===== */
+  const mins = t => { let [h, m] = t.split(":").map(Number); if (h < 7) h += 12; return h * 60 + m; };
+  const dur = m => m < 60 ? `${m} دقيقة` : `${Math.floor(m / 60)} ساعة و${m % 60} دقيقة`;
+  function now() {
+    const d = new Date(), t = d.getHours() * 60 + d.getMinutes();
+    let cur, next, after = 0;
+    for (let i = 0; i < 8 && !next; i++) {
+      for (const r of SCHEDULE.filter(r => r[0] === DAYS[(d.getDay() + i) % 7])) {
+        const [a, b] = r[1].split("–").map(x => mins(x.trim()));
+        if (!i && t >= a && t < b) cur = { r, left: b - t };
+        else if (i || a > t) { next = r; after = i * 1440 + a - t; break; }
+      }
+    }
+    const card = (h, r, note) => `<div class="plate"><small>${h}</small><h3>${r ? esc(r[2]) : "ما عندك محاضرة"}</h3><p>${r ? esc(`${r[0]} · ${r[1]} · ${r[4]}`) : ""}</p><b>${note}</b></div>`;
+    $("#now").innerHTML = card("المحاضرة الحالية", cur?.r, cur ? "تخلص بعد " + dur(cur.left) : "") +
+      card("المحاضرة الجاية", next, next ? "تبدي بعد " + dur(after) : "");
+  }
+
+  /* ===== الغيابات والمعدل ===== */
+  function absence() {
+    const [h, w, m, l] = ["aH","aW","aM","aL"].map(i => +$("#" + i).value);
+    const total = h * w, max = total * l / 100;
+    $("#aO").textContent = !total ? "أدخل الساعات" : m > max ? `تجاوزت الحد: ${(m / total * 100).toFixed(1)}%` : `غيابك ${(m / total * 100).toFixed(1)}% وباقي لك ${+(max - m).toFixed(1)} ساعة`;
+  }
+  const gRow = n => $("#gR").insertAdjacentHTML("beforeend", `<div class="row"><input value="${n}" aria-label="المادة"><input type="number" min="0" max="100" placeholder="الدرجة" aria-label="الدرجة"><input type="number" min="1" value="2" aria-label="الوحدات" title="الوحدات"></div>`);
+  ["رياضيات","ميكانيك سكوني","الرسم الهندسي","حاسوب","اللغة العربية"].forEach(gRow);
+  function gpa() {
+    let s = 0, u = 0;
+    $("#gR").querySelectorAll(".row").forEach(r => {
+      const [, g, w] = r.querySelectorAll("input");
+      if (g.value !== "") { s += g.value * w.value; u += +w.value; }
+    });
+    $("#gO").textContent = u ? `المعدل: ${(s / u).toFixed(2)} (${u} وحدة)` : "اكتب الدرجة، والخانة الأخيرة عدد الوحدات";
+  }
+  $("#gAdd").onclick = () => gRow("مادة");
+  $("#calc").addEventListener("input", () => { absence(); gpa(); });
+
+  /* ===== مختبر السكوني ===== */
+  const F = [{ x: 130, dx: 0, dy: -80 }, { x: 260, dx: 40, dy: -60 }], svg = $("#stat"), Y = 190;
+  let drag;
+  const line = (a, b, c, d, col) => { const g = Math.atan2(d - b, c - a), p = o => `${c - 11 * Math.cos(g + o)},${d - 11 * Math.sin(g + o)}`;
+    return `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${col}" stroke-width="4"/><polygon points="${c},${d} ${p(.45)} ${p(-.45)}" fill="${col}"/>`; };
+  function statics() {
+    let fx = 0, fy = 0, mo = 0, h = `<rect x="50" y="${Y}" width="300" height="12" fill="var(--mute)"/><path d="M50 202l-14 24h28z" fill="var(--cu)"/><circle cx="350" cy="214" r="12" fill="var(--cu)"/><text x="50" y="250" text-anchor="middle">A</text><text x="350" y="250" text-anchor="middle">B</text>`;
+    F.forEach((f, i) => {
+      const X = f.dx * 10, D = -f.dy * 10, m = (f.x - 50) / 50;
+      fx += -X; fy += D; mo += D * m;
+      const tx = f.x + f.dx, ty = Y + f.dy;
+      h += line(tx, ty, f.x, Y, "var(--cu)") +
+        `<circle data-t="${i}" cx="${tx}" cy="${ty}" r="16" fill="var(--cu)" opacity=".3"/><circle data-b="${i}" cx="${f.x}" cy="${Y + 6}" r="13" fill="var(--ink)" opacity=".7"/><text x="${tx}" y="${ty - 20}" text-anchor="middle" direction="ltr">${Math.hypot(X, D).toFixed(0)} N @ ${m.toFixed(1)} m</text>`;
+    });
+    svg.innerHTML = h;
+    const By = mo / 6, Ay = fy - By, Ax = -fx;
+    $("#sR").innerHTML = `المحصلة: ${Math.hypot(fx, fy).toFixed(0)} N بزاوية <bdi>${(Math.atan2(-fy, fx) * 180 / Math.PI).toFixed(0)}°</bdi><br><bdi>Ax = ${Ax.toFixed(0)} N</bdi> · <bdi>Ay = ${Ay.toFixed(0)} N</bdi> · <bdi>By = ${By.toFixed(0)} N</bdi><br><small>الموجب: لليمين وللأعلى</small>`;
+  }
+  svg.onpointerdown = e => {
+    const d = e.target.dataset || {};
+    drag = d.t !== undefined ? [F[+d.t], "t"] : d.b !== undefined ? [F[+d.b], "b"] : null;
+    if (drag) svg.setPointerCapture(e.pointerId);
+  };
+  svg.onpointermove = e => {
+    if (!drag) return;
+    const r = svg.getBoundingClientRect(), x = (e.clientX - r.left) * 400 / r.width, y = (e.clientY - r.top) * 270 / r.height, [f, k] = drag;
+    if (k === "b") f.x = Math.max(50, Math.min(350, x));
+    else { f.dx = Math.max(10, Math.min(390, x)) - f.x; f.dy = Math.max(30, Math.min(Y - 20, y)) - Y; }
+    statics();
+  };
+  svg.onpointerup = svg.onpointercancel = () => drag = null;
+
+  /* ===== المحرك ثلاثي الأبعاد ===== */
+  function engine() {
+    const box = $("#e3"), T = THREE, W = box.clientWidth || 340, H = 380;
+    const ren = new T.WebGLRenderer({ antialias: true, alpha: true });
+    ren.setSize(W, H); ren.setPixelRatio(Math.min(devicePixelRatio, 2)); box.append(ren.domElement);
+    const sc = new T.Scene(), cam = new T.PerspectiveCamera(40, W / H, .1, 100), all = new T.Group(), parts = [];
+    cam.position.set(0, 1.5, W < 500 ? 17 : 13); sc.add(all, new T.HemisphereLight(0xffffff, 0x334455, 1.1));
+    const sun = new T.DirectionalLight(0xffffff, .6); sun.position.set(4, 6, 8); sc.add(sun);
+    const cyl = (r, h, c, y = 0, x = 0, o = {}) => { const m = new T.Mesh(new T.CylinderGeometry(r, r, h, 32, 1, !!o.open), new T.MeshStandardMaterial({ color: c, metalness: .5, roughness: .4, side: 2, transparent: !!o.a, opacity: o.a || 1 })); m.position.set(x, y, 0); return m; };
+    const part = (name, info, off, ...meshes) => { const g = new T.Group(); g.add(...meshes); g.userData = { name, info, off }; all.add(g); parts.push(g); return g; };
+    part("الأسطوانة", "تحتوي الاحتراق وتوجّه حركة المكبس.", [-3, 0], cyl(1.05, 2.6, 0x9fb0c0, 2.4, 0, { open: 1, a: .25 }));
+    part("رأس الأسطوانة", "يغلق غرفة الاحتراق ويحمل الصمامات وشمعة القدح.", [0, 1.6], cyl(1.15, .3, 0x4a5a6b, 3.85));
+    const vi = part("صمام السحب", "يفتح ليدخل خليط الهواء والوقود.", [-1.5, 2.6], cyl(.07, 1, 0xdddddd, 4.2, -.5), cyl(.3, .1, 0x5ec8ff, 3.7, -.5));
+    const ve = part("صمام العادم", "يفتح لطرد غازات الاحتراق.", [1.5, 2.6], cyl(.07, 1, 0xdddddd, 4.2, .5), cyl(.3, .1, 0xaab4bf, 3.7, .5));
+    part("شمعة القدح", "تولّد الشرارة التي تشعل الخليط.", [0, 3.3], cyl(.14, .8, 0xffffff, 4.3));
+    const pis = part("المكبس", "يستقبل ضغط الغازات وينقل القوة إلى ذراع التوصيل.", [2.8, .5], cyl(.98, .8, 0xff8a3d));
+    const rod = part("ذراع التوصيل", "يحوّل الحركة الترددية للمكبس إلى دوران مع عمود المرفق.", [2.8, -.6], cyl(.14, 2.2, 0xe6eaee));
+    const web = cyl(.2, 1, 0xc2531b), pin = cyl(.22, .7, 0xffd166), shaft = cyl(.3, 1.8, 0x8894a0);
+    pin.rotation.x = shaft.rotation.x = Math.PI / 2;
+    part("عمود المرفق", "يخرج منه العزم الدوراني للمحرك.", [0, -1.6], web, pin, shaft);
+    const fly = cyl(1.4, .25, 0x55616d); fly.rotation.x = Math.PI / 2; fly.position.z = -1;
+    part("الحدافة", "تخزن الطاقة الحركية وتنعّم الدوران بين الأشواط.", [-3, -1.2], fly);
+    let th = 0, on = !matchMedia("(prefers-reduced-motion: reduce)").matches, down, moved = 0;
+    $("#run3").onclick = () => on = !on;
+    const el = ren.domElement;
+    el.onpointerdown = e => { down = e.clientX; moved = 0; el.setPointerCapture(e.pointerId); };
+    el.onpointermove = e => { if (down == null) return; const d = e.clientX - down; all.rotation.y += d * .01; moved += Math.abs(d); down = e.clientX; };
+    el.onpointercancel = () => down = null;
+    el.onpointerup = e => {
+      down = null; if (moved > 6) return;
+      const r = el.getBoundingClientRect(), ray = new T.Raycaster();
+      ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, cam);
+      const hits = ray.intersectObjects(parts, true), hit = hits.find(h => !h.object.material.transparent) || hits[0];
+      if (hit) { const u = hit.object.parent.userData; $("#pinfo").textContent = u.name + ": " + u.info; }
+    };
+    (function loop() {
+      requestAnimationFrame(loop);
+      if (on) th += .03;
+      const k = +$("#ex").value, x = .7 * Math.sin(th), y = .7 * Math.cos(th), top = y + Math.sqrt(4.84 - x * x), ph = th % (4 * Math.PI);
+      parts.forEach(p => p.position.set(p.userData.off[0] * k, p.userData.off[1] * k - 1, 0));
+      pis.position.y += top;
+      rod.children[0].position.set(x / 2, (y + top) / 2, 0); rod.children[0].rotation.z = Math.atan2(x, top - y);
+      web.position.set(x / 2, y / 2, 0); web.scale.y = .7; web.rotation.z = -th; pin.position.set(x, y, 0);
+      const lift = a => ph > a && ph < a + Math.PI ? -.3 * Math.sin(ph - a) * (1 - k) : 0;
+      vi.position.y += lift(0); ve.position.y += lift(3 * Math.PI);
+      ren.render(sc, cam);
+    })();
+  }
+  const s = document.createElement("script");
+  s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
+  s.onload = () => { try { engine(); } catch (e) { $("#pinfo").textContent = "جهازك لا يدعم العرض ثلاثي الأبعاد."; } };
+  s.onerror = () => $("#pinfo").textContent = "تعذّر تحميل العرض، تأكد من الإنترنت.";
+  document.head.append(s);
+
+  alerts(); now(); absence(); gpa(); statics();
+  setInterval(() => { now(); alerts(); }, 15000);
+  })();
   </script>
 </body>
 </html>
