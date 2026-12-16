@@ -1780,7 +1780,7 @@
     /* ==================================== */
 
     const $ = s => document.querySelector(s);
-    const esc = s => String(s).replace(/[&<>"]/g, c => ({
+    const esc = s => String(s).replace(/[&<>"]/g, c => "\x26#" + c.charCodeAt(0) + ";");
       "&": "&",
       "<": "<",
       ">": ">",
