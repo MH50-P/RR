@@ -1144,8 +1144,6 @@
 </style>
 <script>
 (() => {
-  const replay = location.hash === "#intro";
-  try { if (!replay && sessionStorage.getItem("intro")) return; sessionStorage.setItem("intro", "1"); } catch (e) {}
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const box = document.createElement("div");
@@ -1182,10 +1180,10 @@
     x.textAlign = "center"; x.textBaseline = "middle"; x.direction = "rtl";
     x.font = `800 ${size}px Changa, Tahoma, sans-serif`;
     x.fillText("جامعة البصرة", cx, cy - size * 0.35);
-    x.font = `700 ${size * 0.48}px Changa, Tahoma, sans-serif`;
-    x.fillText("قسم الميكانيك – كلية الهندسة", cx, cy + size * 0.75);
+    x.font = `700 ${size * 0.55}px Changa, Tahoma, sans-serif`;
+    x.fillText("كلية الهندسة - قسم الميكانيك", cx, cy + size * 0.75);
     const data = x.getImageData(0, 0, W, H).data, pts = [];
-    const step = W < 600 ? 3 : 4;
+    const step = W < 600 ? 2 : 4;
     for (let j = 0; j < H; j += step)
       for (let i = 0; i < W; i += step)
         if (data[(j * W + i) * 4 + 3] > 128) pts.push([i, j]);
