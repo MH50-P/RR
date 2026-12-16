@@ -1138,6 +1138,7 @@
   #intro .b{bottom:0}#intro .b::after{top:0}
   #intro canvas{position:absolute;inset:0;width:100%;height:100%;transition:opacity .4s}
   #intro button{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);font:700 15px Tajawal,sans-serif;color:#eef1f4;background:none;border:1px solid #ff8a3d;border-radius:99px;padding:6px 24px;cursor:pointer}
+  #intro button.go{top:50%;bottom:auto;transform:translate(-50%,-50%);background:#ff8a3d;color:#141a21;font-size:18px;padding:12px 26px;white-space:nowrap;box-shadow:0 0 30px #ff8a3d}
   #intro.open .a{transform:translateY(-101%)}
   #intro.open .b{transform:translateY(101%)}
   #intro.open canvas,#intro.open button{opacity:0}
@@ -1161,15 +1162,57 @@
   const COL = ["#fff3b0", "#ffd166", "#ff8a3d", "#ff5a1f"];
   let start = 0, parts = null, done = false;
 
+  // ===== الصوت: مولَّد بالكود، بدون ملفات =====
+  let ac, run, out;
+  function tone(dest, type, f1, f2, at, dur, vol, rise) {
+    const t = ac.currentTime + at, o = ac.createOscillator(), v = ac.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    v.gain.setValueAtTime(0.001, t);
+    v.gain.exponentialRampToValueAtTime(vol, t + (rise || 0.01));
+    v.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    o.connect(v).connect(dest); o.start(t); o.stop(t + dur);
+  }
+  function noise(dest, f1, f2, at, dur, vol) {
+    const t = ac.currentTime + at, n = ac.createBufferSource(), lp = ac.createBiquadFilter(), v = ac.createGain();
+    const buf = ac.createBuffer(1, ac.sampleRate * dur, ac.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    n.buffer = buf; lp.type = "lowpass";
+    lp.frequency.setValueAtTime(f1, t); lp.frequency.exponentialRampToValueAtTime(f2, t + dur);
+    v.gain.setValueAtTime(vol, t); v.gain.exponentialRampToValueAtTime(0.001, t + dur);
+    n.connect(lp).connect(v).connect(dest); n.start(t);
+  }
+  function sound() {
+    try {
+      ac = new (window.AudioContext || window.webkitAudioContext)();
+      ac.resume();
+      out = ac.createDynamicsCompressor(); out.connect(ac.destination);
+      run = ac.createGain(); run.connect(out);
+      tone(run, "sawtooth", 38, 210, 0, 2.35, 0.3, 2.1);   // تسارع المحرك
+      tone(run, "square", 19, 105, 0, 2.35, 0.14, 2.1);
+      tone(run, "sine", 140, 28, 2.3, 1.2, 0.9);           // الانفجار
+      noise(run, 5000, 80, 2.3, 1.4, 0.8);
+      [523, 659, 784, 1047, 1319].forEach((f, i) => tone(run, "triangle", f, f, 3 + i * 0.18, 1.4, 0.16));
+    } catch (e) { ac = null; }
+  }
+  function clank() {
+    if (!ac) return;
+    run.gain.setTargetAtTime(0, ac.currentTime, 0.05);
+    tone(out, "square", 120, 40, 0, 0.3, 0.35);
+    [310, 487, 733].forEach(f => tone(out, "triangle", f, f * 0.98, 0, 0.7, 0.14));
+    noise(out, 2500, 200, 0.05, 1, 0.3);
+    setTimeout(() => ac.close(), 1500);
+  }
+
   function end() {
     if (done) return;
     done = true;
+    clank();
     box.classList.add("open");
     root.style.overflow = oldOverflow;
     setTimeout(() => box.remove(), 1100);
   }
   box.querySelector("button").onclick = end;
-  setTimeout(end, 9000);
 
   // نقاط اسم الموقع: نرسمه خفياً ثم نأخذ مواقع البكسلات
   function textPoints() {
@@ -1278,12 +1321,26 @@
     else requestAnimationFrame(frame);
   }
 
+  const goBtn = document.createElement("button");
+  goBtn.type = "button"; goBtn.className = "go"; goBtn.textContent = "🔊 شغّل المحرك";
+  box.append(goBtn);
+  let going = false;
   const fonts = document.fonts
-    ? Promise.all([document.fonts.load("800 40px Changa", "ورشة C"), document.fonts.load("700 20px Changa", "أولى")])
+    ? Promise.all([document.fonts.load("800 40px Changa", "جامعة"), document.fonts.load("700 20px Changa", "كلية")])
     : Promise.resolve();
-  Promise.race([fonts, new Promise(r => setTimeout(r, 1200))])
-    .catch(() => {})
-    .then(() => requestAnimationFrame(frame));
+  const ready = Promise.race([fonts, new Promise(r => setTimeout(r, 1200))]).catch(() => {});
+  ready.then(() => { if (!going) revUp(0.6); });
+  function go(withSound) {
+    if (going || done) return;
+    going = true;
+    goBtn.remove();
+    if (withSound) sound();
+    setTimeout(end, 9000);
+    requestAnimationFrame(frame);
+  }
+  goBtn.onclick = () => go(true);
+  // إذا ما انضغط الزر خلال 5 ثواني يشتغل الانترو بدون صوت
+  setTimeout(() => ready.then(() => go(false)), 5000);
 })();
 </script>
 <!-- ===== نهاية المقدمة ===== -->
