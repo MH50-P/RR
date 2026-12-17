@@ -1781,11 +1781,6 @@
 
     const $ = s => document.querySelector(s);
     const esc = s => String(s).replace(/[&<>"]/g, c => "\x26#" + c.charCodeAt(0) + ";");
-      "&": "&",
-      "<": "<",
-      ">": ">",
-      '"': """
-    }[c]));
     const LOC = "ar-IQ-u-nu-latn";
     const fmtDate = d => d.toLocaleDateString(LOC, { weekday: "long", day: "numeric", month: "long" });
     const fmtTime = d => d.toLocaleTimeString(LOC, { hour: "2-digit", minute: "2-digit" });
