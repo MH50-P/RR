@@ -1754,10 +1754,10 @@
     ];
 
     const ASSIGNMENTS = [
-      { subject: "رياضيات", title: "امتحان", desc: "امتحان بالدوال استخراج الـ Domain و الـ Range", due: "2026-12-23T08:30" },
+      { subject: "رياضيات", title: "امتحان", desc: "امتحان بالدوال استخراج الـ Domain و الـ Range", due: "2026-12-23T10:30" },
       { subject: "ديمقراطية وحقوق الانسان", title: "تقرير", desc: "تقرير", due: "2026-12-24T10:30" },
-      { subject: "ديمقراطية وحقوق الانسان", title: "تقرير", desc: "تحضير المادة من صفحة 36 الى صفحة 49", due: "2026-12-17T10:30" },
-      { subject: "اللغة العربية", title: "تقرير", desc: "تقرير عملي (بخط اليد) المواضيع موجودة بكلاس روم او الصف الالكتروني اقل عدد لكتابة التقرير هو (6 صفحات) مدة الكتابة 14 يوم اسبوعين", due: "2026-12-20T10:30" }
+      { subject: "الفيزياء", title: "كوز", desc: "امتحان كوز الملزمة الاولى والثانية (Lecture 1 و Lecture 2 )", due: "2026-12-24T12:30" },
+      { subject: "اللغة العربية", title: "تقرير", desc: "تقرير عملي (بخط اليد) المواضيع موجودة بكلاس روم او الصف الالكتروني اقل عدد لكتابة التقرير هو (6 صفحات) مدة الكتابة 14 يوم اسبوعين", due: "2026-12-27T10:30" }
     ];
 
     const SCHEDULE = [
@@ -1775,18 +1775,16 @@
     ];
 
     const ALERTS = [
-      { date: "2026-12-08", text: "امتحان كوز ستاتك وامتحان كوز كيمياء." },
-      { date: "2026-12-14", text: "غدا الثلاثاء لاتوجد محاضرة حاسوب." },
-      { date: "2026-12-06", text: "حضروا نفسكم واتفقوا على موعد لحفلة التعارف على الاغلب الثلاثاء." },
-      { date: "2026-12-13", text: "يضاف لجدول يوم الاثنين مادة الرسم الهندسي حسب الاسماء الموجودة بكروب التبليغات فقط..." },
-      { date: "2026-12-14", text: "التجميع للحفل 3000 دينار السعر علما ان التجميع غدا االثلاثاء والاربعاء والخميس كون الحفلة ستكون يوم الاحد المقبل" },
-      { date: "2026-12-13", text: "بالرسم الهندسي لاتنسون الملزمة ولاتنسون الادوات والالتزام بالزي الرسمي" },
-      { date: "2026-12-13", text: "ادوات الرسم المطلوبة (مسطرة T قياس 80 CM و مثلث قياس 45 ومثلث 30-60 و ممحاة و مبراة وقلم نوع H,2H,3H,HB وقلم ميكانيكي قياس 0.5 و قياس 0.7 ولاصق شفاف للتثبيت و شيت (ورق) قياس A3 يكون ذو وجهين الاول خشن (محبب) والثاني ناعم (املس))." },
-      { date: "2026-12-13", text: "تم نشر واجبات الأسبوع القادم. راجع قسم الواجبات." }
+      { date: "2026-12-18", text: "امتحان كوز الرياضيات يوم الاربعاء وكوز الفيزياء يوم الخميس." },
+      { date: "2026-12-18", text: "الاحد حفلة تعارف القسم (الاعظم) على الاطلاق🔥🔥." },
+      { date: "2026-12-18", text: "يضاف لجدول يوم الاثنين مادة الرسم الهندسي حسب الاسماء الموجودة بكروب التبليغات فقط..." },
+      { date: "2026-12-18", text: "بالرسم الهندسي لاتنسون الملزمة ولاتنسون الادوات والالتزام بالزي الرسمي" },
+      { date: "2026-12-18", text: "ادوات الرسم المطلوبة (مسطرة T قياس 80 CM و مثلث قياس 45 ومثلث 30-60 و ممحاة و مبراة وقلم نوع H,2H,3H,HB وقلم ميكانيكي قياس 0.5 و قياس 0.7 ولاصق شفاف للتثبيت و شيت (ورق) قياس A3 يكون ذو وجهين الاول خشن (محبب) والثاني ناعم (املس))." },
+      { date: "2026-12-18", text: "تم نشر واجبات الأسبوع القادم. راجع قسم الواجبات." }
     ];
 
     const RESOURCES = [
-      { t: "ملازم المحاضرات", d: "ملفات PDF لكل مادة", u: "#" },
+      { t: "ملازم المحاضرات", d: "ملفات PDF لكل مادة", u: "https://drive.google.com/drive/folders/1bxApqMu_o1ZyyNIXDeJr9hkoFlPL5bHZ" },
       { t: "الامتحانات السابقة", d: "نماذج أسئلة محلولة", u: "#" },
       { t: "جداول الامتحانات", d: "المواعيد الرسمية للكلية", u: "#" },
       { t: "الموقع الرسمي للجامعة", d: "جامعة البصرة", u: "https://www.uobasrah.edu.iq" }
@@ -2309,8 +2307,8 @@
     ["sF", "sA"].forEach(id => $("#" + id).addEventListener("input", calcStress));
     ["pT", "pN"].forEach(id => $("#" + id).addEventListener("input", calcPower));
     $("#tgBtn").href = CONFIG.telegram;
-    $("#resList").innerHTML = RESOURCES.map(r => `<a class="plate" href="${esc(r.u)}" target="_blank" rel="noopener"><b>${esc(r.t)}</b><span>${esc(r.d)}</span></a>`).join("");
-    $("#yr").textContent = new Date().getFullYear();
+    $("#resList").innerHTML = RESOURCES.map(r => `<a class="plate" href="${r.u}" target="_blank" rel="noopener"><b>${esc(r.t)}</b><span>${esc(r.d)}</span></a>`).join("");
+  
     {
       const g = new Date().getDay();
       day = g <= 4 ? g : 0;
@@ -2330,7 +2328,7 @@
     setInterval(renderAssignments, 60000);
   </script>
 
-  <!-- الإضافات: هسه · الحاسبة · مختبر السكوني · المحرك 3D -->
+  <!-- الإضافات: هسه · الحاسبة · مختبر السكوني · القاموس -->
   <style>
   .x svg{width:100%;display:block;touch-action:none}
   .x .row{align-items:center}
@@ -2338,7 +2336,46 @@
   #now{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
   #now .plate{padding:16px 20px;border-inline-start:6px solid var(--cu)}
   #stat text{fill:var(--ink);font:700 12px var(--fb)}
-  #e3{height:380px;touch-action:none;background:#141a21;border-radius:6px;overflow:hidden}
+
+  /* ===== تأثير بطاقات هوية القسم ===== */
+  .fields .plate{
+    overflow:hidden;cursor:default;will-change:transform;
+    background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,138,61,.28),transparent 65%),var(--panel);
+    transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  }
+  .fields .plate:hover{
+    border-color:var(--cu);
+    box-shadow:0 18px 34px rgba(0,0,0,.25),inset 0 -4px 0 var(--cu);
+    transform:translateY(-6px);
+  }
+  .fields .plate i{display:inline-block;transition:transform .35s cubic-bezier(.3,1.6,.5,1),text-shadow .3s,opacity .3s}
+  .fields .plate:hover i{transform:scale(1.3) rotate(-8deg);opacity:1;text-shadow:0 0 18px var(--cu)}
+  .fields .plate h3{transition:color .25s,transform .25s}
+  .fields .plate:hover h3{color:var(--cu);transform:translateX(-6px)}
+  @media (prefers-reduced-motion:reduce){
+    .fields .plate,.fields .plate i,.fields .plate h3{transition:none}
+    .fields .plate:hover,.fields .plate:hover i,.fields .plate:hover h3{transform:none}
+  }
+
+  /* ===== القاموس ===== */
+  #gList,.glist{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));margin-top:14px}
+  .gw{padding:12px 16px;display:flex;align-items:center;gap:10px}
+  .gw .m{flex:1;min-width:0}
+  .gw b{display:block;font:700 18px var(--fh);direction:ltr;text-align:right}
+  .gw span{color:var(--mute);font-size:15.5px}
+  .gw button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:50%;width:34px;height:34px;flex:none}
+  .gw button:hover{border-color:var(--cu)}
+  .gq h3{font-size:26px;margin:10px 0 14px;text-align:center}
+  .gopts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .opt{font:600 17px var(--fb);cursor:pointer;padding:12px 14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px}
+  .opt:hover:not(:disabled){border-color:var(--cu)}
+  .opt.ok{border-color:var(--ok);background:rgba(23,121,79,.15)}
+  .opt.no{border-color:var(--bad);background:rgba(192,57,43,.15)}
+  .gbar{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:6px}
+  .gbar i{display:block;height:100%;background:var(--cu);transition:width .3s}
+  .gscore{font:800 44px var(--fh);color:var(--cu);text-align:center}
+  details.gadd{margin-top:16px}
+  details.gadd summary{cursor:pointer;font-weight:700}
   </style>
   <script>
   (() => {
@@ -2364,19 +2401,25 @@
 
   sec("nowS", "هسه", '<div id="now"></div>');
   $("#quote").before($("#nowS"));
-  sec("calc", "حاسبة الغيابات والمعدل", `<div class="tools">
-   <div class="plate tool"><h3>الغيابات</h3>
-    <div class="row">${inp("aH","ساعات المادة أسبوعياً",2)}${inp("aW","أسابيع الفصل",15)}</div>
-    <div class="row">${inp("aM","ساعات غيابك",0)}${inp("aL","الحد المسموح %",10)}</div>
-    <div class="out" id="aO" dir="rtl"></div></div>
-   <div class="plate tool"><h3>المعدل</h3><div id="gR"></div>
-    <button class="chip" id="gAdd" type="button">أضف مادة</button><div class="out" id="gO" dir="rtl"></div></div></div>`);
   sec("lab", "مختبر السكوني", `<div class="plate tool"><p>اسحب رأس السهم لتغيير مقدار القوة واتجاهها، واسحب النقطة على العتبة لتغيير موقعها.</p>
    <svg id="stat" viewBox="0 0 400 270" role="img" aria-label="عتبة بسيطة عليها قوتان"></svg><div class="out" id="sR" dir="rtl"></div></div>`);
-  sec("e3S", "المحرك ثلاثي الأبعاد", `<div class="plate tool"><div id="e3"></div>
-   <div class="row" style="margin-top:10px"><label for="ex">تفكيك</label><input id="ex" type="range" min="0" max="1" step="0.01" value="0"><button class="chip" id="run3" type="button">إيقاف / تشغيل</button></div>
-   <div class="out" id="pinfo" dir="rtl">اسحب للتدوير، واضغط على أي قطعة.</div></div>`);
-  document.querySelector("nav").insertAdjacentHTML("afterbegin", '<a href="#nowS">هسه</a><a href="#calc">الحاسبة</a><a href="#lab">المختبر</a><a href="#e3S">3D</a>');
+  sec("gloss", "قاموس المصطلحات", `<div class="plate tool">
+   <div class="tabs" id="gTabs"></div>
+   <div class="tabs" id="gView"></div>
+   <div id="gRev">
+     <input id="gS" type="search" placeholder="ابحث بالإنكليزي أو العربي" aria-label="بحث في القاموس" style="width:100%">
+     <div id="gList"></div>
+     <details class="gadd"><summary>أضف كلمة جديدة من الدكتور</summary>
+       <div class="row" style="margin-top:10px">
+         <input id="gEn" placeholder="الكلمة بالإنكليزي" dir="ltr" aria-label="الكلمة بالإنكليزي">
+         <input id="gAr" placeholder="الترجمة بالعربي" aria-label="الترجمة بالعربي">
+         <button class="chip" id="gAddW" type="button">إضافة</button>
+       </div>
+       <small class="l">الكلمات اللي تضيفها تنحفظ بجهازك فقط.</small>
+     </details>
+   </div>
+   <div id="gQuiz" class="gq" hidden></div></div>`);
+  document.querySelector("nav").insertAdjacentHTML("afterbegin", '<a href="#nowS">هسه</a><a href="#lab">المختبر</a><a href="#gloss">القاموس</a>');
 
   /* ===== لوحة هسه ===== */
   const mins = t => { let [h, m] = t.split(":").map(Number); if (h < 7) h += 12; return h * 60 + m; };
@@ -2395,25 +2438,6 @@
     $("#now").innerHTML = card("المحاضرة الحالية", cur?.r, cur ? "تخلص بعد " + dur(cur.left) : "") +
       card("المحاضرة الجاية", next, next ? "تبدي بعد " + dur(after) : "");
   }
-
-  /* ===== الغيابات والمعدل ===== */
-  function absence() {
-    const [h, w, m, l] = ["aH","aW","aM","aL"].map(i => +$("#" + i).value);
-    const total = h * w, max = total * l / 100;
-    $("#aO").textContent = !total ? "أدخل الساعات" : m > max ? `تجاوزت الحد: ${(m / total * 100).toFixed(1)}%` : `غيابك ${(m / total * 100).toFixed(1)}% وباقي لك ${+(max - m).toFixed(1)} ساعة`;
-  }
-  const gRow = n => $("#gR").insertAdjacentHTML("beforeend", `<div class="row"><input value="${n}" aria-label="المادة"><input type="number" min="0" max="100" placeholder="الدرجة" aria-label="الدرجة"><input type="number" min="1" value="2" aria-label="الوحدات" title="الوحدات"></div>`);
-  ["رياضيات","ميكانيك سكوني","الرسم الهندسي","حاسوب","اللغة العربية"].forEach(gRow);
-  function gpa() {
-    let s = 0, u = 0;
-    $("#gR").querySelectorAll(".row").forEach(r => {
-      const [, g, w] = r.querySelectorAll("input");
-      if (g.value !== "") { s += g.value * w.value; u += +w.value; }
-    });
-    $("#gO").textContent = u ? `المعدل: ${(s / u).toFixed(2)} (${u} وحدة)` : "اكتب الدرجة، والخانة الأخيرة عدد الوحدات";
-  }
-  $("#gAdd").onclick = () => gRow("مادة");
-  $("#calc").addEventListener("input", () => { absence(); gpa(); });
 
   /* ===== مختبر السكوني ===== */
   const F = [{ x: 130, dx: 0, dy: -80 }, { x: 260, dx: 40, dy: -60 }], svg = $("#stat"), Y = 190;
@@ -2447,63 +2471,418 @@
   };
   svg.onpointerup = svg.onpointercancel = () => drag = null;
 
-  /* ===== المحرك ثلاثي الأبعاد ===== */
-  function engine() {
-    const box = $("#e3"), T = THREE, W = box.clientWidth || 340, H = 380;
-    const ren = new T.WebGLRenderer({ antialias: true, alpha: true });
-    ren.setSize(W, H); ren.setPixelRatio(Math.min(devicePixelRatio, 2)); box.append(ren.domElement);
-    const sc = new T.Scene(), cam = new T.PerspectiveCamera(40, W / H, .1, 100), all = new T.Group(), parts = [];
-    cam.position.set(0, 1.5, W < 500 ? 17 : 13); sc.add(all, new T.HemisphereLight(0xffffff, 0x334455, 1.1));
-    const sun = new T.DirectionalLight(0xffffff, .6); sun.position.set(4, 6, 8); sc.add(sun);
-    const cyl = (r, h, c, y = 0, x = 0, o = {}) => { const m = new T.Mesh(new T.CylinderGeometry(r, r, h, 32, 1, !!o.open), new T.MeshStandardMaterial({ color: c, metalness: .5, roughness: .4, side: 2, transparent: !!o.a, opacity: o.a || 1 })); m.position.set(x, y, 0); return m; };
-    const part = (name, info, off, ...meshes) => { const g = new T.Group(); g.add(...meshes); g.userData = { name, info, off }; all.add(g); parts.push(g); return g; };
-    part("الأسطوانة", "تحتوي الاحتراق وتوجّه حركة المكبس.", [-3, 0], cyl(1.05, 2.6, 0x9fb0c0, 2.4, 0, { open: 1, a: .25 }));
-    part("رأس الأسطوانة", "يغلق غرفة الاحتراق ويحمل الصمامات وشمعة القدح.", [0, 1.6], cyl(1.15, .3, 0x4a5a6b, 3.85));
-    const vi = part("صمام السحب", "يفتح ليدخل خليط الهواء والوقود.", [-1.5, 2.6], cyl(.07, 1, 0xdddddd, 4.2, -.5), cyl(.3, .1, 0x5ec8ff, 3.7, -.5));
-    const ve = part("صمام العادم", "يفتح لطرد غازات الاحتراق.", [1.5, 2.6], cyl(.07, 1, 0xdddddd, 4.2, .5), cyl(.3, .1, 0xaab4bf, 3.7, .5));
-    part("شمعة القدح", "تولّد الشرارة التي تشعل الخليط.", [0, 3.3], cyl(.14, .8, 0xffffff, 4.3));
-    const pis = part("المكبس", "يستقبل ضغط الغازات وينقل القوة إلى ذراع التوصيل.", [2.8, .5], cyl(.98, .8, 0xff8a3d));
-    const rod = part("ذراع التوصيل", "يحوّل الحركة الترددية للمكبس إلى دوران مع عمود المرفق.", [2.8, -.6], cyl(.14, 2.2, 0xe6eaee));
-    const web = cyl(.2, 1, 0xc2531b), pin = cyl(.22, .7, 0xffd166), shaft = cyl(.3, 1.8, 0x8894a0);
-    pin.rotation.x = shaft.rotation.x = Math.PI / 2;
-    part("عمود المرفق", "يخرج منه العزم الدوراني للمحرك.", [0, -1.6], web, pin, shaft);
-    const fly = cyl(1.4, .25, 0x55616d); fly.rotation.x = Math.PI / 2; fly.position.z = -1;
-    part("الحدافة", "تخزن الطاقة الحركية وتنعّم الدوران بين الأشواط.", [-3, -1.2], fly);
-    let th = 0, on = !matchMedia("(prefers-reduced-motion: reduce)").matches, down, moved = 0;
-    $("#run3").onclick = () => on = !on;
-    const el = ren.domElement;
-    el.onpointerdown = e => { down = e.clientX; moved = 0; el.setPointerCapture(e.pointerId); };
-    el.onpointermove = e => { if (down == null) return; const d = e.clientX - down; all.rotation.y += d * .01; moved += Math.abs(d); down = e.clientX; };
-    el.onpointercancel = () => down = null;
-    el.onpointerup = e => {
-      down = null; if (moved > 6) return;
-      const r = el.getBoundingClientRect(), ray = new T.Raycaster();
-      ray.setFromCamera({ x: (e.clientX - r.left) / r.width * 2 - 1, y: 1 - (e.clientY - r.top) / r.height * 2 }, cam);
-      const hits = ray.intersectObjects(parts, true), hit = hits.find(h => !h.object.material.transparent) || hits[0];
-      if (hit) { const u = hit.object.parent.userData; $("#pinfo").textContent = u.name + ": " + u.info; }
-    };
-    (function loop() {
-      requestAnimationFrame(loop);
-      if (on) th += .03;
-      const k = +$("#ex").value, x = .7 * Math.sin(th), y = .7 * Math.cos(th), top = y + Math.sqrt(4.84 - x * x), ph = th % (4 * Math.PI);
-      parts.forEach(p => p.position.set(p.userData.off[0] * k, p.userData.off[1] * k - 1, 0));
-      pis.position.y += top;
-      rod.children[0].position.set(x / 2, (y + top) / 2, 0); rod.children[0].rotation.z = Math.atan2(x, top - y);
-      web.position.set(x / 2, y / 2, 0); web.scale.y = .7; web.rotation.z = -th; pin.position.set(x, y, 0);
-      const lift = a => ph > a && ph < a + Math.PI ? -.3 * Math.sin(ph - a) * (1 - k) : 0;
-      vi.position.y += lift(0); ve.position.y += lift(3 * Math.PI);
-      ren.render(sc, cam);
-    })();
-  }
-  const s = document.createElement("script");
-  s.src = "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js";
-  s.onload = () => { try { engine(); } catch (e) { $("#pinfo").textContent = "جهازك لا يدعم العرض ثلاثي الأبعاد."; } };
-  s.onerror = () => $("#pinfo").textContent = "تعذّر تحميل العرض، تأكد من الإنترنت.";
-  document.head.append(s);
+  /* ===== القاموس والاختبار ===== */
+  const GL = {
+    static: { name: "الميكانيك السكوني", w: [
+      ["Force","قوة"],["Moment","عزم"],["Couple","ازدواج (عزم مزدوج)"],["Equilibrium","اتزان"],
+      ["Static equilibrium","اتزان سكوني"],["Resultant","محصلة"],["Vector","متجه"],["Scalar","كمية قياسية"],
+      ["Component","مركبة"],["Magnitude","مقدار"],["Unit vector","متجه وحدة"],["Direction cosines","جيوب تمام الاتجاه"],
+      ["Dot product","الضرب القياسي"],["Cross product","الضرب الاتجاهي"],["Free-body diagram","مخطط الجسم الحر"],
+      ["Rigid body","جسم صلب"],["Particle","جسيم"],["Line of action","خط الفعل"],["Moment arm","ذراع العزم"],
+      ["Concurrent forces","قوى متلاقية"],["Coplanar forces","قوى في مستوى واحد"],["Support","مسند"],
+      ["Pin support","مسند مفصلي"],["Roller support","مسند دحرجي"],["Fixed support","مسند ثابت (وثيق)"],
+      ["Reaction","رد فعل"],["Beam","عتبة (جائز)"],["Truss","جملون (هيكل شبكي)"],["Joint","عقدة"],["Member","عضو (قضيب)"],
+      ["Tension","شد"],["Compression","ضغط"],["Cable","كيبل (سلك)"],["Concentrated load","حمل مركّز"],
+      ["Distributed load","حمل موزّع"],["Shear force","قوة القص"],["Bending moment","عزم الانحناء"],
+      ["Friction","احتكاك"],["Coefficient of friction","معامل الاحتكاك"],["Normal force","القوة العمودية"],
+      ["Weight","وزن"],["Centroid","مركز الشكل (المركز الهندسي)"],["Center of gravity","مركز الثقل"],
+      ["Moment of inertia","عزم القصور الذاتي (عزم العطالة)"],["Statically determinate","محدد سكونياً"],
+      ["Torque","عزم الدوران"]
+    ] },
+    physics: { name: "الفيزياء", w: [
+      ["Displacement","إزاحة"],["Velocity","سرعة متجهة"],["Speed","سرعة (قياسية)"],["Acceleration","تسارع"],
+      ["Free fall","سقوط حر"],["Projectile","مقذوف"],["Mass","كتلة"],["Inertia","القصور الذاتي"],["Gravity","جاذبية"],
+      ["Work","شغل"],["Energy","طاقة"],["Power","قدرة"],["Kinetic energy","طاقة حركية"],["Potential energy","طاقة كامنة"],
+      ["Conservation of energy","حفظ الطاقة"],["Momentum","زخم (كمية الحركة)"],["Impulse","دفع"],
+      ["Centripetal force","قوة جذب مركزية"],["Angular velocity","سرعة زاوية"],["Oscillation","اهتزاز"],
+      ["Wave","موجة"],["Frequency","تردد"],["Period","زمن دوري"],["Wavelength","طول موجي"],["Amplitude","سعة"],
+      ["Reflection","انعكاس"],["Refraction","انكسار"],["Interference","تداخل"],["Diffraction","حيود"],
+      ["Lens","عدسة"],["Focal length","البعد البؤري"],["Density","كثافة"],["Pressure","ضغط"],["Viscosity","لزوجة"],
+      ["Elasticity","مرونة"],["Temperature","درجة الحرارة"],["Heat","حرارة"],["Specific heat","الحرارة النوعية"],
+      ["Thermal expansion","تمدد حراري"],["Electric charge","شحنة كهربائية"],["Electric field","مجال كهربائي"],
+      ["Current","تيار"],["Voltage","فولتية (جهد)"],["Resistance","مقاومة"],["Capacitor","مكثف"],["Magnetic field","مجال مغناطيسي"]
+    ] }
+  };
+  let custom = { static: [], physics: [] };
+  try { const c = JSON.parse(localStorage.getItem("gl")); if (c && c.static && c.physics) custom = c; } catch (e) {}
+  const saveC = () => { try { localStorage.setItem("gl", JSON.stringify(custom)); } catch (e) {} };
+  let gSub = "static", gView = "rev", qz = null;
+  const pool = () => [...GL[gSub].w.map(x => ({ en: x[0], ar: x[1] })), ...custom[gSub].map((x, i) => ({ en: x[0], ar: x[1], c: i }))];
+  const shuf = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const nz = s => s.toLowerCase().replace(/[\u064B-\u065F]/g, "").replace(/[أإآ]/g, "ا").replace(/ى/g, "ي").replace(/ة/g, "ه");
 
-  alerts(); now(); absence(); gpa(); statics();
+  function gTabs() {
+    $("#gTabs").innerHTML = Object.keys(GL).map(k => `<button type="button" class="tab" data-k="${k}" aria-pressed="${k === gSub}">${GL[k].name}<em>${GL[k].w.length + custom[k].length}</em></button>`).join("");
+    $("#gView").innerHTML = [["rev", "مراجعة"], ["quiz", "اختبار"]].map(([k, t]) => `<button type="button" class="chip" data-v="${k}" aria-pressed="${k === gView}">${t}</button>`).join("");
+    $("#gRev").hidden = gView !== "rev";
+    $("#gQuiz").hidden = gView !== "quiz";
+  }
+  function gList() {
+    const q = nz($("#gS").value.trim());
+    const list = pool().filter(w => !q || nz(w.en).includes(q) || nz(w.ar).includes(q));
+    $("#gList").innerHTML = list.length ? list.map(w => `<div class="plate gw"><div class="m"><b>${esc(w.en)}</b><span>${esc(w.ar)}</span></div>
+      <button type="button" data-say="${esc(w.en)}" aria-label="نطق الكلمة" title="نطق">🔊</button>${w.c !== undefined ? `<button type="button" data-del="${w.c}" aria-label="حذف" title="حذف">✕</button>` : ""}</div>`).join("")
+      : '<div class="empty">ما لقيت كلمة مطابقة.</div>';
+  }
+  function qzRender() {
+    const q = $("#gQuiz"), all = pool();
+    if (!qz) {
+      q.innerHTML = all.length < 4 ? "<p>تحتاج 4 كلمات على الأقل لبدء الاختبار.</p>" :
+        `<p>اختبار من ${Math.min(10, all.length)} أسئلة عن مصطلحات ${GL[gSub].name}. اختر الاتجاه:</p>
+         <div class="row"><button type="button" class="chip" data-d="en" style="flex:1">إنكليزي ← عربي</button><button type="button" class="chip" data-d="ar" style="flex:1">عربي ← إنكليزي</button></div>`;
+      return;
+    }
+    if (qz.i >= qz.list.length) {
+      const miss = qz.list.filter((_, i) => qz.res[i] === false);
+      q.innerHTML = `<div class="gscore" dir="ltr">${qz.score} / ${qz.list.length}</div>
+        ${miss.length ? `<p><b>كلمات تحتاج مراجعة:</b></p><div class="glist">${miss.map(w => `<div class="plate gw"><div class="m"><b>${esc(w.en)}</b><span>${esc(w.ar)}</span></div></div>`).join("")}</div>` : "<p style='text-align:center'>ممتاز! كل إجاباتك صحيحة.</p>"}
+        <div class="row" style="margin-top:14px"><button type="button" class="chip" data-d="${qz.dir}" style="flex:1">اختبار جديد</button><button type="button" class="chip" data-d="" style="flex:1">تغيير الاتجاه</button></div>`;
+      return;
+    }
+    const w = qz.list[qz.i], en = qz.dir === "en", ans = en ? w.ar : w.en;
+    q.innerHTML = `<div class="gbar"><i style="width:${qz.i / qz.list.length * 100}%"></i></div>
+      <small>السؤال ${qz.i + 1} من ${qz.list.length}</small>
+      <h3 dir="auto">${esc(en ? w.en : w.ar)}</h3>
+      <div class="gopts">${qz.opts[qz.i].map((o, k) => `<button type="button" class="opt" data-o="${k}" dir="auto">${esc(o)}</button>`).join("")}</div>
+      <div class="row" style="margin-top:12px" id="gNx"></div>`;
+  }
+  function qzStart(dir) {
+    const all = pool(), list = shuf(all).slice(0, 10);
+    qz = { dir, list, i: 0, score: 0, res: [], done: false,
+      opts: list.map(w => {
+        const a = dir === "en" ? w.ar : w.en, g = x => dir === "en" ? x.ar : x.en;
+        const wrong = shuf(all.filter(x => g(x) !== a)).slice(0, 3).map(g);
+        return shuf([a, ...wrong]);
+      }) };
+    qzRender();
+  }
+  function qzAnswer(k) {
+    if (qz.done) return;
+    qz.done = true;
+    const w = qz.list[qz.i], a = qz.dir === "en" ? w.ar : w.en, ok = qz.opts[qz.i][k] === a;
+    qz.res[qz.i] = ok; if (ok) qz.score++;
+    $("#gQuiz").querySelectorAll(".opt").forEach((b, j) => {
+      b.disabled = true;
+      if (qz.opts[qz.i][j] === a) b.classList.add("ok");
+      else if (j === k) b.classList.add("no");
+    });
+    $("#gNx").innerHTML = `<button type="button" class="chip" id="gNext" style="flex:1">${qz.i + 1 < qz.list.length ? "التالي" : "النتيجة"}</button>`;
+    $("#gNext").focus();
+  }
+
+  $("#gTabs").addEventListener("click", e => {
+    const b = e.target.closest(".tab"); if (!b) return;
+    gSub = b.dataset.k; qz = null; gTabs(); gList(); qzRender();
+  });
+  $("#gView").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (!b) return;
+    gView = b.dataset.v; gTabs();
+    if (gView === "quiz") qzRender();
+  });
+  $("#gS").addEventListener("input", gList);
+  $("#gList").addEventListener("click", e => {
+    const s = e.target.closest("[data-say]"), d = e.target.closest("[data-del]");
+    if (s && window.speechSynthesis) { const u = new SpeechSynthesisUtterance(s.dataset.say); u.lang = "en-US"; speechSynthesis.cancel(); speechSynthesis.speak(u); }
+    if (d) { custom[gSub].splice(+d.dataset.del, 1); saveC(); gTabs(); gList(); }
+  });
+  $("#gAddW").onclick = () => {
+    const en = $("#gEn").value.trim(), ar = $("#gAr").value.trim();
+    if (!en || !ar) return;
+    custom[gSub].push([en, ar]); saveC();
+    $("#gEn").value = $("#gAr").value = "";
+    gTabs(); gList();
+  };
+  $("#gQuiz").addEventListener("click", e => {
+    const d = e.target.closest("[data-d]"), o = e.target.closest(".opt"), n = e.target.closest("#gNext");
+    if (d) { if (d.dataset.d) qzStart(d.dataset.d); else { qz = null; qzRender(); } }
+    else if (o) qzAnswer(+o.dataset.o);
+    else if (n) { qz.i++; qz.done = false; qzRender(); }
+  });
+
+  /* ===== تأثير الماوس على بطاقات هوية القسم ===== */
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll(".fields .plate").forEach(c => {
+    c.addEventListener("pointermove", e => {
+      const r = c.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      c.style.setProperty("--mx", x + "px"); c.style.setProperty("--my", y + "px");
+      if (fine && !calm) c.style.transform = `perspective(700px) rotateX(${((y / r.height) - .5) * -10}deg) rotateY(${((x / r.width) - .5) * 10}deg) translateY(-6px)`;
+    });
+    c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+  });
+
+  alerts(); now(); statics(); gTabs(); gList();
   setInterval(() => { now(); alerts(); }, 15000);
   })();
   </script>
+  <!-- ركن التسلية: قرعة · معلومة هندسية -->
+  <script>
+  (() => {
+    const sec = (id, title, body) => $("#resources").insertAdjacentHTML("beforebegin",
+      `<section class="s" id="${id}"><div class="wrap"><div class="sh"><h2>${title}</h2></div>${body}</div></section>`);
+    sec("fun", "ركن التسلية", `<div class="tools">
+      <div class="plate tool"><h3>قرعة الشعبة 🎲</h3>
+        <div class="out" id="lotO" dir="rtl" style="text-align:center;font-size:21px">اضغط واسحب اسم</div>
+        <div class="row" style="margin-top:10px"><button type="button" class="chip" id="lotGo" style="padding:6px">اسحب</button></div>
+        <small class="l">للمزح أو لاختيار متطوع للسبورة.</small></div>
+      <div class="plate tool"><h3>هل تعلم؟ ⚙</h3>
+        <p id="factT" style="min-height:5.4em;margin:0 0 10px"></p>
+        <button type="button" class="chip" id="factGo" style="padding:6px">معلومة ثانية</button></div></div>`);
+    document.querySelector("nav").insertAdjacentHTML("beforeend", '<a href="#fun">التسلية</a>');
+
+    /* قرعة */
+    let rolling = false;
+    $("#lotGo").onclick = () => {
+      if (rolling) return; rolling = true;
+      const out = $("#lotO"); let n = 0, wait = 50;
+      (function step() {
+        const s = STUDENTS[Math.random() * STUDENTS.length | 0];
+        out.textContent = s.name; n++;
+        if (n < 28) { wait += 6; setTimeout(step, wait); }
+        else { out.textContent = "🎉 " + s.name + " (#" + s.seq + ")"; rolling = false; }
+      })();
+    };
+
+    /* معلومات */
+    const FACTS = [
+      "أول محرك احتراق داخلي رباعي الأشواط ناجح صنعه نيكولاوس أوتو سنة 1876، ولهذا يسمّى دورة أوتو.",
+      "الفولاذ أقوى من الحديد النقي لأن إضافة نسبة قليلة من الكربون تعيق انزلاق طبقات الذرات فوق بعضها.",
+      "برج إيفل يعلو في الصيف حوالي 15 سم لأن الحديد يتمدد بالحرارة.",
+      "أرخميدس اكتشف قاعدة الطفو وهو في الحمّام، ويقال إنه خرج يصرخ: وجدتها!",
+      "محرك الديزل لا يحتاج شمعة قدح، فالهواء المضغوط تسخن حرارته حتى يشتعل الوقود بمجرد حقنه.",
+      "ابن الهيثم ابن البصرة هو أحد مؤسسي علم البصريات، وشرح الرؤية بأن الضوء يدخل العين لا يخرج منها.",
+      "في الهندسة، معامل الأمان يعني أن القطعة تُصمَّم لتتحمل أحمالاً أكبر بكثير من الحمل المتوقع.",
+      "الجسور المعلّقة تعتمد على الشد في الكيبلات، بينما الأقواس الحجرية تعتمد على الضغط.",
+      "جسم الإنسان يولّد قدرة حرارية تقارب 100 واط وهو جالس، أي مثل مصباح قديم.",
+      "عزم الدوران يُقاس بنيوتن.متر، وهو نفسه وحدة الشغل لكنهما كميتان مختلفتان فيزيائياً.",
+      "الحدافة في المحرك تخزّن طاقة حركية لتنعّم الدوران بين أشواط الاحتراق.",
+      "المثلث هو الشكل الوحيد الذي لا يتشوه بدون كسر أضلاعه، ولهذا تعتمد الجملونات والجسور عليه."
+    ];
+    let fi = Math.random() * FACTS.length | 0;
+    const fact = () => { $("#factT").textContent = FACTS[fi]; fi = (fi + 1) % FACTS.length; };
+    $("#factGo").onclick = fact; fact();
+  })();
+  </script>
+  <!-- حركة وانسيابية وأنيميشن -->
+  <style>
+  .hero{position:relative;overflow:hidden}
+  .hero .wrap{position:relative;z-index:1}
+  .hgear{position:absolute;pointer-events:none;opacity:.13;animation:hspin 46s linear infinite}
+  .hgear.r{animation-direction:reverse;animation-duration:30s}
+  @keyframes hspin{to{rotate:360deg}}
+  .hero h1 em{background:linear-gradient(90deg,#ff8a3d,#ffd166,#ff8a3d);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shim 4s linear infinite}
+  @keyframes shim{to{background-position:-200% 0}}
+  .engbox{transition:translate .25s ease-out}
+  header.top{transition:box-shadow .3s}
+  header.top.sc{box-shadow:0 8px 24px rgba(0,0,0,.4)}
+  .sh h2{position:relative}
+  .sh h2::after{content:"";position:absolute;right:0;bottom:-7px;height:3px;width:0;background:var(--cu);border-radius:2px;transition:width .8s cubic-bezier(.2,.8,.2,1) .35s}
+  .sh.in h2::after{width:100%}
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}}
+  .lec .plate,.board .note,.tl .as,.student-card,#gList .gw{animation:pop .5s cubic-bezier(.2,.8,.2,1) backwards}
+  .cells b.tk{animation:tk .35s ease}
+  @keyframes tk{from{opacity:.25;transform:translateY(-35%)}}
+  .btn,.tab,.chip,.qb,.lookup-btn{position:relative;overflow:hidden}
+  .btn,.lookup-btn,.qb{transition:translate .2s ease-out,filter .2s,background .2s}
+  .rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);pointer-events:none}
+  #fxNet{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+  .qcard,.tool{transition:transform .25s ease-out}
+  @media (prefers-reduced-motion:reduce){.hgear,.hero h1 em{animation:none}.sh h2::after{width:100%;transition:none}.lec .plate,.board .note,.tl .as,.student-card,#gList .gw,.cells b.tk{animation:none}}
+  </style>
+  <script>
+  (() => {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches, fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+    if (calm) return;
+
+    /* تأخير متدرّج للعناصر */
+    document.head.insertAdjacentHTML("beforeend", "<style>" + Array.from({ length: 14 }, (_, i) =>
+      `.lec .plate:nth-child(${i + 1}),.board .note:nth-child(${i + 1}),.tl .as:nth-child(${i + 1}),#gList .gw:nth-child(${i + 1}){animation-delay:${i * 55}ms}`).join("") + "</style>");
+
+    /* تروس الخلفية في الواجهة */
+    const gp = (t, r) => Array.from({ length: t * 4 }, (_, i) => { const a = i / (t * 4) * 6.2832, k = i % 4 < 2 ? r : r * .84; return (r + Math.cos(a) * k).toFixed(1) + "," + (r + Math.sin(a) * k).toFixed(1); }).join(" ");
+    const mk = (sz, t, css, cls) => `<svg class="hgear ${cls}" style="${css}" width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><polygon points="${gp(t, sz / 2 - 2)}" fill="none" stroke="#ff8a3d" stroke-width="3"/><circle cx="${sz / 2}" cy="${sz / 2}" r="${sz * .22}" fill="none" stroke="#ff8a3d" stroke-width="3"/></svg>`;
+    $(".hero").insertAdjacentHTML("afterbegin", mk(300, 20, "left:-90px;top:-70px", "") + mk(190, 13, "left:140px;top:150px", "r") + mk(240, 16, "right:-60px;bottom:-80px", "r"));
+
+    /* باراليكس الماوس بالواجهة */
+    if (fine) {
+      const hero = $(".hero"), eb = $(".engbox");
+      hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); eb.style.translate = ((e.clientX - r.left) / r.width - .5) * 22 + "px " + ((e.clientY - r.top) / r.height - .5) * 16 + "px"; });
+      hero.addEventListener("pointerleave", () => { eb.style.translate = ""; });
+    }
+
+    /* ظل الهيدر عند التمرير */
+    const hd = $("header.top");
+    addEventListener("scroll", () => hd.classList.toggle("sc", scrollY > 20), { passive: true });
+
+    /* حركة الثواني */
+    new MutationObserver(() => { const b = $("#cdS"); b.classList.remove("tk"); void b.offsetWidth; b.classList.add("tk"); }).observe($("#cdS"), { childList: true });
+
+    /* موجة عند الضغط على الأزرار */
+    addEventListener("pointerdown", e => {
+      const b = e.target.closest(".btn,.tab,.chip,.qb,.lookup-btn"); if (!b) return;
+      const r = b.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2, s = document.createElement("span");
+      s.className = "rip"; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+      b.append(s); s.animate([{ transform: "scale(0)", opacity: .6 }, { transform: "scale(1)", opacity: 0 }], { duration: 600, easing: "ease-out" }).onfinish = () => s.remove();
+    });
+
+    /* أزرار مغناطيسية + ميلان البطاقات */
+    if (fine) {
+      document.querySelectorAll(".btn,.lookup-btn,.qb").forEach(b => {
+        b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.translate = (e.clientX - r.left - r.width / 2) * .22 + "px " + (e.clientY - r.top - r.height / 2) * .3 + "px"; });
+        b.addEventListener("pointerleave", () => { b.style.translate = ""; });
+      });
+      document.querySelectorAll(".qcard,.tool").forEach(c => {
+        c.addEventListener("pointermove", e => { const r = c.getBoundingClientRect(); c.style.transform = `perspective(900px) rotateX(${((e.clientY - r.top) / r.height - .5) * -4}deg) rotateY(${((e.clientX - r.left) / r.width - .5) * 5}deg)`; });
+        c.addEventListener("pointerleave", () => { c.style.transform = ""; });
+      });
+    }
+
+    /* تفكيك الحروف لعناوين الأقسام */
+    const L = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي";
+    const io = new IntersectionObserver(es => es.forEach(en => {
+      if (!en.isIntersecting) return; io.unobserve(en.target);
+      const el = en.target, txt = el.textContent, t0 = performance.now();
+      (function step(now) {
+        const p = Math.min(1, (now - t0) / 700), k = Math.floor(p * txt.length);
+        el.textContent = [...txt].map((c, i) => c === " " || i < k ? c : L[Math.random() * L.length | 0]).join("");
+        if (p < 1) requestAnimationFrame(step); else el.textContent = txt;
+      })(t0);
+    }), { threshold: .6 });
+    document.querySelectorAll(".sh h2").forEach(h => io.observe(h));
+
+    /* شبكة نقاط متحركة */
+    const cv = document.createElement("canvas"); cv.id = "fxNet"; document.body.append(cv);
+    const g = cv.getContext("2d"); let W, H, mx = -999, my = -999, ps = [], on = true;
+    const size = () => { W = cv.width = innerWidth; H = cv.height = innerHeight; ps = Array.from({ length: W < 700 ? 26 : 55 }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35 })); };
+    size(); addEventListener("resize", size);
+    addEventListener("pointermove", e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+    document.addEventListener("visibilitychange", () => { on = !document.hidden; if (on) loop(); });
+    function loop() {
+      if (!on) return; g.clearRect(0, 0, W, H);
+      for (const p of ps) {
+        p.x += p.vx; p.y += p.vy; if (p.x < 0 || p.x > W) p.vx *= -1; if (p.y < 0 || p.y > H) p.vy *= -1;
+        g.fillStyle = "rgba(255,138,61,.45)"; g.beginPath(); g.arc(p.x, p.y, 1.8, 0, 6.3); g.fill();
+        for (const q of [...ps, { x: mx, y: my }]) { const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < 120 && d > 0) { g.strokeStyle = `rgba(255,138,61,${.16 * (1 - d / 120)})`; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke(); } }
+      }
+      requestAnimationFrame(loop);
+    }
+    loop();
+  })();
+  </script>
+  <!-- لمسات جمالية وتفاعلية -->
+  <style>
+  #fxBar{position:fixed;top:env(safe-area-inset-top,0px);right:0;height:3px;width:0;background:linear-gradient(270deg,#ff8a3d,#ffd166);z-index:40;pointer-events:none;box-shadow:0 0 10px #ff8a3d}
+  #fxGlow{position:fixed;left:0;top:0;width:340px;height:340px;margin:-170px 0 0 -170px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,61,.16),transparent 65%);pointer-events:none;z-index:5;opacity:0;transition:opacity .3s}
+  #fxTop{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:50px;height:50px;border-radius:50%;border:2px solid var(--cu);background:var(--head);color:var(--cu);font-size:26px;line-height:1;cursor:pointer;z-index:40;display:grid;place-items:center;opacity:0;translate:0 20px;pointer-events:none;transition:opacity .3s,translate .3s,box-shadow .3s}
+  #fxTop.on{opacity:1;translate:none;pointer-events:auto}
+  #fxTop:hover{box-shadow:0 0 18px var(--cu)}
+  #fxTop span{display:block;transition:transform .1s linear}
+  .rv{opacity:0;translate:0 26px;transition:opacity .6s ease,translate .6s cubic-bezier(.2,.8,.2,1)}
+  .rv.in{opacity:1;translate:none}
+  .fields .plate.rv{transition:opacity .6s ease,translate .6s cubic-bezier(.2,.8,.2,1),transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+  .lec .plate,.board .note,.res a{transition:transform .2s,box-shadow .2s,border-color .2s}
+  .lec .plate:hover,.board .note:hover,.res a:hover{transform:translateY(-4px);box-shadow:0 10px 22px rgba(0,0,0,.2),0 2px 0 var(--cu)}
+  .fxSpark{position:fixed;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;pointer-events:none;z-index:200}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none;transition:none}#fxGlow{display:none}}
+  </style>
+  <script>
+  (() => {
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+    document.body.insertAdjacentHTML("beforeend", '<div id="fxBar"></div><div id="fxGlow"></div><button id="fxTop" type="button" aria-label="للأعلى"><span>⚙</span></button>');
+    const bar = document.getElementById("fxBar"), top = document.getElementById("fxTop"), gear = top.firstChild;
+    let busy = false;
+    const onScroll = () => { if (busy) return; busy = true; requestAnimationFrame(() => {
+      const y = scrollY, h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.width = (h > 0 ? y / h * 100 : 0) + "%";
+      top.classList.toggle("on", y > 500);
+      if (!calm) gear.style.transform = `rotate(${y / 4}deg)`;
+      busy = false; }); };
+    addEventListener("scroll", onScroll, { passive: true }); onScroll();
+    top.onclick = () => scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" });
+
+    if (!calm && "IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+      document.querySelectorAll("section.s .sh, .qcard, .lookup-box, .fields .plate, .tool, .res a").forEach((el, i) => {
+        el.classList.add("rv"); el.style.transitionDelay = (i % 4) * 70 + "ms"; io.observe(el);
+        setTimeout(() => { el.style.transitionDelay = ""; }, 1500 + (i % 4) * 70);
+      });
+    }
+
+    if (fine && !calm) {
+      const g = document.getElementById("fxGlow");
+      addEventListener("pointermove", e => { g.style.opacity = 1; g.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, { passive: true });
+      document.addEventListener("pointerleave", () => { g.style.opacity = 0; });
+    }
+
+    if (!calm) addEventListener("pointerdown", e => {
+      if (e.target.closest("input,select,textarea")) return;
+      for (let i = 0; i < 8; i++) {
+        const s = document.createElement("i"), a = i / 8 * 6.283 + Math.random() * .5, d = 24 + Math.random() * 28;
+        s.className = "fxSpark"; s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px"; s.style.background = ["#ffd166", "#ff8a3d", "#fff3b0"][i % 3];
+        document.body.append(s);
+        s.animate([{ transform: "translate(0,0) scale(1)", opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d}px) scale(.2)`, opacity: 0 }], { duration: 550, easing: "ease-out" }).onfinish = () => s.remove();
+      }
+    });
+  })();
+  </script>
+    <!-- إبداعات الطلبة: ملفات من صنع طلاب الشعبة مع حفظ الحقوق -->
+  <style>
+  #works .wk{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+  #works .wk .plate{padding:18px 20px;border-inline-start:6px solid var(--cu);display:flex;flex-direction:column;gap:6px}
+  #works .wk small{color:var(--cu);font-weight:700;font-size:14.5px}
+  #works .wk h3{font-size:20px}
+  #works .wk p{margin:0;color:var(--mute);font-size:15.5px}
+  #works .wk .by{color:var(--ink);font-weight:700;font-size:15px;border-top:1px dashed var(--line);padding-top:8px;margin-top:4px}
+  #works .wk .acts{display:flex;gap:8px;margin-top:auto;padding-top:10px}
+  #works .wk .acts a{flex:1;text-align:center;text-decoration:none;font:700 15px var(--fb);padding:6px 10px;border-radius:4px;border:2px solid var(--cu);color:var(--ink)}
+  #works .wk .acts a.m{background:var(--cu);color:#fff}
+  #works .wk .acts a:hover{filter:brightness(1.1)}
+  #works .wk .add{border-style:dashed;justify-content:center;text-align:center}
+  #works .wk .add h3{color:var(--cu)}
+  </style>
+  <script>
+  (() => {
+    /* ===== أضف ملف جديد من هنا فقط ===== */
+    const WORKS = [
+      {
+        title: "ملخص قوانين الفيزياء – Chapter 2",
+        subject: "الفيزياء",
+        desc: "الحركة في بعد واحد: السقوط الحر، التعجيل والتباطؤ، قوانين الحركة، والعلاقة البيانية بين الموقع والزمن.",
+        author: "اسم الطالبة",            /* ← اكتب اسم صاحبة الملف هنا */
+        file: "works/physics-ch2-summary.pdf",
+        date: "2026-12-18"
+      }
+    ];
+    /* ==================================== */
+
+    const sec = $("#fun") || $("#resources");
+    sec.insertAdjacentHTML("beforebegin",
+      `<section class="s" id="works"><div class="wrap">
+        <div class="sh"><h2>إبداعات الطلبة</h2><span id="wCount"></span></div>
+        <p style="margin:-8px 0 16px;color:var(--mute)">ملفات وملخصات من صنع زملائكم، وحقوقها محفوظة لأصحابها. سوّي ملف مفيد وبيّض وجه الشعبة.</p>
+        <div class="wk" id="wList"></div>
+      </div></section>`);
+    document.querySelector("nav").insertAdjacentHTML("beforeend", '<a href="#works">إبداعات الطلبة</a>');
+
+    $("#wCount").textContent = WORKS.length + " ملف";
+    $("#wList").innerHTML = WORKS.map(w =>
+      `<article class="plate">
+        <small>${esc(w.subject)}</small>
+        <h3>${esc(w.title)}</h3>
+        <p>${esc(w.desc)}</p>
+        <div class="by">© إعداد الطالبة: ${esc(w.author)}<br><span style="font-weight:400;color:var(--mute);font-size:14px">جميع الحقوق محفوظة لصاحبة الملف</span></div>
+        <div class="acts">
+          <a class="m" href="${esc(w.file)}" target="_blank" rel="noopener">فتح الملف</a>
+          <a href="${esc(w.file)}" download>تحميل</a>
+        </div>
+      </article>`).join("") +
+      `<article class="plate add">
+        <h3>ملفك يبقى هنا ✨</h3>
+        <p>سويت ملخص أو ملزمة أو حلول أسئلة؟ ابعثها على قناة الشعبة وتنضاف باسمك وحقوقك محفوظة.</p>
+        <div class="acts"><a class="m" href="${esc(CONFIG.telegram)}" target="_blank" rel="noopener">ارفع ملفك</a></div>
+      </article>`;
+  })();
+  </script>
+
 </body>
 </html>
