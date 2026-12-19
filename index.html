@@ -1756,6 +1756,7 @@
     const ASSIGNMENTS = [
       { subject: "رياضيات", title: "امتحان", desc: "امتحان بالدوال استخراج الـ Domain و الـ Range", due: "2026-12-23T10:30" },
       { subject: "ديمقراطية وحقوق الانسان", title: "تقرير", desc: "تقرير", due: "2026-12-24T10:30" },
+      { subject: "ديمقراطية وحقوق الانسان", title: "تحضير", desc: "تحضير من صفحة 55 الى صفحة 71 المطلب الثالث غير داخل", due: "2026-12-24T10:31" },
       { subject: "الفيزياء", title: "كوز", desc: "امتحان كوز الملزمة الاولى والثانية (Lecture 1 و Lecture 2 )", due: "2026-12-24T12:30" },
       { subject: "اللغة العربية", title: "تقرير", desc: "تقرير عملي (بخط اليد) المواضيع موجودة بكلاس روم او الصف الالكتروني اقل عدد لكتابة التقرير هو (6 صفحات) مدة الكتابة 14 يوم اسبوعين", due: "2026-12-27T10:30" }
     ];
@@ -2883,60 +2884,50 @@
       </article>`;
   })();
   </script>
-  <!-- ===== احتفال حفل التعارف (النسخة الفخمة): يحل محل كتلة الحفلة القديمة وكتلة أسماء النجوم ===== -->
-<!-- المقدمات: السبت 21:00 → منتصف الليل | الحفل الكامل: الأحد 00:00 → الاثنين 03:00 -->
+<!-- ===== احتفال حفلة التعارف (الأحد 2026-12-20): الصقه قبل </body> مباشرة ===== -->
+<!-- المقدمات: السبت 21:00 → منتصف الليل | الحفلة الكاملة: الأحد 00:00 → الاثنين 03:00 -->
 <!-- للتجربة: افتح الموقع مع ?party=pre أو ?party=on بآخر الرابط -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Reem+Kufi:wght@500;700&display=swap">
 <style>
-#lx{position:fixed;inset:0;z-index:500;display:none;opacity:0;transition:opacity .9s;color:#f4ead2;font-family:Amiri,Tajawal,"Segoe UI",serif;background:radial-gradient(ellipse at 50% 0,#1b1633 0,#0a0912 48%,#020205 100%);overflow:hidden}
-#lx.v{display:block}#lx.on{opacity:1}
-#lx canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#lxG{z-index:1}#lxN{z-index:4}
-.lx-beams{position:absolute;inset:0;z-index:0;pointer-events:none;transform-origin:50% 0;background:conic-gradient(from 148deg at 50% 0,transparent 0,rgba(255,226,150,.14) 8deg,transparent 16deg,transparent 26deg,rgba(255,226,150,.1) 31deg,transparent 38deg,transparent 46deg,rgba(255,226,150,.14) 54deg,transparent 64deg,transparent 360deg);animation:lxSw 11s ease-in-out infinite alternate}
-@keyframes lxSw{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
-#lxUI{position:absolute;inset:0;z-index:3;overflow-y:auto;display:flex;padding:calc(48px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px))}
-#lxBox{margin:auto;width:100%;max-width:680px;text-align:center}
-.lx-c{position:absolute;top:0;bottom:0;width:50.5%;z-index:6;background:repeating-linear-gradient(90deg,#07080f 0 22px,#141a33 22px 40px,#0b0e1c 40px 62px);box-shadow:inset 0 0 120px rgba(0,0,0,.8);transition:transform 2.2s cubic-bezier(.7,0,.2,1)}
-.lx-c.l{left:0;border-right:3px solid #d4af37}
-.lx-c.r{right:0;border-left:3px solid #d4af37}
-#lx.open .l{transform:translateX(-102%)}
-#lx.open .r{transform:translateX(102%)}
-#lxF{position:absolute;inset:0;z-index:5;background:radial-gradient(circle,#fff8d6,#d4af37 60%,transparent);opacity:0;pointer-events:none}
-#lxF.p{animation:lxFl 1.2s ease-out}
-@keyframes lxFl{from{opacity:.8}to{opacity:0}}
-#lxS{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;z-index:9;font-size:20px;background:rgba(0,0,0,.4);border:1px solid #d4af37;color:#fff;border-radius:50%;width:42px;height:42px;cursor:pointer}
-#lxGate{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;padding:20px;transition:opacity .6s}
-#lxGate[hidden]{display:none}
-#lxGate.out{opacity:0;pointer-events:none}
-.lx-inv{max-width:460px;width:100%;text-align:center;padding:34px 24px;border:1px solid rgba(212,175,55,.7);outline:1px solid rgba(212,175,55,.3);outline-offset:-9px;background:rgba(6,6,12,.84);box-shadow:0 0 60px rgba(0,0,0,.7),0 0 40px rgba(212,175,55,.15)}
-.lx-k{font:700 15px "Reem Kufi",Tajawal,sans-serif;color:#d4af37;letter-spacing:.06em}
-.lx-or{display:flex;align-items:center;justify-content:center;gap:12px;color:#d4af37;margin:12px 0}
-.lx-or::before,.lx-or::after{content:"";height:1px;width:70px}
-.lx-or::before{background:linear-gradient(90deg,transparent,#d4af37)}
-.lx-or::after{background:linear-gradient(270deg,transparent,#d4af37)}
-.lx-t{margin:6px 0;font:700 clamp(40px,11vw,82px)/1.3 "Reem Kufi",Amiri,serif;background:linear-gradient(100deg,#8a6a1f 0,#f6e27a 22%,#fffbe6 40%,#d4af37 60%,#8a6a1f 100%);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:lxSh 5s linear infinite;filter:drop-shadow(0 0 18px rgba(212,175,55,.35))}
-@keyframes lxSh{to{background-position:-260% 0}}
-.lx-s{font:400 clamp(17px,4.4vw,22px)/1.8 Amiri,serif;color:#cdbf9a}
-.lx-card{position:relative;margin:0 0 16px;padding:22px 24px;border:1px solid rgba(212,175,55,.55);outline:1px solid rgba(212,175,55,.22);outline-offset:-8px;background:linear-gradient(180deg,rgba(24,20,40,.8),rgba(8,7,14,.85));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 14px 50px rgba(0,0,0,.55)}
-.lx-card p{margin:0;font:400 clamp(18px,4.6vw,22px)/2 Amiri,serif;color:#f4ead2}
-.lx-card h3{margin:0 0 8px;font:700 24px "Reem Kufi",Amiri,serif;color:#e8c766}
-.lx-card b{color:#f6e27a}
-.lx-b{font:700 19px "Reem Kufi",Tajawal,sans-serif;cursor:pointer;color:#1a1305;background:linear-gradient(135deg,#f6e27a,#d4af37 55%,#a8801f);border:0;border-radius:2px;padding:13px 38px;margin:5px;box-shadow:0 0 30px rgba(212,175,55,.45);transition:transform .25s,box-shadow .25s}
-.lx-b:hover{transform:scale(1.04)}
-.lx-b.o{background:none;color:#f4ead2;border:1px solid #d4af37;box-shadow:none;font-size:16px}
-.lx-b.big{padding:16px 44px;font-size:22px;animation:lxBt 2.4s ease-in-out infinite}
-@keyframes lxBt{50%{box-shadow:0 0 60px rgba(212,175,55,.85)}}
-.lx-tip{display:block;margin-top:14px;color:#9d927a;font:400 15px Amiri,serif}
-.lx-cd{display:flex;gap:12px;justify-content:center;direction:ltr;margin:8px 0 22px}
-.lx-cd div{min-width:74px;padding:10px 6px;border:1px solid rgba(212,175,55,.5);background:rgba(255,255,255,.04)}
-.lx-cd b{display:block;font:700 clamp(30px,9vw,44px)/1.1 "Reem Kufi",sans-serif;color:#f6e27a}
-.lx-cd small{color:#a59a80;font:400 13px Tajawal,sans-serif}
-.lx-a{opacity:0}
-#lx.show .lx-a{animation:lxIn 1s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.35s)}
-@keyframes lxIn{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
-#lxPill{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;font:700 15px "Reem Kufi",Tajawal,sans-serif;padding:10px 18px;border:1px solid #d4af37;border-radius:2px;background:#0b0a12;color:#f4ead2;cursor:pointer;box-shadow:0 0 20px rgba(212,175,55,.4)}
-#lxPill bdi{color:#f6e27a}
-@media (prefers-reduced-motion:reduce){.lx-beams,.lx-t,.lx-b.big{animation:none}.lx-a{opacity:1}#lx.show .lx-a{animation:none}.lx-c{display:none}}
+#pp{position:fixed;inset:0;z-index:500;display:none;opacity:0;transition:opacity .7s;color:#fff;font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(ellipse at 50% 115%,#4a1d6b 0,#14102b 45%,#05070c 82%);overflow:hidden}
+#pp.v{display:block}#pp.on{opacity:1}
+#pp canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#ppG{z-index:1}#ppC{z-index:3}
+#ppUI{position:absolute;inset:0;z-index:2;overflow-y:auto;display:flex;padding:calc(56px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px))}
+#ppBox{margin:auto;width:100%;max-width:660px;text-align:center}
+.pp-k{display:inline-block;border:1px solid #ff8a3d;color:#ffd166;border-radius:99px;padding:3px 18px;font-size:15px;background:rgba(255,138,61,.12)}
+.pp-t{font:800 clamp(40px,11vw,84px)/1.2 Changa,Tajawal,sans-serif;margin:14px 0 18px;background:linear-gradient(90deg,#ff8a3d,#fff3b0,#ff5a8a,#ffd166,#ff8a3d);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ppSh 4s linear infinite;filter:drop-shadow(0 0 22px rgba(255,138,61,.45))}
+.pp-t.s{font-size:clamp(32px,8.5vw,60px)}
+@keyframes ppSh{to{background-position:-250% 0}}
+.pp-card{background:rgba(10,12,28,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,138,61,.5);border-radius:18px;padding:20px 22px;margin:0 0 16px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.pp-card p{margin:0;font-size:clamp(17px,4.4vw,20px);line-height:1.95;color:#eef1f4}
+.pp-th{border-color:#ffd166;box-shadow:0 0 34px rgba(255,209,102,.25)}
+.pp-th h3{font:800 24px Changa,Tajawal,sans-serif;color:#ffd166;margin:2px 0 8px}
+.pp-th b{color:#ffb27d}
+.pp-ic{font-size:38px}
+.pp-b{font:800 19px Tajawal,sans-serif;cursor:pointer;color:#141a21;background:linear-gradient(135deg,#ffd166,#ff8a3d);border:0;border-radius:99px;padding:12px 32px;margin:4px;box-shadow:0 0 28px rgba(255,138,61,.6);transition:transform .2s}
+.pp-b:hover{transform:scale(1.07)}
+.pp-b.o{background:none;color:#fff;border:2px solid #ff8a3d;box-shadow:none;font-size:16px}
+.pp-b.big{font-size:23px;padding:16px 38px;animation:ppBt 1.4s ease-in-out infinite}
+@keyframes ppBt{50%{transform:scale(1.08);box-shadow:0 0 56px #ff8a3d}}
+.pp-tip{display:block;margin-top:14px;color:#9fb0c0;font-size:14.5px}
+.pp-cd{display:flex;gap:10px;justify-content:center;direction:ltr;margin:6px 0 20px}
+.pp-cd div{min-width:74px;padding:10px 6px;background:rgba(255,255,255,.08);border-bottom:3px solid #ff8a3d;border-radius:8px}
+.pp-cd b{display:block;font:800 clamp(30px,9vw,44px)/1.1 Changa,sans-serif}
+.pp-cd small{color:#9fb0c0;font-size:13px}
+.pp-a{opacity:0;transform:translateY(34px) scale(.95)}
+#pp.show .pp-a{animation:ppIn .85s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i)*.3s)}
+@keyframes ppIn{to{opacity:1;transform:none}}
+#ppN{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font:800 min(48vw,300px)/1 Changa,sans-serif;color:#ffd166;text-shadow:0 0 60px #ff8a3d;pointer-events:none}
+#ppN.p{animation:ppNm .75s ease-out}
+@keyframes ppNm{from{transform:scale(2.4);opacity:0}30%{opacity:1}to{transform:scale(.8);opacity:.1}}
+#ppF{position:absolute;inset:0;z-index:5;background:#fff;opacity:0;pointer-events:none}
+#ppF.p{animation:ppFl .9s ease-out}
+@keyframes ppFl{from{opacity:.95}to{opacity:0}}
+#ppS{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:14px;z-index:6;font-size:22px;background:rgba(255,255,255,.1);border:1px solid #ff8a3d;color:#fff;border-radius:50%;width:44px;height:44px;cursor:pointer}
+#ppPill{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;font:700 15px Tajawal,sans-serif;padding:10px 16px;border-radius:99px;border:2px solid #ff8a3d;background:#141a21;color:#fff;cursor:pointer;box-shadow:0 0 18px rgba(255,138,61,.5);animation:ppPl 2s ease-in-out infinite}
+#ppPill bdi{font-family:Changa,sans-serif;color:#ffd166}
+@keyframes ppPl{50%{box-shadow:0 0 34px rgba(255,138,61,.95);transform:scale(1.05)}}
+@media (prefers-reduced-motion:reduce){.pp-t,.pp-b.big,#ppPill{animation:none}.pp-a{opacity:1;transform:none}#pp.show .pp-a{animation:none}}
 </style>
 <script>
 (() => {
@@ -2946,14 +2937,10 @@
   const TA = new Date("2026-12-19T21:00"), TB = new Date("2026-12-20T00:00"), TC = new Date("2026-12-21T03:00");
   const phase = () => { if (U === "on") return 2; if (U === "pre") return 1; const n = new Date(); return n < TA || n >= TC ? 0 : n < TB ? 1 : 2; };
   let ph = phase();
-  const sleep = ms => new Promise(r => setTimeout(r, ms)), z = x => String(x).padStart(2, "0");
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const z = x => String(x).padStart(2, "0");
 
-  /* ===== تسلسلات الطالبات (عدّلها إذا تغيّرت القائمة) ===== */
-  const FEMALE = new Set([32, 33, 34, 35, 39, 47, 84, 85, 113, 119, 133]);
-  const ALL = typeof STUDENTS !== "undefined" ? STUDENTS : [];
-  const boys = ALL.filter(s => !FEMALE.has(s.seq)), girls = ALL.filter(s => FEMALE.has(s.seq));
-
-  /* ===== الأصوات (تتولّد بالمتصفح) ===== */
+  /* ===== الأصوات (تتولّد بالمتصفح، بدون ملفات) ===== */
   let ac, out, nbuf, snd = true;
   const aud = () => {
     if (ac) { ac.resume && ac.resume(); return; }
@@ -2965,227 +2952,126 @@
     } catch (e) { ac = null; }
   };
   const ok = () => ac && snd;
-  const tn = (ty, f1, f2, at, du, v, att) => {
+  const tn = (ty, f1, f2, at, du, v) => {
     if (!ok()) return;
     const t = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
     o.type = ty; o.frequency.setValueAtTime(f1, t); o.frequency.exponentialRampToValueAtTime(f2, t + du);
-    g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(v, t + (att || .008)); g.gain.exponentialRampToValueAtTime(.0001, t + du);
-    o.connect(g).connect(out); o.start(t); o.stop(t + du + .02);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + du);
+    o.connect(g).connect(out); o.start(t); o.stop(t + du);
   };
   const nz = (ty, f1, f2, at, du, v) => {
     if (!ok()) return;
     const t = ac.currentTime + at, s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
-    s.buffer = nbuf; s.loop = true; f.type = ty;
-    f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + du);
-    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + du);
-    s.connect(f).connect(g).connect(out); s.start(t, Math.random() * .5); s.stop(t + du + .05);
+    s.buffer = nbuf; f.type = ty; f.frequency.setValueAtTime(f1, t); f.frequency.exponentialRampToValueAtTime(f2, t + du);
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.001, t + du);
+    s.connect(f).connect(g).connect(out); s.start(t, Math.random() * .8, du); s.stop(t + du + .05);
   };
-  const bell = (f, at, v, du) => { tn("sine", f, f, at, du, v, .01); tn("sine", f * 2.01, f * 2.01, at, du * .6, v * .4, .01); tn("triangle", f * 3, f * 3, at, du * .25, v * .15, .005); };
-  const sFan = () => [523.25, 659.25, 783.99, 1046.5, 1318.5, 1568].forEach((f, i) => bell(f, i * .16, .13, 2.6));
-  const sPad = () => {
-    if (!ok()) return;
-    [130.8, 196, 261.6, 329.6].forEach(f => {
-      const t = ac.currentTime, o = ac.createOscillator(), lp = ac.createBiquadFilter(), g = ac.createGain();
-      o.type = "sawtooth"; o.frequency.value = f; lp.type = "lowpass";
-      lp.frequency.setValueAtTime(300, t); lp.frequency.exponentialRampToValueAtTime(1800, t + 2.6);
-      g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.05, t + 2.4); g.gain.exponentialRampToValueAtTime(.0001, t + 4.2);
-      o.connect(lp).connect(g).connect(out); o.start(t); o.stop(t + 4.3);
-    });
-  };
-  const sSwoosh = () => nz("lowpass", 900, 200, 0, 2, .18);
-  const sLaunch = () => nz("bandpass", 900, 2600, 0, .7, .04);
-  const sBoom = (s = 1) => {
-    tn("sine", 110, 32, 0, .8, .28 * s, .01); nz("lowpass", 1800, 120, 0, .9, .3 * s);
-    for (let i = 0; i < 7; i++) nz("highpass", 5500, 3500, rnd(.1, .8), .04, .05 * s);
-  };
-  const sCheer = () => { for (let i = 0; i < 60; i++) nz("bandpass", rnd(1500, 4200), rnd(800, 2000), rnd(0, 3.4), .05, rnd(.03, .09)); };
+  const sLaunch = () => { tn("sine", 350, 1500, 0, .75, .05); nz("bandpass", 1500, 4000, 0, .75, .08); };
+  const sBoom = (s = 1) => { tn("sine", 140, 28, 0, .9, .55 * s); nz("lowpass", 2200, 90, 0, 1.1, .7 * s); for (let i = 0; i < 9; i++) nz("highpass", 5000, 3000, rnd(.15, .9), .04, .12 * s); };
+  const sPop = () => { nz("lowpass", 5000, 300, 0, .18, .6); tn("square", 500, 70, 0, .12, .2); };
+  const sCheer = () => { for (let i = 0; i < 70; i++) nz("bandpass", rnd(1500, 4500), rnd(800, 2000), rnd(0, 3.2), .05, rnd(.05, .16)); nz("lowpass", 1400, 500, 0, 3.2, .1); };
+  const sBeep = f => tn("sine", f, f, 0, .25, .25);
+  const sFan = () => [523, 659, 784, 1047, 1319].forEach((f, i) => tn("triangle", f, f, i * .12, 1.2, .2));
 
   /* ===== الواجهة ===== */
   const root = document.createElement("div");
-  root.id = "lx"; root.dir = "rtl";
-  root.innerHTML = '<div class="lx-beams"></div><canvas id="lxG"></canvas><canvas id="lxN"></canvas><div class="lx-c l"></div><div class="lx-c r"></div><div id="lxF"></div><button id="lxS" type="button" aria-label="الصوت">🔊</button><div id="lxUI"><div id="lxBox"></div></div><div id="lxGate" hidden></div>';
+  root.id = "pp"; root.dir = "rtl";
+  root.innerHTML = '<canvas id="ppG"></canvas><canvas id="ppC"></canvas><div id="ppF"></div><div id="ppN"></div><button id="ppS" type="button" aria-label="الصوت">🔊</button><div id="ppUI"><div id="ppBox"></div></div>';
   document.body.append(root);
-  const G = q("#lxG"), N = q("#lxN"), cg = G.getContext("2d"), cn = N.getContext("2d"), box = q("#lxBox"), gate = q("#lxGate");
-  let W = 0, H = 0, run = false, started = false, namesOn = false, oldOv = "", raf = 0, last = 0, auto = 1, rain = 0, big = 10, spawnT = 0;
-  const rk = [], sp = [], cf = [], dust = [], items = [], bags = { star: [], fly: [] };
-
+  const G = q("#ppG"), CV = q("#ppC"), g = G.getContext("2d"), c = CV.getContext("2d"), box = q("#ppBox");
+  let W, H, run = false, started = false, oldOv = "";
+  const rk = [], sp = [], cf = [];
   const size = () => {
     const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight;
-    for (const k of [G, N]) { k.width = W * d; k.height = H * d; }
-    cg.setTransform(d, 0, 0, d, 0, 0); cn.setTransform(d, 0, 0, d, 0, 0);
+    for (const k of [G, CV]) { k.width = W * d; k.height = H * d; }
+    g.setTransform(d, 0, 0, d, 0, 0); c.setTransform(d, 0, 0, d, 0, 0);
   };
-  addEventListener("resize", () => { if (run) size(); });
+  addEventListener("resize", size);
 
-  /* ===== ألعاب نارية ذهبية ===== */
-  const COLS = [[44, 100, 62], [40, 100, 55], [0, 0, 100], [16, 75, 72], [48, 100, 80], [210, 45, 88]];
+  /* ===== المفرقعات ===== */
   const fire = (tx, ty) => {
-    if (!run) return;
     tx = tx ?? rnd(.12, .88) * W; ty = ty ?? rnd(.1, .45) * H;
-    const x = Math.max(20, Math.min(W - 20, tx + rnd(-80, 80))), T = rnd(.9, 1.25);
-    rk.push({ x, y: H, vx: (tx - x) / T, vy: (ty - H) / T, T, a: 0, c: pick(COLS) });
+    const x = Math.max(20, Math.min(W - 20, tx + rnd(-90, 90))), T = rnd(.75, 1.05);
+    rk.push({ x, y: H, vx: (tx - x) / T, vy: (ty - H) / T, T, a: 0, h: rnd(0, 360) });
     sLaunch();
   };
-  const boom = (x, y, c) => {
-    const t = pick(["p", "p", "w", "r"]), sc = Math.min(W, H) / 520 * rnd(.9, 1.25), n = t === "r" ? 64 : t === "w" ? 90 : 110, c2 = pick(COLS);
-    sBoom(.6 + .3 * Math.random());
-    if (sp.length > 1500) return;
+  const boom = (x, y, h) => {
+    const t = pick(["b", "b", "r", "h", "w", "m"]), n = t === "h" ? 90 : t === "r" ? 70 : t === "w" ? 110 : 130, sc = Math.min(W, H) / 520 * rnd(.9, 1.3);
+    sBoom(.7 + .3 * Math.random());
+    if (sp.length > 1800) return;
     for (let i = 0; i < n; i++) {
-      let vx, vy, l = rnd(1.1, 1.8), w = 0, col = i % 3 ? c : c2;
-      if (t === "r") { const a = i / n * 6.283; vx = Math.cos(a) * 190 * sc; vy = Math.sin(a) * 190 * sc; }
-      else { const a = rnd(0, 6.283), s = rnd(40, 240) * sc; vx = Math.cos(a) * s; vy = Math.sin(a) * s; if (t === "w") { l = rnd(2.4, 3.4); w = 1; col = COLS[0]; } }
-      sp.push({ x, y, vx, vy, l, a: 0, c: col, s: rnd(1.3, 2.3), w });
+      let vx, vy, hh = h, l = rnd(1, 1.8), w = 0;
+      if (t === "h") { const a = i / n * 6.283; vx = 16 * Math.sin(a) ** 3 * 11 * sc; vy = -(13 * Math.cos(a) - 5 * Math.cos(2 * a) - 2 * Math.cos(3 * a) - Math.cos(4 * a)) * 11 * sc; hh = 340; }
+      else if (t === "r") { const a = i / n * 6.283; vx = Math.cos(a) * 200 * sc; vy = Math.sin(a) * 200 * sc; }
+      else { const a = rnd(0, 6.283), s = rnd(40, 260) * sc; vx = Math.cos(a) * s; vy = Math.sin(a) * s; if (t === "w") { hh = 42; l = rnd(2, 2.8); w = 1; } if (t === "m" && i % 2) hh = h + 180; }
+      sp.push({ x, y, vx, vy, l, a: 0, h: hh, s: rnd(1.4, 2.6), w });
     }
   };
-  const FOIL = ["#f6e27a", "#d4af37", "#fff8d6", "#c9a86a", "#ffffff"];
-  const conf = (x, y, ang, n, pw, spr) => {
-    for (let i = 0; i < n && cf.length < 500; i++) {
+  const COL = ["#ff8a3d", "#ffd166", "#5ec8ff", "#ff5a8a", "#7dff9b", "#c58cff", "#ffffff"];
+  const conf = (x, y, ang, n, pw, spr = .9) => {
+    for (let i = 0; i < n && cf.length < 700; i++) {
       const a = ang + rnd(-spr, spr), s = rnd(.3, 1) * pw;
-      cf.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, w: rnd(5, 9), h: rnd(8, 14), r: rnd(0, 6.3), vr: rnd(-7, 7), c: pick(FOIL), f: rnd(0, 6.3), t: 0 });
+      cf.push({ x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s, w: rnd(6, 11), h: rnd(10, 18), r: rnd(0, 6.3), vr: rnd(-8, 8), c: pick(COL), f: rnd(0, 6.3), t: 0 });
     }
   };
-  const cannons = () => { sBoom(.4); conf(0, H, -1.1, 55, rnd(900, 1200), .9); conf(W, H, -Math.PI + 1.1, 55, rnd(900, 1200), .9); };
-  const salvo = n => { for (let i = 0; i < n; i++) setTimeout(() => fire(), i * 260); };
+  const cannons = () => { sPop(); conf(0, H, -1.1, 90, rnd(900, 1300)); conf(W, H, -Math.PI + 1.1, 90, rnd(900, 1300)); };
+  const salvo = n => { for (let i = 0; i < n; i++) setTimeout(() => fire(), i * 180); };
 
-  /* ===== غبار ذهبي ===== */
-  const initDust = () => {
-    dust.length = 0;
-    for (let i = 0; i < (W < 700 ? 35 : 70); i++) dust.push({ x: rnd(0, W), y: rnd(0, H), r: rnd(.6, 1.9), v: rnd(6, 18), dx: rnd(-6, 6), ph: rnd(0, 6.3) });
-  };
-
-  /* ===== الأسماء: نجوم للطلاب وفراشات للطالبات ===== */
-  const STAR_COLS = ["#fff3b0", "#ffd166", "#f6e27a", "#ffffff", "#ffe9b8"];
-  const FLY_COLS = ["#f6e27a", "#e8b4a0", "#fff2d9", "#d4af37", "#f4c2d7"];
-  const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0;[a[i], a[j]] = [a[j], a[i]]; } return a; };
-  const short = n => String(n).trim().replace(/\s+/g, " ").split(" ").slice(0, 3).join(" ");
-  const nextS = kind => { if (!bags[kind].length) bags[kind] = shuffle(kind === "star" ? boys : girls); return bags[kind].pop(); };
-  const make = kind => {
-    const s = nextS(kind); if (!s) return null;
-    const small = W < 700;
-    const it = { kind, name: short(s.name), x: rnd(40, W - 40), y: rnd(60, H - 60), a: rnd(0, 6.283), t: 0, life: rnd(9, 14), ph: rnd(0, 6.3), w: 0, wt: 0, f: rnd(0, 6.3), rot: rnd(0, 6.3), col: kind === "star" ? pick(STAR_COLS) : pick(FLY_COLS) };
-    if (kind === "star") { it.sp = rnd(14, 34); it.r = small ? rnd(6, 9) : rnd(8, 12); it.spin = rnd(-1, 1); }
-    else { it.sp = rnd(34, 60); it.r = small ? rnd(9, 12) : rnd(11, 15); }
-    return it;
-  };
-  const label = (it, al) => {
-    cn.save(); cn.globalAlpha = al * .92;
-    cn.font = `700 ${W < 700 ? 14 : 16}px Amiri, Tahoma, serif`; cn.textAlign = "center"; cn.direction = "rtl";
-    cn.shadowColor = "#d4af37"; cn.shadowBlur = 8; cn.fillStyle = "#fff4d6";
-    cn.fillText(it.name, it.x, it.y + it.r + 18);
-    cn.restore();
-  };
-  const drawStar = (it, al) => {
-    cn.save(); cn.translate(it.x, it.y); cn.rotate(it.rot); cn.globalAlpha = al;
-    const r = it.r * (1 + .15 * Math.sin(it.t * 4 + it.ph));
-    cn.beginPath();
-    for (let i = 0; i < 10; i++) { const ang = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * .45 : r; cn.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr); }
-    cn.closePath(); cn.fillStyle = it.col; cn.shadowColor = "#ffd166"; cn.shadowBlur = 14; cn.fill();
-    cn.restore(); label(it, al);
-  };
-  const drawFly = (it, al) => {
-    const s = it.r, wing = Math.abs(Math.cos(it.f)) * .85 + .15;
-    cn.save(); cn.translate(it.x, it.y); cn.rotate(it.a + Math.PI / 2); cn.globalAlpha = al;
-    cn.shadowColor = it.col; cn.shadowBlur = 10; cn.strokeStyle = "rgba(255,240,200,.7)"; cn.lineWidth = .8;
-    for (const side of [-1, 1]) {
-      cn.save(); cn.scale(side * wing, 1); cn.fillStyle = it.col;
-      cn.beginPath(); cn.ellipse(s * .7, -s * .35, s * .7, s * .5, -.5, 0, 6.283); cn.fill(); cn.stroke();
-      cn.globalAlpha = al * .8;
-      cn.beginPath(); cn.ellipse(s * .5, s * .5, s * .45, s * .35, .4, 0, 6.283); cn.fill(); cn.stroke();
-      cn.restore();
-    }
-    cn.globalAlpha = al; cn.shadowBlur = 0; cn.strokeStyle = "#f5eaff"; cn.lineWidth = 2; cn.lineCap = "round";
-    cn.beginPath(); cn.moveTo(0, -s * .7); cn.lineTo(0, s * .7); cn.stroke();
-    cn.lineWidth = 1; cn.beginPath(); cn.moveTo(0, -s * .7); cn.lineTo(-s * .3, -s * 1.05); cn.moveTo(0, -s * .7); cn.lineTo(s * .3, -s * 1.05); cn.stroke();
-    cn.restore(); label(it, al);
-  };
-  const updItem = (it, dt) => {
-    it.t += dt;
-    if (it.kind === "star") { it.a += Math.sin(it.t * .7 + it.ph) * .5 * dt; it.rot += it.spin * dt; }
-    else { it.wt -= dt; if (it.wt <= 0) { it.w = rnd(-2.6, 2.6); it.wt = rnd(.6, 1.6); } it.a += it.w * dt; it.f += 14 * dt; }
-    const v = it.kind === "star" ? it.sp : it.sp * (.75 + .25 * Math.sin(it.t * 3 + it.ph));
-    it.x += Math.cos(it.a) * v * dt; it.y += Math.sin(it.a) * v * dt;
-    const m = 30;
-    if (it.x < m || it.x > W - m || it.y < m || it.y > H - m) {
-      it.x = Math.max(m, Math.min(W - m, it.x)); it.y = Math.max(m, Math.min(H - m, it.y));
-      it.a = Math.atan2(H / 2 - it.y, W / 2 - it.x) + rnd(-.7, .7);
-    }
-  };
-  const drawNames = dt => {
-    const small = W < 700, maxS = Math.min(small ? 9 : 16, boys.length), maxF = Math.min(small ? 3 : 5, girls.length);
-    spawnT -= dt;
-    if (spawnT <= 0) {
-      spawnT = .4;
-      const ns = items.filter(i => i.kind === "star").length, nf = items.length - ns;
-      const kind = nf < maxF && (ns >= maxS || Math.random() < .3) ? "fly" : (ns < maxS ? "star" : null);
-      if (kind) { const it = make(kind); if (it) items.push(it); }
-    }
-    for (let i = items.length - 1; i >= 0; i--) {
-      const it = items[i];
-      if (it.t >= it.life) { items.splice(i, 1); continue; }
-      updItem(it, dt);
-      const al = Math.max(0, Math.min(1, it.t / 1.2, (it.life - it.t) / 1.5));
-      if (it.kind === "star") drawStar(it, al); else drawFly(it, al);
-    }
-  };
-
-  /* ===== الحلقة الرئيسية ===== */
+  let last = 0, auto = 1, gap = [.4, .9], rain = 0, big = 5;
   const loop = now => {
     if (!run) return;
-    raf = requestAnimationFrame(loop);
+    requestAnimationFrame(loop);
     const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
-    cg.globalCompositeOperation = "destination-out"; cg.fillStyle = "rgba(0,0,0,.17)"; cg.fillRect(0, 0, W, H);
-    cg.globalCompositeOperation = "lighter";
-    cn.clearRect(0, 0, W, H);
-    if (ph === 1 || started) { auto -= dt; if (auto <= 0) { fire(); auto = started ? rnd(.8, 1.6) : rnd(2.4, 3.8); } }
-    if (started) {
-      rain -= dt; if (rain <= 0) { conf(rnd(0, W), -20, 1.57, 2, rnd(40, 110), .3); rain = .12; }
-      big -= dt; if (big <= 0) { cannons(); big = rnd(12, 18); }
+    g.globalCompositeOperation = "destination-out"; g.fillStyle = "rgba(0,0,0,.2)"; g.fillRect(0, 0, W, H);
+    g.globalCompositeOperation = "lighter";
+    c.clearRect(0, 0, W, H);
+    auto -= dt; if (auto <= 0) { fire(); auto = rnd(gap[0], gap[1]); }
+    if (ph === 2 && started) {
+      rain -= dt; if (rain <= 0) { conf(rnd(0, W), -20, 1.57, 3, rnd(60, 160), .4); rain = .08; }
+      big -= dt; if (big <= 0) { cannons(); sCheer(); big = rnd(7, 10); }
     }
     for (let i = rk.length - 1; i >= 0; i--) {
       const r = rk[i]; r.x += r.vx * dt; r.y += r.vy * dt; r.a += dt;
-      sp.push({ x: r.x, y: r.y, vx: rnd(-10, 10), vy: rnd(10, 40), l: .5, a: 0, c: r.c, s: 1.2, w: 0 });
-      if (r.a >= r.T) { boom(r.x, r.y, r.c); rk.splice(i, 1); }
+      sp.push({ x: r.x, y: r.y, vx: rnd(-12, 12), vy: rnd(10, 40), l: .45, a: 0, h: r.h, s: 1.3, w: 0 });
+      if (r.a >= r.T) { boom(r.x, r.y, r.h); rk.splice(i, 1); }
     }
+    const k = Math.pow(.12, dt);
     for (let i = sp.length - 1; i >= 0; i--) {
       const s = sp[i]; s.a += dt;
       if (s.a >= s.l) { sp.splice(i, 1); continue; }
-      const k = Math.pow(s.w ? .3 : .12, dt);
-      s.vx *= k; s.vy = s.vy * k + 70 * dt; s.x += s.vx * dt; s.y += s.vy * dt;
+      s.vx *= k; s.vy = s.vy * k + (s.w ? 120 : 90) * dt; s.x += s.vx * dt; s.y += s.vy * dt;
       const al = 1 - s.a / s.l;
-      cg.fillStyle = `hsla(${s.c[0]},${s.c[1]}%,${Math.min(95, s.c[2] + 25 * (1 - al))}%,${al})`;
-      cg.beginPath(); cg.arc(s.x, s.y, s.s * (.6 + al * .6), 0, 6.3); cg.fill();
-    }
-    for (const d of dust) {
-      d.y -= d.v * dt; d.x += d.dx * dt; d.ph += dt * 2;
-      if (d.y < -6) { d.y = H + 6; d.x = rnd(0, W); }
-      cn.fillStyle = `rgba(246,226,122,${.22 + .18 * Math.sin(d.ph)})`;
-      cn.beginPath(); cn.arc(d.x, d.y, d.r, 0, 6.3); cn.fill();
+      g.fillStyle = `hsla(${s.h},100%,${55 + 30 * (1 - al)}%,${al})`;
+      g.beginPath(); g.arc(s.x, s.y, s.s * (.6 + al * .6), 0, 6.3); g.fill();
     }
     for (let i = cf.length - 1; i >= 0; i--) {
       const p = cf[i]; p.t += dt;
-      p.vx *= 1 - 1.8 * dt; p.vy = p.vy * (1 - 1.8 * dt) + 220 * dt;
-      p.x += p.vx * dt + Math.sin(p.t * 3 + p.f) * 24 * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.f += 6 * dt;
+      p.vx *= 1 - 1.8 * dt; p.vy = p.vy * (1 - 1.8 * dt) + 260 * dt;
+      p.x += p.vx * dt + Math.sin(p.t * 3 + p.f) * 30 * dt; p.y += p.vy * dt; p.r += p.vr * dt; p.f += 6 * dt;
       if (p.y > H + 30) { cf.splice(i, 1); continue; }
-      cn.save(); cn.translate(p.x, p.y); cn.rotate(p.r); cn.scale(1, Math.cos(p.f)); cn.fillStyle = p.c; cn.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); cn.restore();
+      c.save(); c.translate(p.x, p.y); c.rotate(p.r); c.scale(1, Math.cos(p.f)); c.fillStyle = p.c; c.fillRect(-p.w / 2, -p.h / 2, p.w, p.h); c.restore();
     }
-    if (namesOn) drawNames(dt);
   };
-  const flash = () => { const f = q("#lxF"); f.classList.remove("p"); void f.offsetWidth; f.classList.add("p"); };
+  const flash = () => { const f = q("#ppF"); f.classList.remove("p"); void f.offsetWidth; f.classList.add("p"); };
+  const num = n => { const e = q("#ppN"); e.textContent = n; e.classList.remove("p"); void e.offsetWidth; if (n !== "") e.classList.add("p"); };
 
   /* ===== المحتوى ===== */
-  const cdHTML = () => '<div class="lx-cd" id="lxCd"><div><b data-u="d">0</b><small>يوم</small></div><div><b data-u="h">00</b><small>ساعة</small></div><div><b data-u="m">00</b><small>دقيقة</small></div><div><b data-u="s">00</b><small>ثانية</small></div></div>';
-  const gateHTML = () => '<div class="lx-inv"><div class="lx-k">دعوة خاصة</div><div class="lx-or">◆</div><h2 class="lx-t" style="font-size:clamp(38px,10vw,64px)">حفل التعارف</h2><div class="lx-s">شعبة C · المرحلة الأولى<br>الهندسة الميكانيكية · جامعة البصرة</div><div class="lx-or">◆</div><button class="lx-b big" id="lxGo" type="button">افتح الستار</button><small class="lx-tip">يُفضَّل رفع صوت الجهاز لتكتمل التجربة</small></div>';
-  const preHTML = () => `<div class="lx-a lx-k" style="--i:0">تمهيد الحفل</div><div class="lx-a lx-or" style="--i:0">◆</div>
-    <div class="lx-a" style="--i:1"><h2 class="lx-t" style="font-size:clamp(32px,8.5vw,58px)">أمسية استثنائية بانتظاركم</h2></div>
-    <div class="lx-a lx-card" style="--i:2"><p>تفصلنا ساعات قليلة عن حفل التعارف الكبير لشعبة C. ابقوا قريبين، فالأمسية تليق بكم.</p></div>
-    <div class="lx-a" style="--i:3"><div class="lx-k" style="margin-bottom:6px">يبدأ الحفل بعد</div>${cdHTML()}<button class="lx-b" id="lxTest" type="button">معاينة المقدمة</button><button class="lx-b o" id="lxX" type="button">ادخل الموقع</button></div>`;
-  const showHTML = () => `<div class="lx-a lx-k" style="--i:0">الهندسة الميكانيكية · المرحلة الأولى · جامعة البصرة</div><div class="lx-a lx-or" style="--i:1">◆</div>
-    <div class="lx-a" style="--i:2"><h2 class="lx-t">حفل التعارف</h2><div class="lx-s">شعبة C</div></div><div class="lx-a lx-or" style="--i:3">◆</div>
-    <div class="lx-a lx-card" style="--i:4"><p>يسرّنا أن نرحّب بكم في حفل التعارف لطلبة المرحلة الأولى، شعبة C. نلتقي اليوم زملاءً، ونمضي معاً أصدقاءً وإخوةً وعائلةً واحدة في مسيرة الهندسة. نسأل الله أن يكون هذا اليوم ذكرى جميلة تبقى معنا طوال العمر.</p></div>
-    <div class="lx-a lx-card" style="--i:5"><h3>كلمة شكر وتقدير</h3><p>نتقدّم بجزيل الشكر والامتنان لممثلنا المهندس <b>علي حمد ابراهيم</b> ومساعده المهندس <b>علي احمد زكي</b> على جهودهما الطيبة ووقوفهما معنا حتى تكتمل هذه الفرحة. بارك الله بكم وجزاكم كل خير.</p></div>
-    <div class="lx-a" style="--i:6"><button class="lx-b" id="lxX" type="button">ادخل الموقع</button><small class="lx-tip">المس أي مكان في الشاشة لتُضيء السماء بالألعاب النارية</small></div>`;
+  const cdHTML = () => `<div class="pp-cd" id="ppCd"><div><b data-u="d">0</b><small>يوم</small></div><div><b data-u="h">00</b><small>ساعة</small></div><div><b data-u="m">00</b><small>دقيقة</small></div><div><b data-u="s">00</b><small>ثانية</small></div></div>`;
+  const gateHTML = () => `<div class="pp-k">🎉 مفاجأة الشعبة 🎉</div><h2 class="pp-t">حفلة التعارف بدأت!</h2>
+    <button class="pp-b big" id="ppGo" type="button">🎆 اضغط لتبدأ الحفلة</button>
+    <small class="pp-tip">🔊 ارفع صوت جهازك حتى تسمع المفرقعات</small>`;
+  const preHTML = () => `<div class="pp-k">✨ مقدمات الحفلة ✨</div><h2 class="pp-t s">شي كبير جاي...</h2>
+    <div class="pp-card"><p>الحفلة اللي انتظرناها طويلاً صارت على الأبواب! باجر الأحد مفاجأة ما شفتوا مثلها، لا تفوتونها وخلّوا الموقع مفتوح.</p></div>
+    <div class="pp-k" style="margin-bottom:8px">باقي على الحفلة</div>${cdHTML()}
+    <button class="pp-b" id="ppTest" type="button">🎆 جرّب مقدمة الحفلة</button><button class="pp-b o" id="ppX" type="button">ادخل الموقع</button>`;
+  const showHTML = () => `<div class="pp-a pp-k" style="--i:0">🎉 حفلة التعارف الكبرى · شعبة C 🎉</div>
+    <h2 class="pp-a pp-t" style="--i:1">أهلاً بكم في الحفلة</h2>
+    <div class="pp-a pp-card" style="--i:2"><p>يا هلا ومرحبا بأبطال المرحلة الأولى، شعبة C! هذا اليوم اللي انتظرناه طويلاً صار حقيقة. نجتمع اليوم زملاء، ونطلع منه أصدقاء وأخوة وعائلة وحدة تمشي سوية بدرب الهندسة. أهلاً بكل واحد منكم، وخلّوا هذا اليوم ذكرى حلوة تبقى طول العمر.</p></div>
+    <div class="pp-a pp-card pp-th" style="--i:3"><div class="pp-ic">🏅</div><h3>كلمة شكر وتقدير</h3><p>نتقدم بجزيل الشكر والامتنان لممثلنا المهندس <b>علي حمد ابراهيم</b> ومساعده المهندس <b>علي احمد زكي</b> على جهودهما الطيبة ووقوفهما معنا حتى تكتمل هذه الفرحة. بارك الله بكم وجزاكم كل خير 💛</p></div>
+    <div class="pp-a" style="--i:4"><button class="pp-b" id="ppX" type="button">ادخل الموقع 🚀</button><small class="pp-tip">اضغط على أي مكان بالشاشة تطلع مفرقعات 🎇</small></div>`;
 
   const cdTick = () => {
-    const el = q("#lxCd"), pl = q("#lxPill bdi"); if (!el && !pl) return;
+    const el = q("#ppCd"), pl = q("#ppPill bdi"); if (!el && !pl) return;
     const s = Math.max(0, Math.floor((TB - new Date()) / 1000));
     const v = { d: Math.floor(s / 86400), h: z(Math.floor(s % 86400 / 3600)), m: z(Math.floor(s % 3600 / 60)), s: z(s % 60) };
     if (el) el.querySelectorAll("b").forEach(b => { b.textContent = v[b.dataset.u]; });
@@ -3194,77 +3080,61 @@
 
   /* ===== التشغيل ===== */
   async function begin() {
-    if (started) return;
     started = true; aud();
-    gate.classList.add("out"); sPad(); sSwoosh();
-    root.classList.add("open");
-    await sleep(1100);
-    if (!run) return;
-    flash(); sFan(); cannons(); salvo(6); sCheer();
-    namesOn = true; items.length = 0; spawnT = 0;
+    box.innerHTML = "";
+    for (const n of [3, 2, 1]) { num(n); sBeep(n === 1 ? 880 : 660); await sleep(750); }
+    num(""); flash(); cannons(); salvo(8); sCheer(); sFan();
     box.innerHTML = showHTML(); root.classList.add("show");
-    setTimeout(() => { gate.hidden = true; }, 700);
   }
   function open() {
-    pill(false); started = false; namesOn = false; items.length = 0;
-    root.classList.remove("show", "open"); gate.classList.remove("out"); gate.hidden = true;
-    if (ph !== 2 || calm) root.classList.add("open");
-    root.classList.add("v");
+    pill(false); started = false;
+    root.classList.remove("show"); root.classList.add("v");
     requestAnimationFrame(() => root.classList.add("on"));
     oldOv = document.documentElement.style.overflow; document.documentElement.style.overflow = "hidden";
     if (calm) {
-      G.hidden = N.hidden = true; q("#lxS").hidden = true;
+      q("#ppG").hidden = q("#ppC").hidden = q("#ppS").hidden = true;
       box.innerHTML = ph === 2 ? showHTML() : preHTML(); root.classList.add("show");
-      const t = q("#lxTest"); if (t) t.remove();
+      if (ph === 1) { const t = q("#ppTest"); t && t.remove(); }
       cdTick(); return;
     }
-    size(); initDust(); run = true; last = 0; auto = 1.2;
-    cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
-    if (ph === 2) { box.innerHTML = ""; gate.innerHTML = gateHTML(); gate.hidden = false; }
-    else { box.innerHTML = preHTML(); root.classList.add("show"); }
-    cdTick();
+    size(); run = true; last = 0; auto = 1;
+    gap = ph === 2 ? [.4, .9] : [1.6, 2.6];
+    requestAnimationFrame(loop);
+    box.innerHTML = ph === 2 ? gateHTML() : preHTML(); cdTick();
   }
   function close() {
-    if (!calm && run) { salvo(3); sFan(); }
+    if (!calm) { cannons(); salvo(4); sCheer(); }
     root.classList.remove("on");
-    setTimeout(() => {
-      run = false; cancelAnimationFrame(raf); namesOn = false;
-      rk.length = sp.length = cf.length = items.length = 0;
-      root.classList.remove("v", "show", "open");
-      document.documentElement.style.overflow = oldOv; pill(true);
-    }, 900);
+    setTimeout(() => { run = false; rk.length = sp.length = cf.length = 0; root.classList.remove("v", "show"); document.documentElement.style.overflow = oldOv; pill(true); }, 800);
   }
   root.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    if (b.id === "lxGo") begin();
-    else if (b.id === "lxX") close();
-    else if (b.id === "lxTest") { aud(); flash(); sFan(); salvo(5); }
-    else if (b.id === "lxS") { snd = !snd; b.textContent = snd ? "🔊" : "🔇"; }
+    if (b.id === "ppGo") begin();
+    else if (b.id === "ppX") close();
+    else if (b.id === "ppTest") { aud(); flash(); cannons(); salvo(6); sCheer(); sFan(); }
+    else if (b.id === "ppS") { snd = !snd; b.textContent = snd ? "🔊" : "🔇"; }
   });
   root.addEventListener("pointerdown", e => {
-    if (!run || !(started || ph === 1) || e.target.closest("button")) return;
-    aud(); fire(e.clientX, e.clientY);
+    if (!run || e.target.closest("button")) return;
+    aud(); fire(e.clientX, e.clientY); conf(e.clientX, e.clientY, -1.57, 18, 500, 1.2);
   });
   addEventListener("keydown", e => { if (e.key === "Escape" && root.classList.contains("on") && (ph === 1 || started || calm)) close(); });
 
   function pill(show) {
-    let p = q("#lxPill"); if (p) p.remove();
+    let p = q("#ppPill"); if (p) p.remove();
     if (!show || !ph) return;
-    p = document.createElement("button"); p.id = "lxPill"; p.type = "button";
-    p.innerHTML = ph === 2 ? "✦ أعد الاحتفال" : "⏳ الحفل بعد <bdi>--</bdi>";
-    p.onclick = () => open(); document.body.append(p); cdTick();
+    p = document.createElement("button"); p.id = "ppPill"; p.type = "button";
+    p.innerHTML = ph === 2 ? "🎆 أعد الاحتفال" : "⏳ الحفلة بعد <bdi>--</bdi>";
+    p.onclick = open; document.body.append(p); cdTick();
   }
 
-  /* عند منتصف الليل تتحول المقدمات إلى الحفل الكامل تلقائياً */
+  /* مراقبة الوقت: عند منتصف الليل تتحول المقدمات إلى الحفلة الكاملة تلقائياً */
   setInterval(() => {
     const np = phase();
     if (np !== ph) {
       const was = ph; ph = np;
       if (!np) { pill(false); return; }
-      if (np === 2 && was === 1) {
-        if (root.classList.contains("v")) { run = false; cancelAnimationFrame(raf); root.classList.remove("v", "on", "show", "open"); document.documentElement.style.overflow = oldOv; }
-        open(); return;
-      }
+      if (np === 2 && was === 1) { if (root.classList.contains("v")) { run = false; root.classList.remove("v", "on", "show"); document.documentElement.style.overflow = oldOv; } open(); return; }
     }
     cdTick();
   }, 1000);
@@ -3276,16 +3146,312 @@
       if (document.getElementById("intro") && ++tries < 50) return;
       clearInterval(wait);
       let seen = false;
-      try { seen = sessionStorage.getItem("lxPre") === "1"; } catch (e) {}
+      try { seen = sessionStorage.getItem("ppPre") === "1"; } catch (e) {}
       if (ph === 2) open();
-      else if (!seen) { try { sessionStorage.setItem("lxPre", "1"); } catch (e) {} open(); }
+      else if (!seen) { try { sessionStorage.setItem("ppPre", "1"); } catch (e) {} open(); }
       else pill(true);
     }, 300);
   }
 })();
 </script>
-<!-- ===== نهاية احتفال الحفل الفخم ===== -->
+<!-- ===== نهاية احتفال الحفلة ===== -->
+<!-- ===== أسماء الطلبة نجوم طايرة والطالبات فراشات: الصقه بعد سكربت الحفلة وقبل </body> ===== -->
+<style>
+#ppNames{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+</style>
+<script>
+(() => {
+  const root = document.getElementById("pp");
+  if (!root || typeof STUDENTS === "undefined") return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
+  /* ===== تسلسلات الطالبات (عدّلها إذا تغيّرت القائمة) ===== */
+  const FEMALE = new Set([32, 33, 34, 35, 39, 47, 84, 85, 113, 119, 133]);
+  /* ======================================================= */
+
+  const cv = document.createElement("canvas");
+  cv.id = "ppNames";
+  cv.setAttribute("aria-hidden", "true");
+  root.insertBefore(cv, document.getElementById("ppUI"));
+  const g = cv.getContext("2d");
+
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const pick = a => a[Math.random() * a.length | 0];
+  const shuffle = a => {
+    a = [...a];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.random() * (i + 1) | 0;
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  };
+  const short = n => String(n).trim().replace(/\s+/g, " ").split(" ").slice(0, 3).join(" ");
+
+  const boys = STUDENTS.filter(s => !FEMALE.has(s.seq));
+  const girls = STUDENTS.filter(s => FEMALE.has(s.seq));
+  const bags = { star: [], fly: [] };
+  const next = kind => {
+    if (!bags[kind].length) bags[kind] = shuffle(kind === "star" ? boys : girls);
+    return bags[kind].pop();
+  };
+
+  const STAR_COLS = ["#fff3b0", "#ffd166", "#ffb27d", "#ffffff", "#9fe3ff"];
+  const FLY_COLS = ["#ff7eb6", "#c58cff", "#ffb347", "#5ec8ff", "#ff8a8a"];
+
+  let W = 0, H = 0, items = [], raf = 0, running = false, last = 0, spawnT = 0;
+
+  function size() {
+    const d = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * d; cv.height = H * d;
+    g.setTransform(d, 0, 0, d, 0, 0);
+  }
+
+  function make(kind) {
+    const s = next(kind);
+    if (!s) return null;
+    const small = W < 700;
+    const it = {
+      kind, name: short(s.name),
+      x: rnd(40, W - 40), y: rnd(60, H - 60),
+      a: rnd(0, Math.PI * 2), t: 0, life: rnd(9, 14), ph: rnd(0, 6.3),
+      w: 0, wt: 0, f: rnd(0, 6.3), rot: rnd(0, 6.3),
+      col: kind === "star" ? pick(STAR_COLS) : pick(FLY_COLS)
+    };
+    if (kind === "star") {
+      it.sp = rnd(14, 34); it.r = small ? rnd(6, 9) : rnd(8, 12); it.spin = rnd(-1, 1);
+    } else {
+      it.sp = rnd(34, 60); it.r = small ? rnd(9, 12) : rnd(11, 15);
+    }
+    return it;
+  }
+
+  function label(it, al) {
+    g.save();
+    g.globalAlpha = al;
+    g.font = `700 ${W < 700 ? 13 : 15}px Tajawal, Tahoma, sans-serif`;
+    g.textAlign = "center";
+    g.direction = "rtl";
+    g.shadowColor = it.kind === "star" ? "#ff8a3d" : "#c58cff";
+    g.shadowBlur = 8;
+    g.fillStyle = "#ffffff";
+    g.fillText(it.name, it.x, it.y + it.r + 18);
+    g.restore();
+  }
+
+  function drawStar(it, al) {
+    g.save();
+    g.translate(it.x, it.y);
+    g.rotate(it.rot);
+    g.globalAlpha = al;
+    const r = it.r * (1 + 0.15 * Math.sin(it.t * 4 + it.ph));
+    g.beginPath();
+    for (let i = 0; i < 10; i++) {
+      const ang = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r;
+      g.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr);
+    }
+    g.closePath();
+    g.fillStyle = it.col;
+    g.shadowColor = "#ffd166";
+    g.shadowBlur = 14;
+    g.fill();
+    g.restore();
+    label(it, al);
+  }
+
+  function drawFly(it, al) {
+    const s = it.r, wing = Math.abs(Math.cos(it.f)) * 0.85 + 0.15;
+    g.save();
+    g.translate(it.x, it.y);
+    g.rotate(it.a + Math.PI / 2);
+    g.globalAlpha = al;
+    g.shadowColor = it.col;
+    g.shadowBlur = 10;
+    for (const side of [-1, 1]) {
+      g.save();
+      g.scale(side * wing, 1);
+      g.fillStyle = it.col;
+      g.beginPath(); g.ellipse(s * 0.7, -s * 0.35, s * 0.7, s * 0.5, -0.5, 0, Math.PI * 2); g.fill();
+      g.globalAlpha = al * 0.8;
+      g.beginPath(); g.ellipse(s * 0.5, s * 0.5, s * 0.45, s * 0.35, 0.4, 0, Math.PI * 2); g.fill();
+      g.restore();
+    }
+    g.globalAlpha = al;
+    g.shadowBlur = 0;
+    g.strokeStyle = "#f5eaff";
+    g.lineWidth = 2;
+    g.lineCap = "round";
+    g.beginPath(); g.moveTo(0, -s * 0.7); g.lineTo(0, s * 0.7); g.stroke();
+    g.lineWidth = 1;
+    g.beginPath();
+    g.moveTo(0, -s * 0.7); g.lineTo(-s * 0.3, -s * 1.05);
+    g.moveTo(0, -s * 0.7); g.lineTo(s * 0.3, -s * 1.05);
+    g.stroke();
+    g.restore();
+    label(it, al);
+  }
+
+  function update(it, dt) {
+    it.t += dt;
+    if (it.kind === "star") {
+      it.a += Math.sin(it.t * 0.7 + it.ph) * 0.5 * dt;
+      it.rot += it.spin * dt;
+    } else {
+      it.wt -= dt;
+      if (it.wt <= 0) { it.w = rnd(-2.6, 2.6); it.wt = rnd(0.6, 1.6); }
+      it.a += it.w * dt;
+      it.f += 14 * dt;
+    }
+    const v = it.kind === "star" ? it.sp : it.sp * (0.75 + 0.25 * Math.sin(it.t * 3 + it.ph));
+    it.x += Math.cos(it.a) * v * dt;
+    it.y += Math.sin(it.a) * v * dt;
+    const m = 30;
+    if (it.x < m || it.x > W - m || it.y < m || it.y > H - m) {
+      it.x = Math.max(m, Math.min(W - m, it.x));
+      it.y = Math.max(m, Math.min(H - m, it.y));
+      it.a = Math.atan2(H / 2 - it.y, W / 2 - it.x) + rnd(-0.7, 0.7);
+    }
+  }
+
+  function frame(now) {
+    if (!running) return;
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(0.05, (now - last) / 1000 || 0);
+    last = now;
+    g.clearRect(0, 0, W, H);
+
+    const small = W < 700;
+    const maxStar = Math.min(small ? 9 : 16, boys.length);
+    const maxFly = Math.min(small ? 3 : 5, girls.length);
+    spawnT -= dt;
+    if (spawnT <= 0) {
+      spawnT = 0.4;
+      const ns = items.filter(i => i.kind === "star").length;
+      const nf = items.length - ns;
+      const kind = nf < maxFly && (ns >= maxStar || Math.random() < 0.3) ? "fly" : (ns < maxStar ? "star" : null);
+      if (kind) { const it = make(kind); if (it) items.push(it); }
+    }
+
+    for (let i = items.length - 1; i >= 0; i--) {
+      const it = items[i];
+      if (it.t >= it.life) { items.splice(i, 1); continue; }
+      update(it, dt);
+      const al = Math.max(0, Math.min(1, it.t / 1.2, (it.life - it.t) / 1.5));
+      if (it.kind === "star") drawStar(it, al); else drawFly(it, al);
+    }
+  }
+
+  function start() {
+    if (running) return;
+    size();
+    running = true; last = 0; spawnT = 0; items = [];
+    raf = requestAnimationFrame(frame);
+  }
+  function stop() {
+    if (!running) return;
+    running = false;
+    cancelAnimationFrame(raf);
+    items = [];
+    g.clearRect(0, 0, W, H);
+  }
+  function sync() {
+    const c = root.classList;
+    if (c.contains("v") && c.contains("show")) start(); else stop();
+  }
+
+  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("resize", () => { if (running) size(); });
+  document.addEventListener("visibilitychange", () => {
+    if (!running) return;
+    if (document.hidden) cancelAnimationFrame(raf);
+    else { last = 0; raf = requestAnimationFrame(frame); }
+  });
+  sync();
+})();
+</script>
+<!-- ===== نهاية أسماء النجوم والفراشات ===== -->
+<!-- ===== وين واصلين بالمواد: الصقه قبل </body> مباشرة (يفضّل بعد سكربت "إبداعات الطلبة") ===== -->
+<style>
+#prog .pg{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+#prog .pc{padding:18px 20px 16px;border-inline-start:6px solid var(--cu);display:flex;flex-direction:column;gap:8px}
+#prog .pc.today{border-inline-start-color:var(--ok)}
+#prog .pt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#prog .pt h3{font-size:20px;flex:1}
+#prog .pb{font-size:13px;font-weight:700;color:#fff;background:var(--ok);border-radius:99px;padding:0 10px}
+#prog .pd{color:var(--mute);font-size:14.5px;margin:-4px 0 0}
+#prog .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+#prog .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(270deg,var(--cu),#ffd166);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+#prog .pn{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;color:var(--mute)}
+#prog .pn b{font:800 18px var(--fh);color:var(--cu);direction:ltr}
+#prog .row2{font-size:15.5px;line-height:1.7}
+#prog .row2 small{display:block;color:var(--cu);font-weight:700;font-size:13.5px}
+#prog .none{color:var(--mute);font-size:15px;margin:0}
+#prog .ups{color:var(--mute);font-size:13.5px;border-top:1px dashed var(--line);padding-top:6px;margin-top:auto}
+#prog .sum{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;margin-bottom:16px}
+#prog .sum .bar{flex:1 1 220px;height:14px}
+#prog .sum b{font:800 30px var(--fh);color:var(--cu);direction:ltr}
+@media (prefers-reduced-motion:reduce){#prog .bar i{transition:none}}
+</style>
+<script>
+(() => {
+  /* ===== عدّل التقدّم من هنا فقط =====
+     page  = رقم الصفحة اللي واصلين لها (اختياري)
+     pages = عدد صفحات الملزمة كلها (اختياري، إذا انكتب يطلع الشريط من الصفحة)
+     now   = الموضوع اللي واصلين عليه (نص حر)
+     next  = الجاي (اختياري)
+     done / total = بديل للشريط: محاضرات منتهية من المجموع (اختياري)
+     upd   = تاريخ آخر تحديث YYYY-MM-DD                                   */
+  const PROGRESS = [
+    { s: "رياضيات",                 page: 0, pages: 0, now: "الدوال: إيجاد الـ Domain و الـ Range", next: "", upd: "2026-12-19" },
+    { s: "ميكانيك سكوني",           page: 0, pages: 0, now: "", next: "", upd: "" },
+    { s: "الرسم الهندسي",           page: 0, pages: 0, now: "", next: "", upd: "" },
+    { s: "حاسوب I",                 page: 0, pages: 0, now: "", next: "", upd: "" },
+    { s: "علوم تطبيقية – كيمياء",   page: 0, pages: 0, now: "", next: "", upd: "" },
+    { s: "علوم تطبيقية – فيزياء",   page: 0, pages: 0, now: "Lecture 1 و Lecture 2 (مادة الكوز)", next: "", upd: "2026-12-19" },
+    { s: "اللغة العربية",           page: 0, pages: 0, now: "", next: "", upd: "" },
+    { s: "ديمقراطية وحقوق الإنسان", page: 71, pages: 0, now: "تحضير المطلب الثالث (غير داخل)", next: "", upd: "2026-12-19" },
+    { s: "مختبر برمجة حاسبات",      page: 0, pages: 0, now: "", next: "", upd: "" }
+  ];
+  /* ================================== */
+
+  const pct = p => p.pages > 0 && p.page > 0 ? Math.min(100, Math.round(p.page / p.pages * 100)) : (p.total > 0 ? Math.min(100, Math.round((p.done || 0) / p.total * 100)) : null);
+  const todayNames = new Set(SCHEDULE.filter(r => r[0] === DAYS[new Date().getDay()]).map(r => r[2]));
+  const known = PROGRESS.filter(p => pct(p) !== null);
+  const avg = known.length ? Math.round(known.reduce((a, p) => a + pct(p), 0) / known.length) : null;
+
+  const card = p => {
+    const v = pct(p), t = SCHEDULE.find(r => r[2] === p.s), isToday = todayNames.has(p.s);
+    return `<article class="plate pc${isToday ? " today" : ""}">
+      <div class="pt"><h3>${esc(p.s)}</h3>${isToday ? '<span class="pb">محاضرة اليوم</span>' : ""}</div>
+      ${t && t[3] !== "—" ? `<p class="pd">${esc(t[3])}</p>` : ""}
+      ${v !== null
+        ? `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><i data-w="${v}"></i></div>
+           <div class="pn"><span>${p.pages > 0 && p.page > 0 ? `صفحة ${p.page} من ${p.pages}` : `${p.done || 0} من ${p.total} محاضرة`}</span><b>${v}%</b></div>`
+        : ""}
+      ${(p.page || p.now) ? `<div class="row2"><small>واصلين عليه هسه</small>${p.page ? "لصفحة <bdi>" + esc(p.page) + "</bdi>" : ""}${p.page && p.now ? " – " : ""}${esc(p.now || "")}</div>` : '<p class="none">ما انضاف تقدّم لهذي المادة لسه.</p>'}
+      ${p.next ? `<div class="row2"><small>الجاي</small>${esc(p.next)}</div>` : ""}
+      ${p.upd ? `<div class="ups">آخر تحديث: ${esc(fmtDate(new Date(p.upd + "T12:00")))}</div>` : ""}
+    </article>`;
+  };
+
+  $("#schedule").insertAdjacentHTML("afterend",
+    `<section class="s" id="prog"><div class="wrap">
+      <div class="sh"><b>●</b><h2>وين واصلين بالمواد</h2><span>${PROGRESS.length} مادة</span></div>
+      ${avg !== null ? `<div class="plate sum"><span>متوسط الإنجاز</span><div class="bar"><i data-w="${avg}"></i></div><b>${avg}%</b></div>` : ""}
+      <div class="pg">${PROGRESS.map(card).join("")}</div>
+    </div></section>`);
+  document.querySelector("nav a[href='#schedule']").insertAdjacentHTML("afterend", '<a href="#prog">وين واصلين</a>');
+
+  /* تعبئة الأشرطة عند الظهور */
+  const fill = el => el.querySelectorAll("i[data-w]").forEach(i => { i.style.width = i.dataset.w + "%"; });
+  const sec = $("#prog");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { fill(sec); io.disconnect(); } }, { threshold: .15 });
+    io.observe(sec);
+  } else fill(sec);
+})();
+</script>
+<!-- ===== نهاية وين واصلين بالمواد ===== -->
 
 </body>
 </html>
