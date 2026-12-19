@@ -2398,7 +2398,6 @@
   /* ===== أقسام جديدة ===== */
   const sec = (id, title, body) => $("#resources").insertAdjacentHTML("beforebegin",
     `<section class="s x" id="${id}"><div class="wrap"><div class="sh"><h2>${title}</h2></div>${body}</div></section>`);
-  const inp = (id, label, v) => `<div><label class="l" for="${id}">${label}</label><input id="${id}" type="number" min="0" value="${v}" style="width:100%"></div>`;
 
   sec("nowS", "هسه", '<div id="now"></div>');
   $("#quote").before($("#nowS"));
@@ -2893,20 +2892,20 @@
 #pp canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #ppG{z-index:1}#ppC{z-index:3}
 #ppUI{position:absolute;inset:0;z-index:2;overflow-y:auto;display:flex;padding:calc(56px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px))}
-#ppBox{margin:auto;width:100%;max-width:660px;text-align:center}
+#ppBox{margin:auto;width:100%;max-width:740px;text-align:center}
 .pp-k{display:inline-block;border:1px solid #ff8a3d;color:#ffd166;border-radius:99px;padding:3px 18px;font-size:15px;background:rgba(255,138,61,.12)}
 .pp-t{font:800 clamp(40px,11vw,84px)/1.2 Changa,Tajawal,sans-serif;margin:14px 0 18px;background:linear-gradient(90deg,#ff8a3d,#fff3b0,#ff5a8a,#ffd166,#ff8a3d);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:ppSh 4s linear infinite;filter:drop-shadow(0 0 22px rgba(255,138,61,.45))}
 .pp-t.s{font-size:clamp(32px,8.5vw,60px)}
 @keyframes ppSh{to{background-position:-250% 0}}
-.pp-card{background:rgba(10,12,28,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,138,61,.5);border-radius:18px;padding:20px 22px;margin:0 0 16px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+.pp-card{background:rgba(10,12,28,.66);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,138,61,.5);border-radius:18px;padding:20px 22px;margin:0 0 16px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .pp-card p{margin:0;font-size:clamp(17px,4.4vw,20px);line-height:1.95;color:#eef1f4}
 .pp-th{border-color:#ffd166;box-shadow:0 0 34px rgba(255,209,102,.25)}
 .pp-th h3{font:800 24px Changa,Tajawal,sans-serif;color:#ffd166;margin:2px 0 8px}
 .pp-th b{color:#ffb27d}
 .pp-ic{font-size:38px}
-.pp-b{font:800 19px Tajawal,sans-serif;cursor:pointer;color:#141a21;background:linear-gradient(135deg,#ffd166,#ff8a3d);border:0;border-radius:99px;padding:12px 32px;margin:4px;box-shadow:0 0 28px rgba(255,138,61,.6);transition:transform .2s}
-.pp-b:hover{transform:scale(1.07)}
-.pp-b.o{background:none;color:#fff;border:2px solid #ff8a3d;box-shadow:none;font-size:16px}
+.pp-b{font:800 18px Tajawal,sans-serif;cursor:pointer;color:#141a21;background:linear-gradient(135deg,#ffd166,#ff8a3d);border:0;border-radius:99px;padding:11px 28px;margin:4px;box-shadow:0 0 28px rgba(255,138,61,.6);transition:transform .2s}
+.pp-b:hover{transform:scale(1.06)}
+.pp-b.o{background:none;color:#fff;border:2px solid #ff8a3d;box-shadow:none;font-size:15.5px}
 .pp-b.big{font-size:23px;padding:16px 38px;animation:ppBt 1.4s ease-in-out infinite}
 @keyframes ppBt{50%{transform:scale(1.08);box-shadow:0 0 56px #ff8a3d}}
 .pp-tip{display:block;margin-top:14px;color:#9fb0c0;font-size:14.5px}
@@ -2915,7 +2914,7 @@
 .pp-cd b{display:block;font:800 clamp(30px,9vw,44px)/1.1 Changa,sans-serif}
 .pp-cd small{color:#9fb0c0;font-size:13px}
 .pp-a{opacity:0;transform:translateY(34px) scale(.95)}
-#pp.show .pp-a{animation:ppIn .85s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i)*.3s)}
+#pp.show .pp-a{animation:ppIn .85s cubic-bezier(.2,.9,.2,1) forwards;animation-delay:calc(var(--i)*.25s)}
 @keyframes ppIn{to{opacity:1;transform:none}}
 #ppN{position:absolute;inset:0;z-index:4;display:grid;place-items:center;font:800 min(48vw,300px)/1 Changa,sans-serif;color:#ffd166;text-shadow:0 0 60px #ff8a3d;pointer-events:none}
 #ppN.p{animation:ppNm .75s ease-out}
@@ -2929,31 +2928,39 @@
 @keyframes ppPl{50%{box-shadow:0 0 34px rgba(255,138,61,.95);transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.pp-t,.pp-b.big,#ppPill{animation:none}.pp-a{opacity:1;transform:none}#pp.show .pp-a{animation:none}}
 
-/* ===== لوحة أبطال الشعبة: جدار متوهج + عرض سينمائي للأسماء ===== */
-.pp-names{padding:22px 18px 18px;overflow:hidden;position:relative}
+/* ===== لوحة أبطال الشعبة + بطاقة المهندس/المهندسة ===== */
+.pp-names{padding:22px 18px 20px;overflow:hidden;position:relative}
 .pp-names h3{font:800 24px Changa,Tajawal,sans-serif;color:#ffd166;margin:2px 0 2px}
-.pp-names>small{display:block;color:#9fb0c0;font-size:14px;margin-bottom:6px}
-.ppf{position:relative;min-height:168px;display:grid;place-content:center;gap:2px;padding:14px 8px 10px;margin:6px 0 14px;border-radius:14px;background:radial-gradient(ellipse at 50% 0,rgba(255,138,61,.28),transparent 70%),rgba(255,255,255,.04);border:1px solid rgba(255,138,61,.35)}
+.pp-names>small{display:block;color:#9fb0c0;font-size:14px;margin-bottom:10px}
+.pp-stage{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:center;margin:8px 0 14px}
+@media (max-width:700px){.pp-stage{grid-template-columns:1fr}}
+.pp-card-wrap{display:flex;flex-direction:column;align-items:center;gap:10px}
+#ppEngCanvas{width:100%;max-width:390px;aspect-ratio:4/3;border-radius:16px;border:1px solid rgba(255,209,102,.45);box-shadow:0 14px 36px rgba(0,0,0,.45);background:#0c1118;display:block}
+.pp-card-acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pp-mini-btn{font:700 13.5px Tajawal,sans-serif;cursor:pointer;padding:6px 14px;border-radius:99px;border:1px solid rgba(255,138,61,.65);background:rgba(255,138,61,.16);color:#fff;transition:all .2s}
+.pp-mini-btn:hover{background:#ff8a3d;color:#141a21}
+.ppf{position:relative;min-height:190px;display:grid;place-content:center;gap:6px;padding:18px 14px;border-radius:14px;background:radial-gradient(ellipse at 50% 0,rgba(255,138,61,.28),transparent 70%),rgba(255,255,255,.04);border:1px solid rgba(255,138,61,.35);text-align:center}
 .ppf::before,.ppf::after{content:"";position:absolute;top:14px;bottom:14px;width:2px;background:linear-gradient(transparent,#ff8a3d,transparent);opacity:.5}
 .ppf::before{right:14px}.ppf::after{left:14px}
-.ppf-k{font:700 13px Tajawal,sans-serif;letter-spacing:.5px;color:#ffb27d}
-.ppf-n{font:800 clamp(54px,15vw,84px)/1 Changa,sans-serif;direction:ltr;background:linear-gradient(180deg,#fff3b0,#ff8a3d);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(255,138,61,.55))}
-.ppf-name{font:800 clamp(22px,6vw,32px)/1.4 Changa,Tajawal,sans-serif;color:#fff;text-shadow:0 0 22px rgba(255,138,61,.5);padding:0 18px;min-height:2.8em;display:grid;place-items:center}
-.ppf.sw .ppf-n,.ppf.sw .ppf-name{animation:ppSw .55s cubic-bezier(.2,.9,.2,1)}
-@keyframes ppSw{from{opacity:0;transform:translateY(18px) scale(.94);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+.ppf-k{font:700 13px Tajawal,sans-serif;letter-spacing:.4px;color:#ffb27d}
+.ppf-name{font:800 clamp(22px,4.5vw,32px)/1.4 Changa,Tajawal,sans-serif;color:#fff;text-shadow:0 0 22px rgba(255,138,61,.5);padding:0 18px;min-height:2.4em;display:grid;place-items:center}
+.ppf-role{font:700 13.5px Tajawal,sans-serif;color:#ffd166;opacity:.92}
+.ppf.sw .ppf-name,.ppf.sw .ppf-role{animation:ppSw .5s cubic-bezier(.2,.9,.2,1)}
+@keyframes ppSw{from{opacity:0;transform:translateY(14px) scale(.96);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
 .ppw{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;direction:ltr}
-.ppc{aspect-ratio:1;display:grid;place-items:center;font:700 12px Changa,sans-serif;color:#7d8da0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;cursor:pointer;padding:0;transition:all .35s ease}
+.ppc{aspect-ratio:1;display:grid;place-items:center;font:700 12px Changa,sans-serif;color:#7d8da0;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:8px;cursor:pointer;padding:0;transition:all .3s ease}
 .ppc:hover{color:#fff;border-color:#ff8a3d}
 .ppc.past{color:#ffb27d;background:rgba(255,138,61,.14);border-color:rgba(255,138,61,.3)}
 .ppc.n2{color:#ffd9b8;background:rgba(255,138,61,.28);border-color:rgba(255,138,61,.5)}
 .ppc.n1{color:#fff;background:rgba(255,138,61,.5);border-color:#ffb27d;box-shadow:0 0 12px rgba(255,138,61,.5)}
-.ppc.on{color:#141a21;background:linear-gradient(135deg,#fff3b0,#ff8a3d);border-color:#fff;transform:scale(1.28);z-index:2;box-shadow:0 0 22px #ff8a3d,0 0 44px rgba(255,138,61,.6)}
-.ppctl{display:flex;gap:8px;margin-top:14px;align-items:center}
-.ppctl input{flex:1;min-width:0;font:600 15px Tajawal,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,138,61,.45);border-radius:99px;padding:8px 16px}
+.ppc.on{color:#141a21;background:linear-gradient(135deg,#fff3b0,#ff8a3d);border-color:#fff;transform:scale(1.22);z-index:2;box-shadow:0 0 22px #ff8a3d,0 0 44px rgba(255,138,61,.6)}
+.ppctl{display:flex;gap:8px;margin-top:14px;align-items:center;flex-wrap:wrap}
+.ppctl input{flex:1;min-width:180px;font:600 15px Tajawal,sans-serif;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,138,61,.45);border-radius:99px;padding:8px 16px}
 .ppctl input::placeholder{color:#9fb0c0}
-.ppctl button{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid #ff8a3d;background:rgba(255,138,61,.15);color:#fff;font-size:17px;cursor:pointer}
+.ppctl button{flex:none;height:40px;padding:0 14px;border-radius:99px;border:1px solid #ff8a3d;background:rgba(255,138,61,.15);color:#fff;font:700 15px Tajawal,sans-serif;cursor:pointer}
 .ppctl button:hover{background:#ff8a3d;color:#141a21}
-@media (prefers-reduced-motion:reduce){.ppf.sw .ppf-n,.ppf.sw .ppf-name{animation:none}.ppc{transition:none}}
+.pp-foot-note{margin-top:12px;padding-top:10px;border-top:1px dashed rgba(255,209,102,.3);font-size:13.5px;color:#c3ccd5}
+@media (prefers-reduced-motion:reduce){.ppf.sw .ppf-name,.ppf.sw .ppf-role{animation:none}.ppc{transition:none}}
 </style>
 <script>
 (() => {
@@ -2967,7 +2974,29 @@
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const z = x => String(x).padStart(2, "0");
 
-  /* ===== الأصوات (تتولّد بالمتصفح، بدون ملفات) ===== */
+  /* ===== تحديد الجنس من الاسم لتخصيص بطاقة المهندس ===== */
+  const FEMALE_FIRST = new Set([
+    "اديان","رقية","روان","زهراء","الزهراء","زينب","شيماء","غدير","فاطمة","منار","نورالزهراء","مريم","هدى","سارة","اية","نور","بتول","طيبة","مروة","علا"
+  ]);
+  function detectGender(fullName) {
+    const first = normName(fullName).split(" ")[0] || "";
+    if (FEMALE_FIRST.has(first)) return "female";
+    if (/^(ام |بنت )/.test(first)) return "female";
+    return "male";
+  }
+
+  /* ===== خلط الأسماء مع إخفاء أرقام التسلسل ===== */
+  function shuffleNames(list) {
+    const arr = list.map(s => ({ name: s.name, seq: s.seq, gender: detectGender(s.name) }));
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.random() * (i + 1) | 0;
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+  let DECK = shuffleNames(STUDENTS);
+
+  /* ===== الأصوات ===== */
   let ac, out, nbuf, snd = true;
   const aud = () => {
     if (ac) { ac.resume && ac.resume(); return; }
@@ -3082,6 +3111,155 @@
   const flash = () => { const f = q("#ppF"); f.classList.remove("p"); void f.offsetWidth; f.classList.add("p"); };
   const num = n => { const e = q("#ppN"); e.textContent = n; e.classList.remove("p"); void e.offsetWidth; if (n !== "") e.classList.add("p"); };
 
+  /* ===== رسم بطاقة المهندس/المهندسة على Canvas ===== */
+  function drawEngineerCard(canvas, student) {
+    if (!canvas || !student) return;
+    const ctx = canvas.getContext("2d");
+    const w = 640, h = 480;
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    const isFemale = student.gender === "female";
+
+    // 1. خلفية التوهج والجريد والأشعة
+    const bg = ctx.createLinearGradient(0, 0, w, h);
+    bg.addColorStop(0, "#101722");
+    bg.addColorStop(1, "#1e2736");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, w, h);
+
+    const glow = ctx.createRadialGradient(470, 220, 20, 470, 220, 260);
+    glow.addColorStop(0, isFemale ? "rgba(255,155,195,.32)" : "rgba(255,138,61,.32)");
+    glow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(0, 0, w, h);
+
+    ctx.save();
+    ctx.translate(470, 230);
+    for (let i = 0; i < 16; i++) {
+      ctx.rotate(Math.PI / 8);
+      ctx.fillStyle = i % 2 === 0 ? "rgba(255,209,102,.05)" : "rgba(255,138,61,.03)";
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-40, -360); ctx.lineTo(40, -360); ctx.closePath(); ctx.fill();
+    }
+    ctx.restore();
+
+    ctx.strokeStyle = "rgba(255,255,255,.045)";
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
+    // إطار البطاقة
+    ctx.strokeStyle = "#ff8a3d";
+    ctx.lineWidth = 3;
+    ctx.strokeRect(14, 14, w - 28, h - 28);
+
+    // 2. رسم المهندس/المهندسة على الجانب الأيمن (في RTL اليمين هو x ~ 470)
+    const cx = 470, cy = 245;
+
+    // الجذع والسترة
+    ctx.fillStyle = isFemale ? "#2b394d" : "#222f40";
+    ctx.beginPath();
+    ctx.roundRect(cx - 72, cy + 20, 144, 165, 24);
+    ctx.fill();
+
+    // السترة العاكسة
+    ctx.fillStyle = "#ff8a3d";
+    ctx.fillRect(cx - 56, cy + 32, 112, 145);
+    ctx.fillStyle = "#ffe58f";
+    ctx.fillRect(cx - 56, cy + 128, 112, 14);
+    ctx.fillRect(cx - 56, cy + 154, 112, 10);
+
+    // الأكمام والأذرع والأدوات
+    ctx.fillStyle = "#1b2432";
+    ctx.beginPath(); ctx.roundRect(cx - 112, cy + 36, 46, 110, 18); ctx.fill();
+    ctx.beginPath(); ctx.roundRect(cx + 66, cy + 36, 46, 110, 18); ctx.fill();
+
+    // لفة المخطط الهندسي
+    ctx.save();
+    ctx.translate(cx - 108, cy + 130);
+    ctx.rotate(-0.35);
+    ctx.fillStyle = "#dce8f5";
+    ctx.fillRect(-14, -46, 28, 92);
+    ctx.strokeStyle = "#3a6ea5";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(-10, -40, 20, 80);
+    ctx.restore();
+
+    // مفتاح الربط (Wrench) وتظليل
+    ctx.save();
+    ctx.translate(cx + 106, cy + 128);
+    ctx.rotate(0.45);
+    ctx.fillStyle = "#cfd8e3";
+    ctx.fillRect(-7, -42, 14, 84);
+    ctx.beginPath(); ctx.arc(0, -44, 16, 0.4, Math.PI * 2 - 0.4); ctx.fill();
+    ctx.fillStyle = "#141a21";
+    ctx.beginPath(); ctx.arc(0, -46, 6, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+
+    // اليدان
+    ctx.fillStyle = "#f1c29b";
+    ctx.beginPath(); ctx.arc(cx - 94, cy + 148, 15, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cx + 94, cy + 148, 15, 0, Math.PI * 2); ctx.fill();
+
+    // وشاح الحجاب للمهندسة فوق السترة
+    if (isFemale) {
+      ctx.fillStyle = "#5b3a70";
+      ctx.beginPath();
+      ctx.moveTo(cx - 64, cy + 8);
+      ctx.quadraticCurveTo(cx, cy + 86, cx + 64, cy + 8);
+      ctx.lineTo(cx + 80, cy + 152);
+      ctx.lineTo(cx - 80, cy + 152);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // الوجه والأذنان
+    ctx.fillStyle = "#f1c29b";
+    ctx.beginPath(); ctx.arc(cx - 48, cy - 28, 11, 0, Math.PI * 2); ctx.arc(cx + 48, cy - 28, 11, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx, cy - 32, 48, 56, 0, 0, Math.PI * 2); ctx.fill();
+
+    // العيون والملامح
+    ctx.fillStyle = "#1a2027";
+    ctx.beginPath(); ctx.arc(cx - 17, cy - 36, 5.5, 0, Math.PI * 2); ctx.arc(cx + 17, cy - 36, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#1a2027"; ctx.lineWidth = 3; ctx.lineCap = "round";
+    ctx.beginPath(); ctx.moveTo(cx - 28, cy - 49); ctx.lineTo(cx - 8, cy - 52); ctx.moveTo(cx + 8, cy - 52); ctx.lineTo(cx + 28, cy - 49); ctx.stroke();
+
+    // الأنف والفم والشفاه
+    ctx.strokeStyle = "#b87d56"; ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.moveTo(cx, cy - 36); ctx.lineTo(cx - 4, cy - 20); ctx.lineTo(cx + 4, cy - 20); ctx.stroke();
+    ctx.strokeStyle = isFemale ? "#c94c6d" : "#6d3b2b";
+    ctx.lineWidth = isFemale ? 4 : 3;
+    ctx.beginPath(); ctx.arc(cx, cy - 10, 14, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+
+    // الخوذة (القبة والحافة)
+    ctx.fillStyle = isFemale ? "#ffb703" : "#ffd166";
+    ctx.beginPath(); ctx.arc(cx, cy - 54, 54, Math.PI, 0); ctx.fill();
+    ctx.fillStyle = "#ff8a3d";
+    ctx.fillRect(cx - 66, cy - 58, 132, 13);
+
+    // 3. عناصر البطاقة على الجانب الأيسر (الاسم، عبارة الختام، التذييل)
+    ctx.textAlign = "right";
+    ctx.direction = "rtl";
+    ctx.fillStyle = "#ffd166";
+    ctx.font = "800 22px Changa, Tajawal, sans-serif";
+    ctx.fillText(isFemale ? "مهندسة المستقبل · شعبة C" : "مهندس المستقبل · شعبة C", 336, 92);
+
+    ctx.fillStyle = "#ffffff";
+    ctx.font = "800 34px Changa, Tajawal, sans-serif";
+    const nameStr = student.name.length > 24 ? student.name.slice(0, 24) + "…" : student.name;
+    ctx.fillText(nameStr, 336, 165);
+
+    ctx.fillStyle = "#dce6f2";
+    ctx.font = "600 21px Tajawal, sans-serif";
+    ctx.fillText(isFemale ? "إبداعك يزيّن الهندسة ✨" : "بهمتك نصنع الحركة ⚙", 336, 232);
+
+    ctx.strokeStyle = "rgba(255,209,102,.35)";
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(40, 398); ctx.lineTo(340, 398); ctx.stroke();
+
+    ctx.fillStyle = "#9fb0c0";
+    ctx.font = "600 16px Tajawal, sans-serif";
+    ctx.fillText("جامعة البصرة · كلية الهندسة · قسم الميكانيك", 336, 432);
+  }
+
   /* ===== المحتوى ===== */
   const cdHTML = () => `<div class="pp-cd" id="ppCd"><div><b data-u="d">0</b><small>يوم</small></div><div><b data-u="h">00</b><small>ساعة</small></div><div><b data-u="m">00</b><small>دقيقة</small></div><div><b data-u="s">00</b><small>ثانية</small></div></div>`;
   const gateHTML = () => `<div class="pp-k">🎉 مفاجأة الشعبة 🎉</div><h2 class="pp-t">حفلة التعارف بدأت!</h2>
@@ -3091,11 +3269,35 @@
     <div class="pp-card"><p>الحفلة اللي انتظرناها طويلاً صارت على الأبواب! الأحد الساعة 3 الفجر تنطلق مفاجأة ما شفتوا مثلها، لا تفوتونها وخلّوا الموقع مفتوح.</p></div>
     <div class="pp-k" style="margin-bottom:8px">باقي على الحفلة</div>${cdHTML()}
     <button class="pp-b" id="ppTest" type="button">🎆 جرّب مقدمة الحفلة</button><button class="pp-b o" id="ppX" type="button">ادخل الموقع</button>`;
-  /* لوحة الأسماء: جدار أرقام متوهج + موجة ضوء تمر على الطلبة واحداً واحداً مع عرض الاسم بخط كبير */
-  const namesHTML = () => `<div class="pp-a pp-card pp-names" style="--i:4"><h3>🎓 أبطال الشعبة</h3><small>${STUDENTS.length} طالباً وطالبة · المرحلة الأولى · ميكانيك · شعبة C</small>
-    <div class="ppf sw" id="ppF2" aria-live="polite"><span class="ppf-k">الطالب رقم</span><span class="ppf-n" id="ppFn">1</span><span class="ppf-name" id="ppFname"></span></div>
-    <div class="ppw" id="ppWall" role="list">${STUDENTS.map((s, i) => `<button type="button" class="ppc" role="listitem" data-i="${i}" aria-label="${esc(s.name)}">${s.seq}</button>`).join("")}</div>
-    <div class="ppctl"><button type="button" id="ppPlay" aria-label="إيقاف مؤقت">⏸</button><input id="ppFind" type="search" placeholder="ابحث عن اسمك في الجدار" aria-label="بحث عن اسم" autocomplete="off"></div></div>`;
+
+  const namesHTML = () => `<div class="pp-a pp-card pp-names" style="--i:4">
+    <h3>🎓 أبطال الشعبة</h3>
+    <small>${DECK.length} طالباً وطالبة · المرحلة الأولى · ميكانيك · شعبة C</small>
+    <div class="pp-stage">
+      <div class="pp-card-wrap">
+        <canvas id="ppEngCanvas" width="640" height="480" aria-label="بطاقة المهندس المخصصة"></canvas>
+        <div class="pp-card-acts">
+          <button type="button" class="pp-mini-btn" id="ppDlCard">⬇ حفظ البطاقة</button>
+          <button type="button" class="pp-mini-btn" id="ppShCard">📤 مشاركة</button>
+          <button type="button" class="pp-mini-btn" id="ppShuffle">🔀 خلط الأسماء</button>
+        </div>
+      </div>
+      <div class="ppf sw" id="ppF2" aria-live="polite">
+        <span class="ppf-k">بطاقة زميلنا / زميلتنا</span>
+        <span class="ppf-name" id="ppFname"></span>
+        <span class="ppf-role" id="ppFrole"></span>
+      </div>
+    </div>
+    <div class="ppw" id="ppWall" role="list">${DECK.map((s, i) => `<button type="button" class="ppc" role="listitem" data-i="${i}" aria-label="${esc(s.name)}">✦</button>`).join("")}</div>
+    <div class="ppctl">
+      <button type="button" id="ppPrev" aria-label="السابق">⏮</button>
+      <button type="button" id="ppPlay" aria-label="إيقاف مؤقت">⏸</button>
+      <button type="button" id="ppNext" aria-label="التالي">⏭</button>
+      <input id="ppFind" type="search" placeholder="ابحث عن اسمك في الجدار" aria-label="بحث عن اسم" autocomplete="off">
+    </div>
+    <div class="pp-foot-note">بطاقات تفاعلية مخصصة حسب الاسم · الهندسة الميكانيكية – شعبة C</div>
+  </div>`;
+
   const showHTML = () => `<div class="pp-a pp-k" style="--i:0">🎉 حفلة التعارف الكبرى · شعبة C 🎉</div>
     <h2 class="pp-a pp-t" style="--i:1">أهلاً بكم في الحفلة</h2>
     <div class="pp-a pp-card" style="--i:2"><p>يا هلا ومرحبا بأبطال المرحلة الأولى، شعبة C! هذا اليوم اللي انتظرناه طويلاً صار حقيقة. نجتمع اليوم زملاء، ونطلع منه أصدقاء وأخوة وعائلة وحدة تمشي سوية بدرب الهندسة. أهلاً بكل واحد منكم، وخلّوا هذا اليوم ذكرى حلوة تبقى طول العمر.</p></div>
@@ -3111,26 +3313,52 @@
     if (pl) pl.textContent = `${v.d ? v.d + "ي " : ""}${v.h}:${v.m}:${v.s}`;
   };
 
-  /* تشغيل لوحة الأسماء */
+  /* تشغيل لوحة الأسماء والبطاقة */
   let nmT = 0;
   const roll = () => {
     clearInterval(nmT);
     const wall = q("#ppWall"); if (!wall) return;
-    const cells = [...wall.children], f = q("#ppF2"), fn = q("#ppFn"), fname = q("#ppFname"), pb = q("#ppPlay"), find = q("#ppFind");
-    let i = -1, playing = !calm;
+    const cells = [...wall.children], f = q("#ppF2"), fname = q("#ppFname"), frole = q("#ppFrole"), pb = q("#ppPlay"), find = q("#ppFind"), cv = q("#ppEngCanvas");
+    let i = 0, playing = !calm;
     const show = n => {
-      i = (n + cells.length) % cells.length;
+      i = (n + DECK.length) % DECK.length;
+      const st = DECK[i];
       cells.forEach((c, k) => { const d = Math.abs(k - i); c.className = "ppc" + (k === i ? " on" : d === 1 ? " n1" : d === 2 ? " n2" : k < i ? " past" : ""); });
-      fn.textContent = STUDENTS[i].seq; fname.textContent = STUDENTS[i].name;
+      fname.textContent = st.name;
+      frole.textContent = st.gender === "female" ? "مهندسة المستقبل · بطاقة مخصصة" : "مهندس المستقبل · بطاقة مخصصة";
       f.classList.remove("sw"); void f.offsetWidth; f.classList.add("sw");
+      drawEngineerCard(cv, st);
     };
     const setPlay = p => { playing = p; pb.textContent = p ? "⏸" : "▶"; pb.setAttribute("aria-label", p ? "إيقاف مؤقت" : "تشغيل"); };
-    nmT = setInterval(() => { if (!document.body.contains(wall)) { clearInterval(nmT); return; } if (playing) show(i + 1); }, 1700);
+    nmT = setInterval(() => { if (!document.body.contains(wall)) { clearInterval(nmT); return; } if (playing) show(i + 1); }, 2200);
     wall.addEventListener("click", e => { const b = e.target.closest(".ppc"); if (!b) return; setPlay(false); show(+b.dataset.i); });
     pb.onclick = () => setPlay(!playing);
+    q("#ppPrev").onclick = () => { setPlay(false); show(i - 1); };
+    q("#ppNext").onclick = () => { setPlay(false); show(i + 1); };
+    q("#ppShuffle").onclick = () => {
+      DECK = shuffleNames(STUDENTS);
+      box.innerHTML = showHTML();
+      root.classList.add("show");
+      roll();
+    };
+    q("#ppDlCard").onclick = () => {
+      if (!cv) return;
+      const a = document.createElement("a");
+      a.download = `card-${DECK[i].name.replace(/\s+/g, "_")}.png`;
+      a.href = cv.toDataURL("image/png");
+      a.click();
+    };
+    q("#ppShCard").onclick = async () => {
+      const st = DECK[i];
+      const txt = `بطاقة ${st.name} – شعبة C (هندسة الميكانيك – جامعة البصرة)`;
+      try {
+        if (navigator.share) await navigator.share({ title: "بطاقة حفلة التعارف", text: txt, url: location.href });
+        else if (navigator.clipboard) await navigator.clipboard.writeText(txt);
+      } catch (e) {}
+    };
     find.addEventListener("input", () => {
       const v = normName(find.value); if (v.length < 2) return;
-      const k = STUDENTS.findIndex(s => normName(s.name).includes(v));
+      const k = DECK.findIndex(s => normName(s.name).includes(v));
       if (k >= 0) { setPlay(false); show(k); }
     });
     setPlay(playing); show(0);
@@ -3153,6 +3381,7 @@
     if (calm) {
       q("#ppG").hidden = q("#ppC").hidden = q("#ppS").hidden = true;
       box.innerHTML = ph === 2 ? showHTML() : preHTML(); root.classList.add("show");
+      if (ph === 2) roll();
       if (ph === 1) { const t = q("#ppTest"); t && t.remove(); }
       cdTick(); return;
     }
@@ -3187,7 +3416,7 @@
     p.onclick = open; document.body.append(p); cdTick();
   }
 
-  /* مراقبة الوقت: عند الساعة 3 الفجر تتحول المقدمات إلى الحفلة الكاملة تلقائياً، وبعد 24 ساعة تنتهي */
+  /* مراقبة الوقت */
   setInterval(() => {
     const np = phase();
     if (np !== ph) {
