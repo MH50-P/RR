@@ -2884,8 +2884,8 @@
       </article>`;
   })();
   </script>
-<!-- ===== احتفال حفلة التعارف (الأحد 2026-12-20): الصقه قبل </body> مباشرة ===== -->
-<!-- المقدمات: السبت 21:00 → منتصف الليل | الحفلة الكاملة: الأحد 00:00 → الاثنين 03:00 -->
+<!-- ===== احتفال حفلة التعارف (الأحد 2026-12-20) ===== -->
+<!-- المقدمات: السبت 21:00 → الأحد 03:00 | الحفلة الكاملة: الأحد 03:00 → الاثنين 03:00 (24 ساعة) -->
 <!-- للتجربة: افتح الموقع مع ?party=pre أو ?party=on بآخر الرابط -->
 <style>
 #pp{position:fixed;inset:0;z-index:500;display:none;opacity:0;transition:opacity .7s;color:#fff;font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;background:radial-gradient(ellipse at 50% 115%,#4a1d6b 0,#14102b 45%,#05070c 82%);overflow:hidden}
@@ -2928,13 +2928,25 @@
 #ppPill bdi{font-family:Changa,sans-serif;color:#ffd166}
 @keyframes ppPl{50%{box-shadow:0 0 34px rgba(255,138,61,.95);transform:scale(1.05)}}
 @media (prefers-reduced-motion:reduce){.pp-t,.pp-b.big,#ppPill{animation:none}.pp-a{opacity:1;transform:none}#pp.show .pp-a{animation:none}}
+
+/* ===== بطاقة أبطال الشعبة (أسماء الطلبة مرتبة) ===== */
+.pp-names h3{font:800 24px Changa,Tajawal,sans-serif;color:#ffd166;margin:2px 0 4px}
+.pp-names small{display:block;color:#9fb0c0;font-size:14px;margin-bottom:12px}
+#ppRoll{max-height:min(46vh,380px);overflow-y:auto;padding:4px 2px;text-align:start;scrollbar-width:thin;scrollbar-color:#ff8a3d transparent;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 92%,transparent)}
+.ppg{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));padding:14px 0}
+.ppn{display:flex;align-items:center;gap:10px;padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,138,61,.25);opacity:0;animation:ppNi .5s ease forwards}
+.ppn i{flex:none;min-width:34px;text-align:center;font:800 13px Changa,sans-serif;font-style:normal;color:#141a21;background:linear-gradient(135deg,#ffd166,#ff8a3d);border-radius:99px;padding:1px 8px;direction:ltr}
+.ppn span{font:600 15.5px/1.5 Tajawal,sans-serif;color:#eef1f4}
+@keyframes ppNi{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ppn{animation:none;opacity:1}}
 </style>
 <script>
 (() => {
   const q = s => document.querySelector(s), rnd = (a, b) => a + Math.random() * (b - a), pick = a => a[Math.random() * a.length | 0];
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const U = new URLSearchParams(location.search).get("party");
-  const TA = new Date("2026-12-19T21:00"), TB = new Date("2026-12-20T00:00"), TC = new Date("2026-12-21T03:00");
+  /* TA: بداية المقدمات | TB: بداية الحفلة الكاملة (3 الفجر) | TC: نهاية الحفلة بعد 24 ساعة */
+  const TA = new Date("2026-12-19T21:00"), TB = new Date("2026-12-20T03:00"), TC = new Date("2026-12-21T03:00");
   const phase = () => { if (U === "on") return 2; if (U === "pre") return 1; const n = new Date(); return n < TA || n >= TC ? 0 : n < TB ? 1 : 2; };
   let ph = phase();
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -3061,14 +3073,18 @@
     <button class="pp-b big" id="ppGo" type="button">🎆 اضغط لتبدأ الحفلة</button>
     <small class="pp-tip">🔊 ارفع صوت جهازك حتى تسمع المفرقعات</small>`;
   const preHTML = () => `<div class="pp-k">✨ مقدمات الحفلة ✨</div><h2 class="pp-t s">شي كبير جاي...</h2>
-    <div class="pp-card"><p>الحفلة اللي انتظرناها طويلاً صارت على الأبواب! باجر الأحد مفاجأة ما شفتوا مثلها، لا تفوتونها وخلّوا الموقع مفتوح.</p></div>
+    <div class="pp-card"><p>الحفلة اللي انتظرناها طويلاً صارت على الأبواب! الأحد الساعة 3 الفجر تنطلق مفاجأة ما شفتوا مثلها، لا تفوتونها وخلّوا الموقع مفتوح.</p></div>
     <div class="pp-k" style="margin-bottom:8px">باقي على الحفلة</div>${cdHTML()}
     <button class="pp-b" id="ppTest" type="button">🎆 جرّب مقدمة الحفلة</button><button class="pp-b o" id="ppX" type="button">ادخل الموقع</button>`;
+  /* بطاقة أسماء الطلبة: شبكة مرتبة بالتسلسل مع تمرير تلقائي هادئ */
+  const namesHTML = () => `<div class="pp-a pp-card pp-names" style="--i:4"><div class="pp-ic">🎓</div><h3>أبطال الشعبة</h3><small>${STUDENTS.length} طالباً وطالبة · المرحلة الأولى · ميكانيك · شعبة C</small>
+    <div id="ppRoll" tabindex="0" aria-label="قائمة أسماء طلبة الشعبة"><div class="ppg">${STUDENTS.map((s, i) => `<div class="ppn" style="animation-delay:${Math.min(i, 40) * 45}ms"><i>${s.seq}</i><span>${esc(s.name)}</span></div>`).join("")}</div></div></div>`;
   const showHTML = () => `<div class="pp-a pp-k" style="--i:0">🎉 حفلة التعارف الكبرى · شعبة C 🎉</div>
     <h2 class="pp-a pp-t" style="--i:1">أهلاً بكم في الحفلة</h2>
     <div class="pp-a pp-card" style="--i:2"><p>يا هلا ومرحبا بأبطال المرحلة الأولى، شعبة C! هذا اليوم اللي انتظرناه طويلاً صار حقيقة. نجتمع اليوم زملاء، ونطلع منه أصدقاء وأخوة وعائلة وحدة تمشي سوية بدرب الهندسة. أهلاً بكل واحد منكم، وخلّوا هذا اليوم ذكرى حلوة تبقى طول العمر.</p></div>
     <div class="pp-a pp-card pp-th" style="--i:3"><div class="pp-ic">🏅</div><h3>كلمة شكر وتقدير</h3><p>نتقدم بجزيل الشكر والامتنان لممثلنا المهندس <b>علي حمد ابراهيم</b> ومساعده المهندس <b>علي احمد زكي</b> على جهودهما الطيبة ووقوفهما معنا حتى تكتمل هذه الفرحة. بارك الله بكم وجزاكم كل خير 💛</p></div>
-    <div class="pp-a" style="--i:4"><button class="pp-b" id="ppX" type="button">ادخل الموقع 🚀</button><small class="pp-tip">اضغط على أي مكان بالشاشة تطلع مفرقعات 🎇</small></div>`;
+    ${namesHTML()}
+    <div class="pp-a" style="--i:5"><button class="pp-b" id="ppX" type="button">ادخل الموقع 🚀</button><small class="pp-tip">اضغط على أي مكان بالشاشة تطلع مفرقعات 🎇</small></div>`;
 
   const cdTick = () => {
     const el = q("#ppCd"), pl = q("#ppPill bdi"); if (!el && !pl) return;
@@ -3078,6 +3094,29 @@
     if (pl) pl.textContent = `${v.d ? v.d + "ي " : ""}${v.h}:${v.m}:${v.s}`;
   };
 
+  /* تمرير تلقائي هادئ لقائمة الأسماء (يتوقف عند اللمس أو التمرير اليدوي) */
+  let rollRaf = 0;
+  const roll = () => {
+    cancelAnimationFrame(rollRaf);
+    const el = q("#ppRoll"); if (!el || calm) return;
+    let pos = 0, hold = 0, wait = 2.5, t0 = 0;
+    const stop = () => { hold = 3; };
+    ["pointerdown", "wheel", "touchstart", "keydown"].forEach(ev => el.addEventListener(ev, stop, { passive: true }));
+    el.addEventListener("pointerenter", stop);
+    el.addEventListener("scroll", () => { if (hold > 0) pos = el.scrollTop; }, { passive: true });
+    const step = now => {
+      if (!document.body.contains(el)) return;
+      rollRaf = requestAnimationFrame(step);
+      const dt = Math.min(.05, (now - t0) / 1000 || 0); t0 = now;
+      if (hold > 0) { hold -= dt; pos = el.scrollTop; return; }
+      if (wait > 0) { wait -= dt; return; }
+      const max = el.scrollHeight - el.clientHeight;
+      if (pos >= max - 1) { wait = 3; pos = 0; el.scrollTop = 0; return; }
+      pos += 28 * dt; el.scrollTop = pos;
+    };
+    rollRaf = requestAnimationFrame(step);
+  };
+
   /* ===== التشغيل ===== */
   async function begin() {
     started = true; aud();
@@ -3085,6 +3124,7 @@
     for (const n of [3, 2, 1]) { num(n); sBeep(n === 1 ? 880 : 660); await sleep(750); }
     num(""); flash(); cannons(); salvo(8); sCheer(); sFan();
     box.innerHTML = showHTML(); root.classList.add("show");
+    roll();
   }
   function open() {
     pill(false); started = false;
@@ -3105,7 +3145,7 @@
   function close() {
     if (!calm) { cannons(); salvo(4); sCheer(); }
     root.classList.remove("on");
-    setTimeout(() => { run = false; rk.length = sp.length = cf.length = 0; root.classList.remove("v", "show"); document.documentElement.style.overflow = oldOv; pill(true); }, 800);
+    setTimeout(() => { run = false; cancelAnimationFrame(rollRaf); rk.length = sp.length = cf.length = 0; root.classList.remove("v", "show"); document.documentElement.style.overflow = oldOv; pill(true); }, 800);
   }
   root.addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
@@ -3115,7 +3155,7 @@
     else if (b.id === "ppS") { snd = !snd; b.textContent = snd ? "🔊" : "🔇"; }
   });
   root.addEventListener("pointerdown", e => {
-    if (!run || e.target.closest("button")) return;
+    if (!run || e.target.closest("button,.pp-names")) return;
     aud(); fire(e.clientX, e.clientY); conf(e.clientX, e.clientY, -1.57, 18, 500, 1.2);
   });
   addEventListener("keydown", e => { if (e.key === "Escape" && root.classList.contains("on") && (ph === 1 || started || calm)) close(); });
@@ -3128,7 +3168,7 @@
     p.onclick = open; document.body.append(p); cdTick();
   }
 
-  /* مراقبة الوقت: عند منتصف الليل تتحول المقدمات إلى الحفلة الكاملة تلقائياً */
+  /* مراقبة الوقت: عند الساعة 3 الفجر تتحول المقدمات إلى الحفلة الكاملة تلقائياً، وبعد 24 ساعة تنتهي */
   setInterval(() => {
     const np = phase();
     if (np !== ph) {
@@ -3155,303 +3195,6 @@
 })();
 </script>
 <!-- ===== نهاية احتفال الحفلة ===== -->
-<!-- ===== أسماء الطلبة نجوم طايرة والطالبات فراشات: الصقه بعد سكربت الحفلة وقبل </body> ===== -->
-<style>
-#ppNames{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
-</style>
-<script>
-(() => {
-  const root = document.getElementById("pp");
-  if (!root || typeof STUDENTS === "undefined") return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-  /* ===== تسلسلات الطالبات (عدّلها إذا تغيّرت القائمة) ===== */
-  const FEMALE = new Set([32, 33, 34, 35, 39, 47, 84, 85, 113, 119, 133]);
-  /* ======================================================= */
-
-  const cv = document.createElement("canvas");
-  cv.id = "ppNames";
-  cv.setAttribute("aria-hidden", "true");
-  root.insertBefore(cv, document.getElementById("ppUI"));
-  const g = cv.getContext("2d");
-
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const pick = a => a[Math.random() * a.length | 0];
-  const shuffle = a => {
-    a = [...a];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.random() * (i + 1) | 0;
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  };
-  const short = n => String(n).trim().replace(/\s+/g, " ").split(" ").slice(0, 3).join(" ");
-
-  const boys = STUDENTS.filter(s => !FEMALE.has(s.seq));
-  const girls = STUDENTS.filter(s => FEMALE.has(s.seq));
-  const bags = { star: [], fly: [] };
-  const next = kind => {
-    if (!bags[kind].length) bags[kind] = shuffle(kind === "star" ? boys : girls);
-    return bags[kind].pop();
-  };
-
-  const STAR_COLS = ["#fff3b0", "#ffd166", "#ffb27d", "#ffffff", "#9fe3ff"];
-  const FLY_COLS = ["#ff7eb6", "#c58cff", "#ffb347", "#5ec8ff", "#ff8a8a"];
-
-  let W = 0, H = 0, items = [], raf = 0, running = false, last = 0, spawnT = 0;
-
-  function size() {
-    const d = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    cv.width = W * d; cv.height = H * d;
-    g.setTransform(d, 0, 0, d, 0, 0);
-  }
-
-  function make(kind) {
-    const s = next(kind);
-    if (!s) return null;
-    const small = W < 700;
-    const it = {
-      kind, name: short(s.name),
-      x: rnd(40, W - 40), y: rnd(60, H - 60),
-      a: rnd(0, Math.PI * 2), t: 0, life: rnd(9, 14), ph: rnd(0, 6.3),
-      w: 0, wt: 0, f: rnd(0, 6.3), rot: rnd(0, 6.3),
-      col: kind === "star" ? pick(STAR_COLS) : pick(FLY_COLS)
-    };
-    if (kind === "star") {
-      it.sp = rnd(14, 34); it.r = small ? rnd(6, 9) : rnd(8, 12); it.spin = rnd(-1, 1);
-    } else {
-      it.sp = rnd(34, 60); it.r = small ? rnd(9, 12) : rnd(11, 15);
-    }
-    return it;
-  }
-
-  function label(it, al) {
-    g.save();
-    g.globalAlpha = al;
-    g.font = `700 ${W < 700 ? 13 : 15}px Tajawal, Tahoma, sans-serif`;
-    g.textAlign = "center";
-    g.direction = "rtl";
-    g.shadowColor = it.kind === "star" ? "#ff8a3d" : "#c58cff";
-    g.shadowBlur = 8;
-    g.fillStyle = "#ffffff";
-    g.fillText(it.name, it.x, it.y + it.r + 18);
-    g.restore();
-  }
-
-  function drawStar(it, al) {
-    g.save();
-    g.translate(it.x, it.y);
-    g.rotate(it.rot);
-    g.globalAlpha = al;
-    const r = it.r * (1 + 0.15 * Math.sin(it.t * 4 + it.ph));
-    g.beginPath();
-    for (let i = 0; i < 10; i++) {
-      const ang = i * Math.PI / 5 - Math.PI / 2, rr = i % 2 ? r * 0.45 : r;
-      g.lineTo(Math.cos(ang) * rr, Math.sin(ang) * rr);
-    }
-    g.closePath();
-    g.fillStyle = it.col;
-    g.shadowColor = "#ffd166";
-    g.shadowBlur = 14;
-    g.fill();
-    g.restore();
-    label(it, al);
-  }
-
-  function drawFly(it, al) {
-    const s = it.r, wing = Math.abs(Math.cos(it.f)) * 0.85 + 0.15;
-    g.save();
-    g.translate(it.x, it.y);
-    g.rotate(it.a + Math.PI / 2);
-    g.globalAlpha = al;
-    g.shadowColor = it.col;
-    g.shadowBlur = 10;
-    for (const side of [-1, 1]) {
-      g.save();
-      g.scale(side * wing, 1);
-      g.fillStyle = it.col;
-      g.beginPath(); g.ellipse(s * 0.7, -s * 0.35, s * 0.7, s * 0.5, -0.5, 0, Math.PI * 2); g.fill();
-      g.globalAlpha = al * 0.8;
-      g.beginPath(); g.ellipse(s * 0.5, s * 0.5, s * 0.45, s * 0.35, 0.4, 0, Math.PI * 2); g.fill();
-      g.restore();
-    }
-    g.globalAlpha = al;
-    g.shadowBlur = 0;
-    g.strokeStyle = "#f5eaff";
-    g.lineWidth = 2;
-    g.lineCap = "round";
-    g.beginPath(); g.moveTo(0, -s * 0.7); g.lineTo(0, s * 0.7); g.stroke();
-    g.lineWidth = 1;
-    g.beginPath();
-    g.moveTo(0, -s * 0.7); g.lineTo(-s * 0.3, -s * 1.05);
-    g.moveTo(0, -s * 0.7); g.lineTo(s * 0.3, -s * 1.05);
-    g.stroke();
-    g.restore();
-    label(it, al);
-  }
-
-  function update(it, dt) {
-    it.t += dt;
-    if (it.kind === "star") {
-      it.a += Math.sin(it.t * 0.7 + it.ph) * 0.5 * dt;
-      it.rot += it.spin * dt;
-    } else {
-      it.wt -= dt;
-      if (it.wt <= 0) { it.w = rnd(-2.6, 2.6); it.wt = rnd(0.6, 1.6); }
-      it.a += it.w * dt;
-      it.f += 14 * dt;
-    }
-    const v = it.kind === "star" ? it.sp : it.sp * (0.75 + 0.25 * Math.sin(it.t * 3 + it.ph));
-    it.x += Math.cos(it.a) * v * dt;
-    it.y += Math.sin(it.a) * v * dt;
-    const m = 30;
-    if (it.x < m || it.x > W - m || it.y < m || it.y > H - m) {
-      it.x = Math.max(m, Math.min(W - m, it.x));
-      it.y = Math.max(m, Math.min(H - m, it.y));
-      it.a = Math.atan2(H / 2 - it.y, W / 2 - it.x) + rnd(-0.7, 0.7);
-    }
-  }
-
-  function frame(now) {
-    if (!running) return;
-    raf = requestAnimationFrame(frame);
-    const dt = Math.min(0.05, (now - last) / 1000 || 0);
-    last = now;
-    g.clearRect(0, 0, W, H);
-
-    const small = W < 700;
-    const maxStar = Math.min(small ? 9 : 16, boys.length);
-    const maxFly = Math.min(small ? 3 : 5, girls.length);
-    spawnT -= dt;
-    if (spawnT <= 0) {
-      spawnT = 0.4;
-      const ns = items.filter(i => i.kind === "star").length;
-      const nf = items.length - ns;
-      const kind = nf < maxFly && (ns >= maxStar || Math.random() < 0.3) ? "fly" : (ns < maxStar ? "star" : null);
-      if (kind) { const it = make(kind); if (it) items.push(it); }
-    }
-
-    for (let i = items.length - 1; i >= 0; i--) {
-      const it = items[i];
-      if (it.t >= it.life) { items.splice(i, 1); continue; }
-      update(it, dt);
-      const al = Math.max(0, Math.min(1, it.t / 1.2, (it.life - it.t) / 1.5));
-      if (it.kind === "star") drawStar(it, al); else drawFly(it, al);
-    }
-  }
-
-  function start() {
-    if (running) return;
-    size();
-    running = true; last = 0; spawnT = 0; items = [];
-    raf = requestAnimationFrame(frame);
-  }
-  function stop() {
-    if (!running) return;
-    running = false;
-    cancelAnimationFrame(raf);
-    items = [];
-    g.clearRect(0, 0, W, H);
-  }
-  function sync() {
-    const c = root.classList;
-    if (c.contains("v") && c.contains("show")) start(); else stop();
-  }
-
-  new MutationObserver(sync).observe(root, { attributes: true, attributeFilter: ["class"] });
-  addEventListener("resize", () => { if (running) size(); });
-  document.addEventListener("visibilitychange", () => {
-    if (!running) return;
-    if (document.hidden) cancelAnimationFrame(raf);
-    else { last = 0; raf = requestAnimationFrame(frame); }
-  });
-  sync();
-})();
-</script>
-<!-- ===== نهاية أسماء النجوم والفراشات ===== -->
-<!-- ===== وين واصلين بالمواد: الصقه قبل </body> مباشرة (يفضّل بعد سكربت "إبداعات الطلبة") ===== -->
-<style>
-#prog .pg{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
-#prog .pc{padding:18px 20px 16px;border-inline-start:6px solid var(--cu);display:flex;flex-direction:column;gap:8px}
-#prog .pc.today{border-inline-start-color:var(--ok)}
-#prog .pt{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#prog .pt h3{font-size:20px;flex:1}
-#prog .pb{font-size:13px;font-weight:700;color:#fff;background:var(--ok);border-radius:99px;padding:0 10px}
-#prog .pd{color:var(--mute);font-size:14.5px;margin:-4px 0 0}
-#prog .bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
-#prog .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(270deg,var(--cu),#ffd166);transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
-#prog .pn{display:flex;justify-content:space-between;gap:8px;font-size:14.5px;color:var(--mute)}
-#prog .pn b{font:800 18px var(--fh);color:var(--cu);direction:ltr}
-#prog .row2{font-size:15.5px;line-height:1.7}
-#prog .row2 small{display:block;color:var(--cu);font-weight:700;font-size:13.5px}
-#prog .none{color:var(--mute);font-size:15px;margin:0}
-#prog .ups{color:var(--mute);font-size:13.5px;border-top:1px dashed var(--line);padding-top:6px;margin-top:auto}
-#prog .sum{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;margin-bottom:16px}
-#prog .sum .bar{flex:1 1 220px;height:14px}
-#prog .sum b{font:800 30px var(--fh);color:var(--cu);direction:ltr}
-@media (prefers-reduced-motion:reduce){#prog .bar i{transition:none}}
-</style>
-<script>
-(() => {
-  /* ===== عدّل التقدّم من هنا فقط =====
-     page  = رقم الصفحة اللي واصلين لها (اختياري)
-     pages = عدد صفحات الملزمة كلها (اختياري، إذا انكتب يطلع الشريط من الصفحة)
-     now   = الموضوع اللي واصلين عليه (نص حر)
-     next  = الجاي (اختياري)
-     done / total = بديل للشريط: محاضرات منتهية من المجموع (اختياري)
-     upd   = تاريخ آخر تحديث YYYY-MM-DD                                   */
-  const PROGRESS = [
-    { s: "رياضيات",                 page: 0, pages: 0, now: "الدوال: إيجاد الـ Domain و الـ Range", next: "", upd: "2026-12-19" },
-    { s: "ميكانيك سكوني",           page: 0, pages: 0, now: "", next: "", upd: "" },
-    { s: "الرسم الهندسي",           page: 0, pages: 0, now: "", next: "", upd: "" },
-    { s: "حاسوب I",                 page: 0, pages: 0, now: "", next: "", upd: "" },
-    { s: "علوم تطبيقية – كيمياء",   page: 0, pages: 0, now: "", next: "", upd: "" },
-    { s: "علوم تطبيقية – فيزياء",   page: 0, pages: 0, now: "Lecture 1 و Lecture 2 (مادة الكوز)", next: "", upd: "2026-12-19" },
-    { s: "اللغة العربية",           page: 0, pages: 0, now: "", next: "", upd: "" },
-    { s: "ديمقراطية وحقوق الإنسان", page: 71, pages: 0, now: "تحضير المطلب الثالث (غير داخل)", next: "", upd: "2026-12-19" },
-    { s: "مختبر برمجة حاسبات",      page: 0, pages: 0, now: "", next: "", upd: "" }
-  ];
-  /* ================================== */
-
-  const pct = p => p.pages > 0 && p.page > 0 ? Math.min(100, Math.round(p.page / p.pages * 100)) : (p.total > 0 ? Math.min(100, Math.round((p.done || 0) / p.total * 100)) : null);
-  const todayNames = new Set(SCHEDULE.filter(r => r[0] === DAYS[new Date().getDay()]).map(r => r[2]));
-  const known = PROGRESS.filter(p => pct(p) !== null);
-  const avg = known.length ? Math.round(known.reduce((a, p) => a + pct(p), 0) / known.length) : null;
-
-  const card = p => {
-    const v = pct(p), t = SCHEDULE.find(r => r[2] === p.s), isToday = todayNames.has(p.s);
-    return `<article class="plate pc${isToday ? " today" : ""}">
-      <div class="pt"><h3>${esc(p.s)}</h3>${isToday ? '<span class="pb">محاضرة اليوم</span>' : ""}</div>
-      ${t && t[3] !== "—" ? `<p class="pd">${esc(t[3])}</p>` : ""}
-      ${v !== null
-        ? `<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${v}"><i data-w="${v}"></i></div>
-           <div class="pn"><span>${p.pages > 0 && p.page > 0 ? `صفحة ${p.page} من ${p.pages}` : `${p.done || 0} من ${p.total} محاضرة`}</span><b>${v}%</b></div>`
-        : ""}
-      ${(p.page || p.now) ? `<div class="row2"><small>واصلين عليه هسه</small>${p.page ? "لصفحة <bdi>" + esc(p.page) + "</bdi>" : ""}${p.page && p.now ? " – " : ""}${esc(p.now || "")}</div>` : '<p class="none">ما انضاف تقدّم لهذي المادة لسه.</p>'}
-      ${p.next ? `<div class="row2"><small>الجاي</small>${esc(p.next)}</div>` : ""}
-      ${p.upd ? `<div class="ups">آخر تحديث: ${esc(fmtDate(new Date(p.upd + "T12:00")))}</div>` : ""}
-    </article>`;
-  };
-
-  $("#schedule").insertAdjacentHTML("afterend",
-    `<section class="s" id="prog"><div class="wrap">
-      <div class="sh"><b>●</b><h2>وين واصلين بالمواد</h2><span>${PROGRESS.length} مادة</span></div>
-      ${avg !== null ? `<div class="plate sum"><span>متوسط الإنجاز</span><div class="bar"><i data-w="${avg}"></i></div><b>${avg}%</b></div>` : ""}
-      <div class="pg">${PROGRESS.map(card).join("")}</div>
-    </div></section>`);
-  document.querySelector("nav a[href='#schedule']").insertAdjacentHTML("afterend", '<a href="#prog">وين واصلين</a>');
-
-  /* تعبئة الأشرطة عند الظهور */
-  const fill = el => el.querySelectorAll("i[data-w]").forEach(i => { i.style.width = i.dataset.w + "%"; });
-  const sec = $("#prog");
-  if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { fill(sec); io.disconnect(); } }, { threshold: .15 });
-    io.observe(sec);
-  } else fill(sec);
-})();
-</script>
-<!-- ===== نهاية وين واصلين بالمواد ===== -->
 
 </body>
 </html>
